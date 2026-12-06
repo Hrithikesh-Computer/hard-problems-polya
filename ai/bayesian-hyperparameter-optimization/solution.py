@@ -1,3 +1,4 @@
+import math
 import random
 
 
@@ -8,15 +9,18 @@ def upper_confidence_bound(mean: float, uncertainty: float, beta: float = 2.0) -
 def expected_improvement(best: float, mean: float, uncertainty: float) -> float:
     if uncertainty <= 1e-12:
         return 0.0
-    from math import erf, sqrt
-    improvement = best-mean
+    improvement = mean-best
     z = improvement/uncertainty
-    return improvement*(0.5*(1.0+erf(z/sqrt(2.0)))) + uncertainty/(sqrt(2*3.141592653589793))*__import__('math').exp(-z*z/2)
+    return improvement*0.5*(1.0+math.erf(z/math.sqrt(2.0)))+uncertainty/math.sqrt(2*math.pi)*math.exp(-z*z/2)
 
 
 def random_search(objective, bounds: list[tuple[float, float]], evaluations: int, seed: int = 0) -> tuple[list[float], float]:
+    if not bounds:
+        return [], objective([])
+    if evaluations <= 0:
+        raise ValueError("evaluations must be positive")
     randomizer = random.Random(seed)
-    best_point = bounds[0][0:1]
+    best_point: list[float] = []
     best_value = float('-inf')
     for _ in range(evaluations):
         point = [randomizer.uniform(low, high) for low, high in bounds]

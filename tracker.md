@@ -31,18 +31,17 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | — | Kaggle | Adversarial Validation | Research practice | Distribution shift, validation | 2026-12-06 |  | 0 |  | Planned |
 | — | Control | PID Pendulum | Advanced practice | PID control, stability | 2026-12-06 |  | 0 |  | Planned |
 | — | Crypto | Hash-Fingerprint Design | Research practice | Universal hashing, collisions | 2026-12-06 |  | 0 |  | Planned |
-| — | AI | MLP from Scratch: XOR | Advanced practice | Neural networks, backpropagation | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | MLP from Scratch: XOR | Advanced practice | Neural networks, backpropagation | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
 | — | AI | Reinforcement Learning Gridworld | Advanced practice | Bellman equations, value/Q iteration | 2026-12-06 |  | 0 |  | Planned |
-| — | AI | Tiny Transformer Copy Task | Advanced practice | Attention, autoregressive modeling | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Tiny Transformer Copy Task | Advanced practice | Attention, autoregressive modeling | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
 | — | AI | Adversarial Neural Network | Advanced practice | FGSM, PGD, adversarial training | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | CNN from Scratch: Convolution and Pooling | Advanced practice | CNN, receptive fields | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | RNN from Scratch: Sequence Modeling | Advanced practice | RNN, BPTT, gradients | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | Tiny GAN | Advanced practice | Generative modeling, minimax | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | Graph Neural Network Message Passing | Advanced practice | GNN, permutation invariance | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | Diffusion Denoising Toy | Advanced practice | Diffusion, score/noise modeling | 2026-12-06 |  | 0 |  | Planned |
-| — | AI | Bayesian Hyperparameter Optimization | Advanced practice | Surrogate models, acquisition | 2026-12-06 |  | 0 |  | Planned |
-| — | AI | Neural Architecture Search | Advanced practice | Pareto optimization, NAS | 2026-12-06 |  | 0 |  | Planned |
-| — | AI | Model Calibration and Fairness | Advanced practice | Reliability, group metrics | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Bayesian Hyperparameter Optimization | Advanced practice | Surrogate models, acquisition | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| — | AI | Model Calibration and Fairness | Advanced practice | Reliability, group metrics | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
 | — | AI | Data Poisoning and Backdoor Detection | Advanced practice | ML security, anomaly detection | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | Sparse Feature Interpretability | Advanced practice | SHAP-like perturbation, sparse explanation | 2026-12-06 |  | 0 |  | Planned |
 | — | Kaggle | RSNA Pneumonia Detection | Research competition | Medical vision, localization | 2026-12-06 |  | 0 |  | Planned |
