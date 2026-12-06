@@ -31,3 +31,7 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | — | Kaggle | Adversarial Validation | Research practice | Distribution shift, validation | 2026-12-06 |  | 0 |  | Planned |
 | — | Control | PID Pendulum | Advanced practice | PID control, stability | 2026-12-06 |  | 0 |  | Planned |
 | — | Crypto | Hash-Fingerprint Design | Research practice | Universal hashing, collisions | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | MLP from Scratch: XOR | Advanced practice | Neural networks, backpropagation | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Reinforcement Learning Gridworld | Advanced practice | Bellman equations, value/Q iteration | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Tiny Transformer Copy Task | Advanced practice | Attention, autoregressive modeling | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Adversarial Neural Network | Advanced practice | FGSM, PGD, adversarial training | 2026-12-06 |  | 0 |  | Planned |

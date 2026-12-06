@@ -51,3 +51,16 @@ Work in this order; do not move to the next stage until you can explain the inva
 For these projects, record the model assumptions and uncertainty explicitly. Out-of-the-box problems should be validated with both an analytic/simpler case and an independent numerical or brute-force method.
 
 For every problem, complete this sequence: small example, simple special case, failed idea, brute force, invariant, proof, implementation, stress test, re-solve, pattern link.
+
+## 7. Artificial intelligence and deep learning track
+
+1. MLP from scratch on XOR: derive forward propagation, backpropagation, and hidden representations.
+2. Reinforcement learning gridworld: Bellman equations, value iteration, Q-learning, and stochastic policies.
+3. Tiny transformer copy task: scaled dot-product attention, causal masking, positional routing, and length generalization.
+4. Adversarial neural network: FGSM/PGD attacks, adversarial training, and empirical robustness.
+
+Recommended progression:
+
+- MLP -> gridworld -> adversarial classifier -> tiny transformer.
+- Use small deterministic implementations and brute-force baselines before frameworks.
+- Record training curves, held-out data, seed sensitivity, and failure modes.
