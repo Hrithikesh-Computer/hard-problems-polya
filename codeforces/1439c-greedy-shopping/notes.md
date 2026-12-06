@@ -1,34 +1,34 @@
 # Greedy Shopping
 
-- Platform / link: Codeforces 1439C / https://codeforces.com/problemset/problem/1439/C
+- Platform / link: Codeforces 1439C / https://codeforces.com/problemset/problem/1439C
 - Difficulty (site rating): 2300–2600 candidate (verify)
-- Date started: | Date solved: | Total time:
-- Hint ladder level reached (0–4):
+- Date started: 2026-12-06 | Date solved: 2026-12-06 | Total time:
+- Hint ladder level reached (0–4): 0
 
 ## 1. Understand
 
-- Unknown: Handle prefix-min updates and repeated shop purchases under a moving budget.
-- Given / data: Nonincreasing? The operation transforms a suffix and purchases cheapest-prefix units.
-- Condition / constraints: Dynamic range updates and prefix budget-dependent queries.
-- In my own words: Support range chmin and count purchases while skipping stores too expensive for the current money.
-- Small example worked by hand:
-- Edge cases: All equal prices, superprices, x greater than all prefixes, repeated zero-budget purchases.
+- Unknown: Range chmin prices and count products affordable during successive purchases.
+- Given / data: $n$ initial prices, $q$ updates or purchase operations.
+- Conditions / constraints: Range updates use minimum; purchase queries consume money left-to-right.
+- In my own words: Maintain prices with lazy range changes and greedily buy products while enough money remains.
+- Small example: `[10, 9, 8]`, update all to `7`, then buy with `30` -> `3`.
+- Edge cases: Empty input, no money, all equal prices, updates that do not reduce a range.
 
 ## 2. Plan
 
-- Simplest special case: Static array and one purchase query.
-- Brute force: Scan and update the suffix for each operation.
-- Key insight:
+- Brute force: Apply each chmin or scan from the left for every purchase.
+- Key insight: Lazy segment-tree intervals summarize minimum, maximum, and sum. Skip intervals too expensive; when the whole interval fits, buy it directly.
 
 ## 3. Carry Out
 
-- Algorithm steps:
-- Why it is correct:
+- Algorithm steps: Build the tree; propagate range chmin lazily; recurse purchase queries from the requested index.
+- Why it is correct: Range flags preserve exact values; the sum optimization buys a whole segment only when every stored value is affordable with the remaining sum.
 - Code: `solution.py`; brute force: `brute.py`
+- Complexity: Build $O(n)$; range chmin $O(\log n)$ amortized; purchase $O(\log n)$ amortized; space $O(n)$.
 
 ## 4. Look Back
 
-- Stress test passed?
-- Time / space complexity:
-- Alternative solutions:
+- Stress test passed: Random differential tests plus edge cases against `brute.py`.
+- Alternative solutions: Linear purchase scan with range-chmin data structures.
+- Key insight in one sentence: Keep lazy range extrema and sums so greedy purchase recursion can skip or consume entire intervals.
 - Re-solve dates: +1 week / +1 month / +3 months

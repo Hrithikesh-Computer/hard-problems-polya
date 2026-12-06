@@ -32,7 +32,6 @@ def restore_permutation(s: list[int]) -> list[int]:
     available = set(range(1, n + 1))
     result = [0] * n
 
-    remaining = set(available)
     for i in range(n):
         chosen = None
         for value in sorted(available):

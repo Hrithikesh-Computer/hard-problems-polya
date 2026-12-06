@@ -1,4 +1,3 @@
-import os
 import random
 from dataclasses import dataclass
 from typing import Callable, Iterable
@@ -26,13 +25,24 @@ def seed_everything(seed: int) -> None:
 
 
 def select_device() -> torch.device:
-    return torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+    return torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
-def train_model(model: torch.nn.Module, train_loader: Iterable, epochs: int, learning_rate: float, loss_function: Callable, optimizer_factory: Callable | None = None) -> list[float]:
+def train_model(
+    model: torch.nn.Module,
+    train_loader: Iterable,
+    epochs: int,
+    learning_rate: float,
+    loss_function: Callable,
+    optimizer_factory: Callable | None = None,
+) -> list[float]:
     device = select_device()
     model.to(device)
-    optimizer = optimizer_factory(model.parameters(), lr=learning_rate) if optimizer_factory else torch.optim.Adam(model.parameters(), lr=learning_rate)
+    optimizer = (
+        optimizer_factory(model.parameters(), lr=learning_rate)
+        if optimizer_factory
+        else torch.optim.Adam(model.parameters(), lr=learning_rate)
+    )
     losses = []
 
     for _ in range(epochs):
@@ -46,10 +56,10 @@ def train_model(model: torch.nn.Module, train_loader: Iterable, epochs: int, lea
             predictions = model(inputs)
             loss = loss_function(predictions, targets)
             if not torch.isfinite(loss):
-                raise RuntimeError('non-finite training loss')
+                raise RuntimeError("non-finite training loss")
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 5.0)
             optimizer.step()
             total_loss += float(loss.detach().cpu())
-        losses.append(total_loss/max(len(train_loader), 1))
+        losses.append(total_loss / max(len(train_loader), 1))
     return losses

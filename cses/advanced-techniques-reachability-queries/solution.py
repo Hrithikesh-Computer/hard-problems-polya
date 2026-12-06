@@ -7,6 +7,7 @@ def reachability_queries(n: int, edges: list[tuple[int, int]], queries: list[tup
 
     seen = [False] * n
     order: list[int] = []
+
     def dfs(u: int) -> None:
         seen[u] = True
         for v in graph[u]:
@@ -20,6 +21,7 @@ def reachability_queries(n: int, edges: list[tuple[int, int]], queries: list[tup
 
     component = [-1] * n
     component_count = 0
+
     def assign(u: int) -> None:
         component[u] = component_count
         for v in reverse[u]:

@@ -43,5 +43,7 @@ class TinyTransformer(nn.Module):
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
         embeddings = self.embedding(tokens)
-        causal_mask = torch.triu(torch.ones(tokens.size(1), tokens.size(1), dtype=torch.bool, device=tokens.device), diagonal=1)
+        causal_mask = torch.triu(
+            torch.ones(tokens.size(1), tokens.size(1), dtype=torch.bool, device=tokens.device), diagonal=1
+        )
         return self.output(self.encoder(embeddings, mask=causal_mask))

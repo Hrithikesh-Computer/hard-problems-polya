@@ -6,7 +6,7 @@ def rolling_origin_splits(length: int, initial_size: int, horizon: int) -> list[
     splits = []
     train_end = initial_size
     while train_end < length:
-        test_end = min(train_end+horizon, length)
+        test_end = min(train_end + horizon, length)
         splits.append((list(range(train_end)), list(range(train_end, test_end))))
         train_end = test_end
     return splits

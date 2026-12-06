@@ -10,7 +10,7 @@ def accelerations(masses: list[float], positions: list[list[float]], softening: 
         for j in range(i + 1, n):
             dx = positions[j][0] - positions[i][0]
             dy = positions[j][1] - positions[i][1]
-            dist_sq = dx*dx + dy*dy + softening*softening
+            dist_sq = dx * dx + dy * dy + softening * softening
             inv_dist_cubed = 1.0 / (dist_sq * sqrt(dist_sq))
             factor_i = masses[j] * inv_dist_cubed
             factor_j = masses[i] * inv_dist_cubed
@@ -21,19 +21,25 @@ def accelerations(masses: list[float], positions: list[list[float]], softening: 
     return result
 
 
-def velocity_verlet(masses: list[float], positions: list[list[float]], velocities: list[list[float]], dt: float, gravitational_constant: float) -> None:
+def velocity_verlet(
+    masses: list[float],
+    positions: list[list[float]],
+    velocities: list[list[float]],
+    dt: float,
+    gravitational_constant: float,
+) -> None:
     acceleration = accelerations(masses, positions)
     for i in range(len(masses)):
         acceleration[i][0] *= gravitational_constant
         acceleration[i][1] *= gravitational_constant
-        velocities[i][0] += 0.5*dt*acceleration[i][0]
-        velocities[i][1] += 0.5*dt*acceleration[i][1]
-        positions[i][0] += dt*velocities[i][0]
-        positions[i][1] += dt*velocities[i][1]
+        velocities[i][0] += 0.5 * dt * acceleration[i][0]
+        velocities[i][1] += 0.5 * dt * acceleration[i][1]
+        positions[i][0] += dt * velocities[i][0]
+        positions[i][1] += dt * velocities[i][1]
 
     acceleration = accelerations(masses, positions)
     for i in range(len(masses)):
         acceleration[i][0] *= gravitational_constant
         acceleration[i][1] *= gravitational_constant
-        velocities[i][0] += 0.5*dt*acceleration[i][0]
-        velocities[i][1] += 0.5*dt*acceleration[i][1]
+        velocities[i][0] += 0.5 * dt * acceleration[i][0]
+        velocities[i][1] += 0.5 * dt * acceleration[i][1]

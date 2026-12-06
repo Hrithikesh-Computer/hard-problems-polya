@@ -1,7 +1,9 @@
 import random
 
 
-def monte_carlo(left: int, right: int, start: int, p_right: float, trials: int = 100000, seed: int = 0) -> tuple[float, float]:
+def monte_carlo(
+    left: int, right: int, start: int, p_right: float, trials: int = 100000, seed: int = 0
+) -> tuple[float, float]:
     rng = random.Random(seed)
     left_hits = 0
     total_time = 0
@@ -13,4 +15,4 @@ def monte_carlo(left: int, right: int, start: int, p_right: float, trials: int =
             elapsed += 1
         left_hits += state == left
         total_time += elapsed
-    return left_hits/trials, total_time/trials
+    return left_hits / trials, total_time / trials

@@ -1,5 +1,9 @@
 # Hard Problems, Polya's Way
 
+[![Python Tests](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/python-tests.yml/badge.svg)](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/python-tests.yml)
+[![CodeQL](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/codeql.yml/badge.svg)](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 A practice repo applying George Pólya's *How to Solve It* to **difficult problems only** from LeetCode, Project Euler, Kattis, Kaggle, Codeforces, AtCoder, and CSES, with a dedicated track for **computational geometry and physics computation**.
 
 **Goal:** build deep problem-solving ability. Few problems, studied thoroughly, beat many problems solved shallowly.

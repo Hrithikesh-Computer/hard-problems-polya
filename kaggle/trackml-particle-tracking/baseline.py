@@ -16,9 +16,7 @@ def connected_track_baseline(hits: np.ndarray) -> np.ndarray:
         result[i] = next_track
         candidates = np.arange(i + 1, min(i + 11, len(hits)))
         if len(candidates):
-            phi_delta = np.abs(
-                (features[candidates, 1] - features[i, 1] + np.pi) % (2 * np.pi) - np.pi
-            )
+            phi_delta = np.abs((features[candidates, 1] - features[i, 1] + np.pi) % (2 * np.pi) - np.pi)
             r_delta = np.abs(features[candidates, 0] - features[i, 0])
             z_delta = np.abs(features[candidates, 2] - features[i, 2])
             score = phi_delta + 0.01 * r_delta + 0.001 * z_delta

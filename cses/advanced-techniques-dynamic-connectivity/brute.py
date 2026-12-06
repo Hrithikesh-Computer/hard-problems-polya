@@ -3,10 +3,12 @@ def brute(n: int, initial_edges: list[tuple[int, int]], events: list[tuple[int, 
 
     def components() -> int:
         parent = list(range(n))
+
         def find(u: int) -> int:
             while parent[u] != u:
                 u = parent[u]
             return u
+
         for u, v in edges:
             u, v = find(u), find(v)
             if u != v:

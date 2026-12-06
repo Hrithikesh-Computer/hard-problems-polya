@@ -28,3 +28,9 @@ data/
 *.pkl
 *.model
 submission*.csv
+
+# Coverage and benchmark outputs
+.coverage
+coverage.xml
+benchmarks/benchmark-run.json
+htmlcov/

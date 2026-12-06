@@ -1,6 +1,41 @@
+[project]
+name = "hard-problems-polya"
+version = "1.0.0"
+description = "A Pólya-based practice repository for difficult algorithms and computations"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+
 [tool.pytest.ini_options]
 python_files = ["test_*.py", "*_test.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
 addopts = "-q --import-mode=importlib"
 testpaths = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+exclude = [".venv", "build", "dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+check_untyped_defs = true
+exclude = [".venv", "build", "dist"]
+
+[tool.coverage.run]
+branch = true
+source = ["."]
+omit = [".venv/*", "**/test_*.py", "**/*_test.py"]
+
+[tool.coverage.report]
+fail_under = 20
+show_missing = true
+skip_empty = true

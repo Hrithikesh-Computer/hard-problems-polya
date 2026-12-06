@@ -1,16 +1,20 @@
-import importlib.util
+from test_support import load_module
 
-base = r"c:\Users\HP\Documents\GitHub\hard-problems-polya\ai\reinforcement-learning-gridworld"
-spec = importlib.util.spec_from_file_location("rl_gridworld", base + r"\solution.py")
-module = importlib.util.module_from_spec(spec)
-assert spec.loader is not None
-spec.loader.exec_module(module)
+module = load_module("rl_gridworld", "ai/reinforcement-learning-gridworld/solution.py")
 
-states = [(0, 0), (0, 1), (1, 1)]
-actions = {state: [0] for state in states}
-transition = lambda state, action: [((1, 1), 1.0)]
-rewards = lambda state, action, next_state: 1.0 if next_state == (1, 1) else 0.0
-result = module.value_iteration(states, actions, transition, rewards, 0.9)
-assert set(result["policy"]) == set(states)
-assert all(result["values"][state] >= 0 for state in states)
-print("gridworld-value-iteration: passed")
+
+def transition(state, action):
+    return [((1, 1), 1.0)]
+
+
+def rewards(state, action, next_state):
+    return 1.0 if next_state == (1, 1) else 0.0
+
+
+def test_gridworld_value_iteration() -> None:
+    states = [(0, 0), (0, 1), (1, 1)]
+    actions = {state: [0] for state in states}
+    result = module.value_iteration(states, actions, transition, rewards, 0.9)
+
+    assert set(result["policy"]) == set(states)
+    assert all(result["values"][state] >= 0 for state in states)

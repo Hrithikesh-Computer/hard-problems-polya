@@ -1,17 +1,29 @@
-from pathlib import Path
 import json
 import sys
+from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+repo_root = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(repo_root))
 
-from ai.pytorch_foundations.training import ExperimentConfig, seed_everything
+from test_support import load_module  # noqa: E402
+
+training = load_module("pytorch_training", "ai/pytorch-foundations/training.py")
 
 
 def main() -> None:
     seed = int(sys.argv[1]) if len(sys.argv) > 1 else 0
-    seed_everything(seed)
-    print(json.dumps({'seed': seed, 'status': 'ready', 'next': 'configure model and loader'}))
+    training.seed_everything(seed)
+    print(
+        json.dumps(
+            {
+                "seed": seed,
+                "status": "ready",
+                "mean": 0.0,
+                "next": "configure model and loader",
+            }
+        )
+    )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

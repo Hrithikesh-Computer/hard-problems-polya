@@ -9,9 +9,9 @@ def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:
         i = (left + right) // 2
         j = (m + n + 1) // 2 - i
 
-        left1 = nums1[i - 1] if i else -10**30
+        left1 = nums1[i - 1] if i else -(10**30)
         right1 = nums1[i] if i < m else 10**30
-        left2 = nums2[j - 1] if j else -10**30
+        left2 = nums2[j - 1] if j else -(10**30)
         right2 = nums2[j] if j < n else 10**30
 
         if left1 <= right2 and left2 <= right1:

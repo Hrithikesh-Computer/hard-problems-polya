@@ -17,12 +17,12 @@ def solve(n: int, a: int, b: int, c: int, x: int) -> int:
     answer = 0
 
     for i in range(1, n + 1):
-        r = x - a*i
+        r = x - a * i
         g = math.gcd(b, c)
         if r < b + c or r % g:
             continue
 
-        lo = max(1, (r - c*n + b - 1) // b)
+        lo = max(1, (r - c * n + b - 1) // b)
         hi = min(n, (r - c) // b)
         if lo > hi:
             continue
@@ -43,6 +43,7 @@ def solve(n: int, a: int, b: int, c: int, x: int) -> int:
 
 def main() -> None:
     import sys
+
     n, a, b, c, x = map(int, sys.stdin.buffer.read().split())
     print(solve(n, a, b, c, x))
 

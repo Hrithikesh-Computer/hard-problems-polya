@@ -30,5 +30,5 @@ def uplift_curve(y_true, treatment, uplift, groups: int = 10):
         control = treatment[selected] == 0
         treated_rate = float(y_true[selected][treated].mean()) if treated.any() else 0.0
         control_rate = float(y_true[selected][control].mean()) if control.any() else 0.0
-        result.append((int(end), treated_rate-control_rate))
+        result.append((int(end), treated_rate - control_rate))
     return result

@@ -10,7 +10,9 @@ def train_test_auc(features_train, features_test, classifier) -> float:
     labels = np.concatenate((np.zeros(len(features_train)), np.ones(len(features_test))))
 
     probabilities = np.zeros(len(features))
-    for train_indices, test_indices in StratifiedKFold(n_splits=5, shuffle=True, random_state=0).split(features, labels):
+    for train_indices, test_indices in StratifiedKFold(n_splits=5, shuffle=True, random_state=0).split(
+        features, labels
+    ):
         model = classifier()
         model.fit(features[train_indices], labels[train_indices])
         probabilities[test_indices] = model.predict_proba(features[test_indices])[:, 1]
@@ -27,9 +29,9 @@ def feature_shift_report(train, test) -> dict[str, float]:
         test_values = np.asarray(test[name], dtype=float)
         train_values = train_values[np.isfinite(train_values)]
         test_values = test_values[np.isfinite(test_values)]
-        if len(train_values)==0 or len(test_values)==0:
+        if len(train_values) == 0 or len(test_values) == 0:
             continue
         pooled = np.concatenate((train_values, test_values))
         scale = float(pooled.std())
-        report[name] = 0.0 if scale == 0 else float((test_values.mean()-train_values.mean())/scale)
+        report[name] = 0.0 if scale == 0 else float((test_values.mean() - train_values.mean()) / scale)
     return report

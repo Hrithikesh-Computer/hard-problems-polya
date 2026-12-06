@@ -1,23 +1,16 @@
-import importlib.util
 import itertools
-import random
 
-base = r"c:\Users\HP\Documents\GitHub\hard-problems-polya\codeforces\1208d-reconstruct-permutation"
+from test_support import load_module
 
-def load(name: str, file: str):
-    spec = importlib.util.spec_from_file_location(name, rf"{base}\{file}")
-    module = importlib.util.module_from_spec(spec)
-    assert spec.loader is not None
-    spec.loader.exec_module(module)
-    return module
+solution = load_module("restore_solution", "codeforces/1208d-reconstruct-permutation/solution.py")
+brute = load_module("restore_brute", "codeforces/1208d-reconstruct-permutation/brute.py")
 
-solution = load("restore_solution", "solution.py")
-brute = load("restore_brute", "brute.py")
 
-randomizer = random.Random(19)
-for n in range(1, 8):
-    for p in itertools.permutations(range(1, n + 1)):
-        s = [sum(p[j] for j in range(i + 1, n) if p[j] > p[i]) for i in range(n)]
-        actual = solution.restore_permutation(s)
-        assert actual == list(p), (p, s, actual)
-print("restore-permutation: passed")
+def test_restore_permutation_exhaustive_small_cases() -> None:
+    for n in range(1, 8):
+        for permutation in itertools.permutations(range(1, n + 1)):
+            suffix_sums = [
+                sum(permutation[j] for j in range(i + 1, n) if permutation[j] > permutation[i]) for i in range(n)
+            ]
+            actual = solution.restore_permutation(suffix_sums)
+            assert actual == list(permutation), (permutation, suffix_sums, actual)

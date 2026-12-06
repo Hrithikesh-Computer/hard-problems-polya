@@ -92,6 +92,7 @@ def dynamic_connectivity(n: int, initial_edges: list[tuple[int, int]], events: l
 
 def main() -> None:
     import sys
+
     data = list(map(int, sys.stdin.buffer.read().split()))
     if not data:
         return

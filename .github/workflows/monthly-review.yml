@@ -1,0 +1,23 @@
+name: Monthly Review
+
+on:
+  schedule:
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+
+jobs:
+  create-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Create monthly review issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create monthly-review --description "Monthly repository review" --color 0E8A16 || true
+          title="Monthly review $(date -u +%Y-%m)"
+          body="Review tracker progress, re-solve success, hint-level trends, repeated mistakes, and next month's priorities."
+          gh issue create --title "$title" --label "monthly-review" --body "$body" || true

@@ -11,13 +11,14 @@ def construct(n: int, d: int) -> list[tuple[int, int]] | None:
             if edge not in seen:
                 seen.add(edge)
                 edges.append((i + 1, j + 1))
-    if len(edges) != d*n:
+    if len(edges) != d * n:
         return None
     return edges
 
 
 def main() -> None:
     import sys
+
     n, d = map(int, sys.stdin.buffer.read().split())
     edges = construct(n, d)
     if edges is None:

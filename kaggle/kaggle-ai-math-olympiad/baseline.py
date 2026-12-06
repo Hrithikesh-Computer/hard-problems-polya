@@ -3,7 +3,7 @@ def majority_answer(candidates: list[str]) -> str:
         raise ValueError("candidates must not be empty")
     frequencies: dict[str, int] = {}
     for candidate in candidates:
-        frequencies[candidate] = frequencies.get(candidate, 0)+1
+        frequencies[candidate] = frequencies.get(candidate, 0) + 1
     return max(frequencies, key=lambda candidate: (frequencies[candidate], candidate))
 
 
@@ -19,5 +19,5 @@ def answer_confidence(candidates: list[str]) -> dict[str, float]:
         return {}
     frequencies: dict[str, int] = {}
     for candidate in candidates:
-        frequencies[candidate] = frequencies.get(candidate, 0)+1
-    return {candidate: count/len(candidates) for candidate, count in frequencies.items()}
+        frequencies[candidate] = frequencies.get(candidate, 0) + 1
+    return {candidate: count / len(candidates) for candidate, count in frequencies.items()}

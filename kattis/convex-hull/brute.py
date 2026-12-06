@@ -1,5 +1,5 @@
 def cross(a: tuple[int, int], b: tuple[int, int], c: tuple[int, int]) -> int:
-    return (b[0]-a[0])*(c[1]-a[1]) - (b[1]-a[1])*(c[0]-a[0])
+    return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
 
 
 def brute_hull(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
@@ -8,12 +8,10 @@ def brute_hull(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
         return points
 
     hull: list[tuple[int, int]] = []
-    n = len(points)
     for i, a in enumerate(points):
         for j, b in enumerate(points):
             if i == j:
                 continue
-            ab = cross(a, b, points[(i+1) % n])
             signs = {cross(a, b, c) for c in points}
             if not signs or max(signs) == 0 or min(signs) == 0:
                 pass

@@ -20,7 +20,7 @@ def cross(a: Point, b: Point, c: Point) -> Fraction:
 def half_plane_intersection(lines: list[Line]) -> list[Point] | None:
     candidates: list[Point] = []
     for i, line_a in enumerate(lines):
-        for line_b in lines[i + 1:]:
+        for line_b in lines[i + 1 :]:
             try:
                 point = line_intersection(line_a, line_b)
             except ValueError:
