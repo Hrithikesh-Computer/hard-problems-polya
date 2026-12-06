@@ -1,0 +1,244 @@
+# Hard Problems, Polya's Way
+
+A practice repo applying George Pólya's *How to Solve It* to **difficult problems only** from LeetCode, Project Euler, Kattis, Kaggle, Codeforces, AtCoder, and CSES, with a dedicated track for **computational geometry and physics computation**.
+
+**Goal:** build deep problem-solving ability. Few problems, studied thoroughly, beat many problems solved shallowly.
+
+> Ratings change over time and differ by site. Check the current rating before adding a problem to `tracker.md`. Problem numbers below are starting points to verify, not guarantees.
+
+## 1. What Counts as Difficult
+
+| Platform | Filter |
+|---|---|
+| LeetCode | Difficulty = **Hard** (and contest Q4) |
+| Project Euler | Difficulty rating **40%+**; sort by difficulty in the archive. Early problems (roughly up to #300) may have inflated ratings, so use your judgment. |
+| Kattis | Difficulty **7.0+** |
+| Codeforces | Problem rating **1900+** |
+| AtCoder | ABC problems F/G, ARC B and above |
+| CSES | Advanced Techniques and later sections |
+| Kaggle | Featured / Research competitions with large leaderboards; not Getting Started |
+| Geometry / physics | Requires exact predicates, sweep lines, or numerical methods with error analysis (see section 6.7). |
+
+## 2. Pólya's Four Phases
+
+| Phase | Question | Write down |
+|---|---|---|
+| 1. Understand | What is the unknown? What is given? What is the condition? | Unknown, data, constraints, a small example, problem in your own words |
+| 2. Plan | Have I seen this or part of it before? Can I solve a simpler or special case first? | Related problems, simpler variants, candidate strategies |
+| 3. Carry out | Is each step correct, and can I prove it? | Code and a short correctness argument |
+| 4. Look back | Can I check the result, derive it differently, or reuse the method? | Complexity, alternatives, lessons, pattern notes |
+
+Heuristics checklist:
+- Restate the problem in different words.
+- Draw a figure or work a small case by hand.
+- Split the condition into parts; ask whether each can be satisfied alone.
+- Solve a simpler problem first (small n, one dimension, fewer constraints).
+- Solve a related problem (more general, more special, or analogous).
+- Work backwards from the unknown.
+- Introduce an auxiliary element (extra variable, sorted copy, prefix sums, graph model, invariant).
+- Ask whether the result or method can solve another problem.
+
+## 3. Adjustments for Hard Problems
+
+1. **Time budget:** 2–4 hours per problem, spread over several sessions. Sleeping on it is part of the method.
+2. **Phase 1 and 2:** spend at least 40% of the time here. Most hard problems are solved on paper.
+3. **Hint ladder:** use only the next step when stuck for 45+ minutes:
+   1. Re-read the statement and constraints; constraints often reveal the complexity.
+   2. Look at topic tags only.
+   3. Read one hint or the first line of the editorial.
+   4. Read the full editorial, close it, and implement from memory the next day.
+4. **Always write a brute force first**, then use it for random stress tests against the fast solution.
+5. **Prove or argue correctness** in Phase 3. A hard problem solved by luck teaches nothing.
+6. **Record the key insight in one sentence.** If you can't, you haven't understood the solution yet.
+7. **Prerequisites:** if a problem needs a technique you don't know, pause and learn it on an easier problem, then return. This is Pólya's “solve a related, simpler problem.”
+
+## 4. Repository Structure
+
+```text
+hard-problems-polya/
+├── README.md
+├── TEMPLATE.md
+├── tracker.md
+├── patterns/
+│   ├── binary-search-on-answer.md
+│   ├── dp-intervals.md
+│   ├── dp-bitmask.md
+│   ├── monotonic-stack-queue.md
+│   ├── segment-tree-bit.md
+│   ├── graph-shortest-paths.md
+│   ├── union-find.md
+│   ├── number-theory.md
+│   ├── geometry-primitives.md
+│   ├── convex-hull-sweep-line.md
+│   ├── numerical-precision.md
+│   ├── ode-integration.md
+│   ├── pde-finite-difference.md
+│   ├── monte-carlo.md
+│   └── ml-validation-strategy.md
+├── leetcode/0004-median-of-two-sorted-arrays/
+│   ├── notes.md
+│   ├── solution.py
+│   └── brute.py
+├── project-euler/
+├── kattis/
+├── codeforces/
+├── atcoder/
+├── cses/
+├── geometry/
+├── physics/
+├── kaggle/
+└── reviews/
+```
+
+Name problem folders `<number>-<slug>`.
+
+## 5. Per-Problem Template
+
+Copy [`TEMPLATE.md`](TEMPLATE.md) into a problem folder as `notes.md`. For geometry and physics problems, include the setup block from that template between Phase 2 and Phase 3.
+
+## 6. Curated Problem Lists
+
+Work through each list in order. Verify current ratings and record status in `tracker.md`.
+
+### 6.1 LeetCode (Hard)
+
+**Arrays, strings, hashing, windows:** 41 First Missing Positive; 42 Trapping Rain Water; 76 Minimum Window Substring; 239 Sliding Window Maximum; 149 Max Points on a Line.
+
+**Binary search and divide and conquer:** 4 Median of Two Sorted Arrays; 410 Split Array Largest Sum; 315 Count of Smaller Numbers After Self; 493 Reverse Pairs; 327 Count of Range Sum.
+
+**Stacks, heaps, design:** 84 Largest Rectangle in Histogram; 85 Maximal Rectangle; 218 The Skyline Problem; 295 Find Median from Data Stream; 23 Merge k Sorted Lists; 25 Reverse Nodes in k-Group; 460 LFU Cache.
+
+**Dynamic programming:** 10 Regular Expression Matching; 44 Wildcard Matching; 32 Longest Valid Parentheses; 132 Palindrome Partitioning II; 174 Dungeon Game; 188 Best Time to Buy and Sell Stock IV; 312 Burst Balloons; 887 Super Egg Drop; 1235 Maximum Profit in Job Scheduling.
+
+**Backtracking and search:** 37 Sudoku Solver; 51 N-Queens; 140 Word Break II; 301 Remove Invalid Parentheses; 212 Word Search II.
+
+**Graphs and trees:** 124 Binary Tree Maximum Path Sum; 126 Word Ladder II; 297 Serialize and Deserialize Binary Tree; 329 Longest Increasing Path in a Matrix; 332 Reconstruct Itinerary; 685 Redundant Connection II.
+
+Also attempt every weekly contest Q4 you can, after the contest ends.
+
+### 6.2 Project Euler (rating 40%+)
+
+Choose archive problems by difficulty and topic. Early problems (roughly up to #300) can have inflated ratings; judge by your own experience too.
+
+- Pell / Diophantine equations: #66, #100, #108, #110.
+- Combinatorial counting and DP: #114, #115, #116, #117.
+- Number theory: choose problems tagged with totient, multiplicative functions, or sieves.
+- Probability and expected value: choose problems with “expected” in the title.
+- Geometry / lattice points: e.g. #233.
+
+Do not look up solutions beyond the first hundred problems; the site's code of conduct prohibits sharing them. Use the hint ladder for your own thinking, not published answers.
+
+### 6.3 Kattis (difficulty 7.0+)
+
+Filter the problem list by difficulty and sort descending. Target one topic per week: max flow / matching, convex hull and geometry, suffix structures, heavy DP, number theory, or segment trees. Solve in your contest language and mind strict time limits and stdin/stdout format.
+
+### 6.4 Codeforces (rating 1900+)
+
+Start with ratings 1900–2200, then 2200–2500. Prefer Div. 1 C/D and Div. 2 E/F. After solving, read the editorial even if you solved it and compare approaches (Phase 4).
+
+### 6.5 AtCoder and CSES
+
+- AtCoder: ABC F/G problems, then ARC B/C.
+- CSES: Advanced Techniques, hard Sorting and Searching cases, Range Queries, Graph Algorithms (flows), and Mathematics.
+
+### 6.6 Kaggle (hard)
+
+Choose Featured or Research competitions (past ones are fine). Examples: M5 Forecasting, Jane Street Market Prediction, Google Landmark Recognition, AI Mathematical Olympiad.
+
+Pólya mapping:
+1. **Understand:** target, metric, data dictionary, leakage risks, train/test split logic.
+2. **Plan:** simple baseline first; review top public notebooks and similar past competitions.
+3. **Carry out:** reliable cross-validation that matches the test split, then iterate.
+4. **Look back:** error analysis, read top solution write-ups, document what mattered.
+
+### 6.7 Geometry and Physics Computation Track
+
+Two halves, with different skills: computational geometry (exact reasoning with points, lines, polygons, circles) and physics computation (model a physical system, then solve it numerically).
+
+#### A. Geometry: learn in this order
+
+1. Primitives: dot product, cross product, orientation test, signed area, point-segment distance.
+2. Segment intersection, point in polygon, polygon area, Pick's theorem.
+3. Convex hull (monotone chain), rotating calipers.
+4. Sweep line (events sorted by x, balanced structure for the active set).
+5. Closest pair of points, half-plane intersection, minimum enclosing circle.
+6. Circle problems: intersections, tangents, union area.
+
+LeetCode geometry-heavy problems: 587 Erect the Fence; 1924 Erect the Fence II; 850 Rectangle Area II; 391 Perfect Rectangle; 218 The Skyline Problem; 149 Max Points on a Line; 1610 Maximum Number of Visible Points; 1453 Maximum Number of Darts Inside of a Circular Dartboard; 1515 Best Position for a Service Centre; 335 Self Crossing.
+
+CSES Geometry: Point Location Test, Line Segment Intersection, Polygon Area, Point in Polygon, Polygon Lattice Points, Minimum Euclidean Distance, Convex Hull, Maximum Manhattan Distances, Intersection Points.
+
+Kattis: filter by geometry; target convex hull, closest pair, polygon area, point in polygon, then 7.0+ geometry problems. Codeforces / AtCoder: filter by geometry tag and rating 1900+.
+
+Project Euler examples (verify ratings): #165 Intersections, #177 Integer angled quadrilaterals, #195 Inscribed circles of triangles with one angle of 60 degrees, #233 Lattice points on a circle, #252 Convex holes, #504 Square on the inside, #587 Concave triangle.
+
+#### B. Physics computation: learn in this order
+
+1. Event-based simulation: elastic collisions, bouncing balls, billiards (compute next collision time, jump to it, repeat).
+2. ODE integration: Euler vs RK4 vs symplectic (velocity Verlet); projectile with drag, pendulum, spring-mass.
+3. N-body and orbits: gravitational simulation, energy drift, step-size choice.
+4. PDEs by finite differences: 1D heat equation, 1D wave equation, 2D Poisson/Laplace.
+5. Monte Carlo: random walks, estimating areas and integrals, Ising model.
+6. Optics and ray problems: reflection, refraction (Snell's law), ray-circle and ray-segment intersection.
+7. Fields and forces: Coulomb/gravity superposition, Lorentz force on a charged particle.
+
+Problems and mini-projects: Project Euler #144 (laser beam in an ellipse), #607 (Marsh crossing), #449 (volume of a coated ellipsoid); LeetCode 735 Asteroid Collision, 2751 Robot Collisions, 1503 Last Moment Before All Ants Fall Out of a Plank (ghost-ants trick), 407 Trapping Rain Water II; Kaggle Google Brain Ventilator Pressure Prediction, Higgs Boson ML Challenge, TrackML Particle Tracking, LANL Earthquake Prediction, Predicting Molecular Properties; simulation competitions such as Lux AI, Halite, Kore.
+
+Own mini-projects (each in `physics/<name>/` with a short report): bouncing balls with exact collision times; double pendulum comparing Euler, RK4, and Verlet with energy-error plots; solar-system N-body with a symplectic integrator; 1D heat equation comparing explicit and implicit schemes and stability limit; 2D Ising model with Metropolis Monte Carlo; ray tracer for circles and mirrors with Snell's law.
+
+**Precision rules:** Prefer integers and exact predicates (cross-product sign) over angles and slopes whenever input is integer. If floating point is necessary, use `eps` consistently (e.g. `1e-9`), compare with `abs(a-b) < eps`, and never test floats with `==`. Avoid `acos` / `atan2` near limits and subtracting nearly equal numbers. Test collinear, duplicate, one-point, zero-area, and touching-but-not-crossing cases. For physics, halve the step size when a result looks wrong; a large answer change indicates numerical error, not necessarily a modelling error.
+
+Concrete checks: dimensional analysis; conservation of energy, momentum, angular momentum, area, or probability; symmetry under rotate/reflect/translate/scale; limiting cases; convergence when halving time step or mesh size; comparison with an analytic solution or exact brute force.
+
+## 7. Weekly Routine
+
+| Day | Activity |
+|---|---|
+| Mon | Phase 1–2 of the week's main problem (paper only, no code) |
+| Tue–Wed | Phase 3: brute force, then fast solution |
+| Thu | Phase 4, notes, and pattern entry |
+| Fri | Geometry / physics track: one problem or mini-project step (alternate weekly) |
+| Sat | Kaggle work or a timed contest, plus a Kattis or Euler problem if time allows |
+| Sun | Weekly review and re-solve one old hard problem from scratch |
+
+Target: 2–4 hard problems per week, plus one Kaggle milestone.
+
+## 8. Spaced Repetition
+
+Re-solve each hard problem without notes after 1 week, 1 month, and 3 months. If a re-solve fails, reset the schedule and review the pattern file.
+
+Tracker columns: `#`, `Platform`, `Problem`, `Rating`, `Tags`, `Started`, `Solved`, `Hint level`, `Next review`, `Status`.
+
+## 9. Weekly Review
+
+Create `reviews/YYYY-Www.md` with: hard problems solved / attempted; highest hint level used and why; which Pólya step was skipped or rushed; missing prerequisite technique; new patterns; repeated mistakes; next week's plan.
+
+## 10. Pattern Notebook
+
+Each `patterns/*.md` entry should record:
+- **Recognise it when:** keywords in statement / constraints.
+- **Core idea:** the reusable reasoning.
+- **Template code:** a compact implementation or a link.
+- **Problems that used it:** links to folders.
+- **Common pitfalls:** edge cases and failure modes.
+
+This is the answer to Pólya's question “Have you seen it before?”
+
+## 11. Metrics (review monthly)
+
+Track hard problems solved per platform; percentage solved at hint level 0–1; average time to solve (should fall slowly); re-solve success rate; documented patterns; contest rating trend (Codeforces / AtCoder / LeetCode).
+
+## 12. Getting Started
+
+- [ ] Create the repo with this README, `TEMPLATE.md`, `tracker.md`, and `patterns/`.
+- [ ] Verify ratings and update lists in section 6 as you go.
+- [ ] Start with the scaffolded LeetCode 4 (Median of Two Sorted Arrays): implement the brute-force version, then the optimized solution, and stress-test both.
+- [ ] Pick one Project Euler problem at 40%+ and write its Phase 1 and 2.
+- [ ] Add the geometry / physics block to `TEMPLATE.md` and write `patterns/geometry-primitives.md` (cross product, orientation, segment intersection).
+- [ ] Fix a weekly review time.
+- [ ] Commit message style: `leetcode: 0042 trapping-rain-water (two pointers + stack)`.
+
+## References
+
+- G. Pólya, *How to Solve It* (1945).
+- LeetCode, Project Euler, Kattis, Codeforces, AtCoder, CSES, Kaggle.

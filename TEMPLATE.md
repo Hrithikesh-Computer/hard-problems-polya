@@ -1,0 +1,51 @@
+# <Problem title>
+
+- Platform / link:
+- Difficulty (site rating):
+- Date started: | Date solved: | Total time:
+- Hint ladder level reached (0–4):
+
+## 1. Understand
+
+- **Unknown:**
+- **Given / data:**
+- **Condition / constraints (and what complexity they imply):**
+- **In my own words:**
+- **Small example worked by hand:**
+- **Edge cases:**
+
+## 2. Plan
+
+- **Seen this or part of it before?**
+- **Related problem I already solved:**
+- **Simpler version I can solve first:**
+- **Brute force + complexity:**
+- **Ideas tried that FAILED (and why):**
+- **Key insight:**
+
+## 2b. Geometry / Physics Setup
+
+Include this block for geometry and physics problems.
+
+- **Coordinate system, units, sign conventions:**
+- **Model and assumptions** (point mass? rigid? frictionless? 2D or 3D?):
+- **Degenerate cases** (collinear, coincident points, zero-length, tangent):
+- **Integer or floating point?** If integer, use exact predicates (cross product). If float, state `eps` and why:
+- **Limiting / special cases with known answers** (Pólya's “simpler problem”):
+- **Checks I will run:** dimensional analysis, conservation, symmetry, limiting cases, convergence, analytic or exact brute-force comparison.
+
+## 3. Carry Out
+
+- **Algorithm steps:**
+- **Why it is correct (invariant / proof sketch):**
+- **Code:** `solution.py`; brute force: `brute.py`
+
+## 4. Look Back
+
+- **Stress test passed?** (N random cases)
+- **Time / space complexity:**
+- **Alternative solutions:**
+- **Key insight in ONE sentence:**
+- **What blocked me:**
+- **Where else can this idea be used?** (link `patterns/`)
+- **Re-solve dates:** +1 week / +1 month / +3 months
