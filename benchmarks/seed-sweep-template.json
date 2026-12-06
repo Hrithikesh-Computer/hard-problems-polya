@@ -1,0 +1,7 @@
+{
+  "seeds": [0, 1, 2, 3, 4],
+  "metric": "held_out_accuracy",
+  "expect_mean": null,
+  "expect_std": null,
+  "failure_threshold": null
+}

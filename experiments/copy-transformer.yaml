@@ -1,0 +1,11 @@
+name: copy-transformer
+seed: 2
+epochs: 20
+learning_rate: 0.0003
+batch_size: 64
+model:
+  name: TinyTransformer
+  vocabulary_size: 32
+  embedding_size: 32
+  heads: 4
+  layers: 2

@@ -97,3 +97,13 @@ Recommended progression:
 - MLP -> CNN -> RNN -> transformer.
 - Gridworld -> adversarial classifier -> robust RL.
 - Kaggle baseline -> leakage check -> adversarial validation -> error analysis.
+
+### 8. Framework implementation track
+
+1. Recreate XOR in NumPy and PyTorch; compare gradients and seeds.
+2. Add a tiny CNN and held-out image split.
+3. Add a tiny transformer copy task with causal masking.
+4. Run five-seed sweeps, save checkpoints, and create benchmark reports.
+5. Prepare and validate Kaggle-compatible CSV submissions.
+
+Use `.venv` with Python 3.12 for reproducible framework experiments.

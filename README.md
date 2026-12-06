@@ -87,7 +87,12 @@ hard-problems-polya/
 ├── geometry/
 ├── physics/
 ├── kaggle/
-└── reviews/
+├── ai/
+├── experiments/
+├── benchmarks/
+├── scripts/
+├── reviews/
+└── .github/workflows/
 ```
 
 Name problem folders `<number>-<slug>`.

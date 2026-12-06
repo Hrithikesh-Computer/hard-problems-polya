@@ -1,0 +1,10 @@
+name: xor-pytorch
+seed: 0
+epochs: 100
+learning_rate: 0.01
+batch_size: 4
+model:
+  name: MLP
+  input_size: 2
+  hidden_size: 8
+  output_size: 2

@@ -48,3 +48,5 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | — | Kaggle | AI Mathematical Olympiad | Research competition | Reasoning, verifier ranking | 2026-12-06 |  | 0 |  | Planned |
 | — | Kaggle | Toxic Comment Classification | Featured NLP competition | Text, multilabel AUC | 2026-12-06 |  | 0 |  | Planned |
 | — | Kaggle | Deepfake Detection Challenge | Research competition | Video, temporal validation | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | PyTorch Foundations: MLP/CNN/Transformer | Advanced practice | PyTorch, device, reproducibility | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| — | Kaggle | Submission and Benchmark Harness | Infrastructure | CSV validation, seed sweeps | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
