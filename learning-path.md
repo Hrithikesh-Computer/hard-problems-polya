@@ -59,8 +59,41 @@ For every problem, complete this sequence: small example, simple special case, f
 3. Tiny transformer copy task: scaled dot-product attention, causal masking, positional routing, and length generalization.
 4. Adversarial neural network: FGSM/PGD attacks, adversarial training, and empirical robustness.
 
+### 7A. Neural-network foundations
+
+1. MLP from scratch: XOR.
+2. CNN from scratch: convolution, stride, padding, and pooling.
+3. RNN from scratch: recurrent state and backpropagation through time.
+4. Tiny GAN: minimax optimization and mode-collapse diagnostics.
+5. Graph neural network: permutation-invariant message passing.
+6. Diffusion toy: forward noise and reverse denoising.
+
+### 7B. AI systems and optimization
+
+1. Tiny transformer: copy, retrieve, sort, and length-generalization tasks.
+2. Bayesian hyperparameter optimization: surrogate and acquisition models.
+3. Neural architecture search: Pareto accuracy/cost tradeoffs.
+4. Reinforcement-learning gridworld: exact Bellman baselines before deep RL.
+
+### 7C. Responsible and robust AI
+
+1. Adversarial neural network: FGSM and PGD.
+2. Model calibration and fairness: reliability plus group-error analysis.
+3. Data poisoning/backdoor detection: anomaly and retraining checks.
+4. Sparse feature interpretability: fidelity and perturbation stability.
+
+### 7D. Kaggle AI direction
+
+1. Toxic-comment classification: TF-IDF, character features, transformer.
+2. Deepfake detection: subject-wise split and temporal aggregation.
+3. RSNA pneumonia detection: subject-level split and localization metric.
+4. AI Mathematical Olympiad: verifier-guided answer/proof ranking.
+
 Recommended progression:
 
 - MLP -> gridworld -> adversarial classifier -> tiny transformer.
 - Use small deterministic implementations and brute-force baselines before frameworks.
 - Record training curves, held-out data, seed sensitivity, and failure modes.
+- MLP -> CNN -> RNN -> transformer.
+- Gridworld -> adversarial classifier -> robust RL.
+- Kaggle baseline -> leakage check -> adversarial validation -> error analysis.

@@ -1,0 +1,17 @@
+# Graph Neural Network Message Passing
+
+- Platform / link: Own AI/graph mini-project
+- Difficulty: Advanced graph learning
+
+## Understand
+
+- Unknown: Learn node or graph-level predictions by propagating neighbor information.
+- Given: Graph adjacency, node features, and optional labels.
+- Conditions: Preserve permutation equivariance and compare neighbor aggregation choices.
+- Edge cases: isolated nodes, directed edges, duplicate edges, disconnected components.
+
+## Plan
+
+- Simplest case: Two-node path graph with constant features.
+- Brute force: Full graph feature flattening for small graphs.
+- Key insight: Repeated permutation-invariant neighbor aggregation gives GNNs a locality-based receptive field.

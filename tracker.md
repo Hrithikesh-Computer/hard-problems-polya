@@ -35,3 +35,17 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | — | AI | Reinforcement Learning Gridworld | Advanced practice | Bellman equations, value/Q iteration | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | Tiny Transformer Copy Task | Advanced practice | Attention, autoregressive modeling | 2026-12-06 |  | 0 |  | Planned |
 | — | AI | Adversarial Neural Network | Advanced practice | FGSM, PGD, adversarial training | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | CNN from Scratch: Convolution and Pooling | Advanced practice | CNN, receptive fields | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | RNN from Scratch: Sequence Modeling | Advanced practice | RNN, BPTT, gradients | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Tiny GAN | Advanced practice | Generative modeling, minimax | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Graph Neural Network Message Passing | Advanced practice | GNN, permutation invariance | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Diffusion Denoising Toy | Advanced practice | Diffusion, score/noise modeling | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Bayesian Hyperparameter Optimization | Advanced practice | Surrogate models, acquisition | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Neural Architecture Search | Advanced practice | Pareto optimization, NAS | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Model Calibration and Fairness | Advanced practice | Reliability, group metrics | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Data Poisoning and Backdoor Detection | Advanced practice | ML security, anomaly detection | 2026-12-06 |  | 0 |  | Planned |
+| — | AI | Sparse Feature Interpretability | Advanced practice | SHAP-like perturbation, sparse explanation | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | RSNA Pneumonia Detection | Research competition | Medical vision, localization | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | AI Mathematical Olympiad | Research competition | Reasoning, verifier ranking | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | Toxic Comment Classification | Featured NLP competition | Text, multilabel AUC | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | Deepfake Detection Challenge | Research competition | Video, temporal validation | 2026-12-06 |  | 0 |  | Planned |
