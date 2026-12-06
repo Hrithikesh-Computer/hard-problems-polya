@@ -38,4 +38,16 @@ Work in this order; do not move to the next stage until you can explain the inva
 3. Cylindrical event features and graph baselines.
 4. Metric-matched error analysis.
 
+## 6. Out-of-the-box cross-disciplinary track
+
+1. Minimum enclosing circle: randomized incremental geometry.
+2. N-body symplectic mini-project: conservation and step-size convergence.
+3. Random-walk hitting times: exact recurrences plus Monte Carlo validation.
+4. Causal uplift simulation: counterfactual learner and uplift curves.
+5. Adversarial validation: distribution-shift diagnosis.
+6. PID pendulum: control stability and actuator saturation.
+7. Hash-fingerprint design: universal hashing and collision bounds.
+
+For these projects, record the model assumptions and uncertainty explicitly. Out-of-the-box problems should be validated with both an analytic/simpler case and an independent numerical or brute-force method.
+
 For every problem, complete this sequence: small example, simple special case, failed idea, brute force, invariant, proof, implementation, stress test, re-solve, pattern link.

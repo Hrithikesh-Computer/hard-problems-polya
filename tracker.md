@@ -24,3 +24,10 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | — | Physics | Lorenz System and Chaos | Advanced practice | RK4, chaos, Lyapunov divergence | 2026-12-06 |  | 0 |  | Planned |
 | — | Physics | 1D Poisson: Jacobi vs Conjugate Gradient | Advanced practice | PDE discretization, iterative linear algebra | 2026-12-06 |  | 0 |  | Planned |
 | — | Kaggle | TrackML Particle Tracking | Research (past competition) | Graphs, geometry, RANSAC, tracks | 2026-12-06 |  | 0 |  | Planned |
+| — | Geometry | Minimum Enclosing Circle | Advanced practice | Randomized incremental geometry | 2026-12-06 |  | 0 |  | Planned |
+| — | Physics | N-Body Symplectic Mini-Project | Advanced practice | Symplectic integration, conservation | 2026-12-06 |  | 0 |  | Planned |
+| — | Probability | Random-Walk Hitting Times | Advanced practice | Markov chains, Monte Carlo | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | Causal Uplift Simulation | Research practice | Causal ML, uplift modeling | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | Adversarial Validation | Research practice | Distribution shift, validation | 2026-12-06 |  | 0 |  | Planned |
+| — | Control | PID Pendulum | Advanced practice | PID control, stability | 2026-12-06 |  | 0 |  | Planned |
+| — | Crypto | Hash-Fingerprint Design | Research practice | Universal hashing, collisions | 2026-12-06 |  | 0 |  | Planned |

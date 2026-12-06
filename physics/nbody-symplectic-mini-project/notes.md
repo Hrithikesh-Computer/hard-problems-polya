@@ -1,0 +1,29 @@
+# N-Body Symplectic Mini-Project
+
+- Platform / link: Own out-of-box numerical physics project
+- Difficulty: Advanced numerical dynamics
+
+## Understand
+
+- Unknown: Orbital trajectories and long-run energy error.
+- Given: Gravitating point masses, positions, velocities, G, and time horizon.
+- Assumptions: 2D, Newtonian gravity, no collisions initially.
+- Edge cases: Close encounters, coincident positions, zero mass, unstable steps.
+
+## Plan
+
+- Simplest case: Two-body circular orbit.
+- Brute reference: Very small-step RK4 / high precision integration.
+- Key insight: Velocity Verlet is symplectic, so it limits secular energy drift even if short-term position error remains.
+
+## Carry Out
+
+- State and units:
+- Steps:
+- Proof and conservation checks:
+- Code: `solution.py`; brute: `reference.py`
+
+## Look Back
+
+- Halve dt and compare.
+- Check momentum, angular momentum, and energy behavior.
