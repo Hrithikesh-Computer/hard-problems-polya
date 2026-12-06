@@ -4,3 +4,23 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 
 | # | Platform | Problem | Rating | Tags | Started | Solved | Hint level | Next review | Status |
 |---|----------|---------|--------|------|---------|--------|-----------|-------------|--------|
+| 4 | LeetCode | Median of Two Sorted Arrays | Hard (verify) | Binary search, partition search | 2026-12-06 |  | 0 |  | Planned |
+| 66 | Project Euler | Diophantine Equation | 40%+ (verify) | Continued fractions, Pell equations | 2026-12-06 |  | 0 |  | Planned |
+| — | Kattis | Convex Hull | 7.0+ (verify) | Computational geometry, convex hull | 2026-12-06 |  | 0 |  | Planned |
+| 1208D | Codeforces | Restore Permutation | 1900+ (verify) | Fenwick tree, binary search | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| ABC315G | AtCoder | Ai + Bj + Ck = X | 550 points (ABC G) | Modular arithmetic, congruences | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| 2143 | CSES | Reachability Queries | Advanced (verify) | SCC, bitsets, DAG DP | 2026-12-06 |  | 0 |  | Planned |
+| — | Geometry | Convex Hull Monotonic Chain | Practice | Cross products, convex hull | 2026-12-06 |  | 0 |  | Planned |
+| — | Physics | Double Pendulum: RK4 vs Verlet | Practice | ODEs, numerical stability | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | M5 Forecasting Accuracy | Featured | Forecasting, validation, hierarchy | 2026-12-06 |  | 0 |  | Planned |
+| 1515 | LeetCode | Best Position for a Service Centre | Hard (verify) | Geometric median, numerical optimization | 2026-12-06 |  | 0 |  | Planned |
+| 2581 | LeetCode | Count Number of Possible Root Nodes | Hard (verify) | Rerooting DP, trees | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| 252 | Project Euler | Convex Holes | 40%+ (verify) | Empty convex polygons, exact geometry | 2026-12-06 |  | 0 |  | Planned |
+| 607 | Project Euler | Marsh Crossing | 40%+ (verify) | Refraction, nonlinear optimization | 2026-12-06 |  | 0 |  | Planned |
+| 1439C | Codeforces | Greedy Shopping | 2300+ candidate (verify) | Segment tree, range chmin, binary search | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| 2133 | CSES | Dynamic Connectivity | Advanced | Offline rollback DSU, segment tree | 2026-12-06 | 2026-12-06 | 0 |  | Implemented |
+| — | Kattis | Joint Jog Jam | Geometry (verify) | Convex quadratic maximum | 2026-12-06 |  | 0 |  | Planned |
+| — | Geometry | Half-Plane Intersection | Advanced practice | Rotating sweep, deque, rational arithmetic | 2026-12-06 |  | 0 |  | Planned |
+| — | Physics | Lorenz System and Chaos | Advanced practice | RK4, chaos, Lyapunov divergence | 2026-12-06 |  | 0 |  | Planned |
+| — | Physics | 1D Poisson: Jacobi vs Conjugate Gradient | Advanced practice | PDE discretization, iterative linear algebra | 2026-12-06 |  | 0 |  | Planned |
+| — | Kaggle | TrackML Particle Tracking | Research (past competition) | Graphs, geometry, RANSAC, tracks | 2026-12-06 |  | 0 |  | Planned |

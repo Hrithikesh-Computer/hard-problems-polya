@@ -1,0 +1,40 @@
+# Restore Permutation
+
+- Platform / link: Codeforces 1208D / https://codeforces.com/problemset/problem/1208/D
+- Difficulty (site rating): 1900+ candidate (verify current rating)
+- Date started: | Date solved: | Total time:
+- Hint ladder level reached (0–4):
+
+## 1. Understand
+
+- **Unknown:** A permutation whose prefix sums of elements strictly greater than each value equal the given array.
+- **Given / data:** Prefix-sum-for-value array s; permutation length n.
+- **Condition / constraints:** Recover a permutation from 1..n satisfying s[i] = sum of chosen values greater than p[i].
+- **In my own words:** Reconstruct a permutation from suffix contributions to the right of each position.
+- **Small example worked by hand:**
+- **Edge cases:** n = 1; s = all zero; s descending.
+
+## 2. Plan
+
+- **Seen this or part of it before?**
+- **Related problem I already solved:**
+- **Simpler version I can solve first:** Work from right to left on n <= 5.
+- **Brute force + complexity:** Generate all permutations; O(n*n!).
+- **Ideas tried that FAILED (and why):**
+- **Key insight:**
+
+## 3. Carry Out
+
+- **Algorithm steps:**
+- **Why it is correct (invariant / proof sketch):**
+- **Code:** `solution.py`; brute force: `brute.py`
+
+## 4. Look Back
+
+- **Stress test passed?**
+- **Time / space complexity:**
+- **Alternative solutions:**
+- **Key insight in ONE sentence:**
+- **What blocked me:**
+- **Where else can this idea be used?**
+- **Re-solve dates:** +1 week / +1 month / +3 months

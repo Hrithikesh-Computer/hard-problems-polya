@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.venv/
+venv/
+
+# Editors and OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Notebook and data artifacts
+.ipynb_checkpoints/
+data/
+*.csv
+*.zip
+*.tar
+*.gz
+
+# Models and submissions
+*.pth
+*.onnx
+*.joblib
+*.pkl
+*.model
+submission*.csv

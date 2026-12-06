@@ -1,0 +1,34 @@
+# Dynamic Connectivity
+
+- Platform / link: CSES / https://cses.fi/problemset/task/2133
+- Difficulty (site rating): Advanced Techniques / high
+- Date started: | Date solved: | Total time:
+- Hint ladder level reached (0–4):
+
+## 1. Understand
+
+- Unknown: Answer whether two vertices are connected after every edge update.
+- Given / data: A graph, edge insertions/deletions, and connectivity queries.
+- Condition / constraints: Process updates and queries in one timeline.
+- In my own words: Maintain components despite offline edge toggles.
+- Small example worked by hand:
+- Edge cases: Parallel? Bridges? Self-loops? Repeated updates of same edge.
+
+## 2. Plan
+
+- Simplest special case: Static graph plus DFS per query.
+- Brute force: Rebuild/re-run DSU after every update.
+- Key insight:
+
+## 3. Carry Out
+
+- Algorithm steps:
+- Why it is correct:
+- Code: `solution.py`; brute force: `brute.py`
+
+## 4. Look Back
+
+- Stress test passed?
+- Time / space complexity:
+- Alternative solutions:
+- Re-solve dates: +1 week / +1 month / +3 months

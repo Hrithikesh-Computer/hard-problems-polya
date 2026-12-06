@@ -1,0 +1,34 @@
+# TrackML Particle Tracking
+
+- Platform / link: Kaggle TrackML / https://www.kaggle.com/c/trackml-particle-identification
+- Difficulty (site rating): Research-scale featured competition
+- Date started: | Date solved: | Total time:
+- Hint ladder level reached (0–4):
+
+## 1. Understand
+
+- Unknown: Assign detector hits to charged-particle tracks.
+- Given / data: Detector geometry, per-hit coordinates, truth labels in training events.
+- Condition / constraints: Reproduce the competition metric and event-level submission format.
+- In my own words: Recover curved trajectories from sparse detector hits.
+- Small example worked by hand:
+- Edge cases: Noise hits, high pileup, shared hits, missing detector layers.
+
+## 2. Plan
+
+- Simplest special case: RANSAC-style lines on a two-layer event subset.
+- Brute force: Exhaustive pairwise hit connections for tiny events.
+- Key insight:
+
+## 3. Carry Out
+
+- Algorithm steps:
+- Why it is correct:
+- Code: `baseline.py`
+
+## 4. Look Back
+
+- Stress test passed?
+- Time / space complexity:
+- Alternative solutions:
+- Re-solve dates: +1 week / +1 month / +3 months
