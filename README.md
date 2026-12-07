@@ -1,7 +1,7 @@
 # Hard Problems, Polya's Way
 
-[![Python Tests](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/python-tests.yml/badge.svg)](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/python-tests.yml)
-[![CodeQL](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/codeql.yml/badge.svg)](https://github.com/HYBRID/Hard-Problems-Polya/actions/workflows/codeql.yml)
+[![Python Tests](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/python-tests.yml/badge.svg)](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/python-tests.yml)
+[![CodeQL](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/codeql.yml/badge.svg)](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A practice repo applying George Pólya's *How to Solve It* to **difficult problems only** from LeetCode, Project Euler, Kattis, Kaggle, Codeforces, AtCoder, and CSES, with a dedicated track for **computational geometry and physics computation**.
@@ -239,13 +239,31 @@ Track hard problems solved per platform; percentage solved at hint level 0–1; 
 
 ## 12. Getting Started
 
-- [ ] Create the repo with this README, `TEMPLATE.md`, `tracker.md`, and `patterns/`.
-- [ ] Verify ratings and update lists in section 6 as you go.
-- [ ] Start with the scaffolded LeetCode 4 (Median of Two Sorted Arrays): implement the brute-force version, then the optimized solution, and stress-test both.
-- [ ] Pick one Project Euler problem at 40%+ and write its Phase 1 and 2.
-- [ ] Add the geometry / physics block to `TEMPLATE.md` and write `patterns/geometry-primitives.md` (cross product, orientation, segment intersection).
-- [ ] Fix a weekly review time.
-- [ ] Commit message style: `leetcode: 0042 trapping-rain-water (two pointers + stack)`.
+Use Python 3.12 or newer. From the repository root, create an isolated environment and install the pinned development and problem-track dependencies:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+On macOS or Linux, activate the environment with `. .venv/bin/activate` instead. The requirements file includes the scientific and machine-learning libraries used by those tracks, so installation can take a while.
+
+Run the same core checks locally before opening a pull request:
+
+```powershell
+python -m compileall -q .
+python -m ruff check .
+python -m ruff format --check .
+python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py
+python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py
+python -m pytest --cov=. --cov-report=term-missing -q
+```
+
+The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests with Python 3.12. Its `fast` job checks compilation, linting, formatting, the core mypy targets, the full test suite, coverage, and benchmark regressions. Its `heavy` job type-checks repository scripts and repeats the full test suite. CodeQL runs separately through its own workflow.
+
+Once setup is complete, start with the scaffolded LeetCode 4 solution: write the brute-force version, implement the optimized solution, and compare them with stress tests. Verify ratings before adding problems to `tracker.md`, and reserve a weekly review time.
 
 ## References
 
