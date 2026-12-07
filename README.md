@@ -291,7 +291,7 @@ python -m pip check
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
 
-The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests. `fast` checks compilation, linting, formatting, dashboard freshness, and benchmark regressions; `tests` runs the full suite on Python 3.12 and 3.13; `heavy` runs mypy; and `dependencies` runs `pip check`. CodeQL runs separately through its own workflow.
+The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests. `fast` checks compilation, linting, formatting, and dashboard freshness; `tests` runs the full suite on Python 3.12 and 3.13; `heavy` runs mypy; and `dependencies` installs optional tracks, runs `pip check`, and checks the experiment benchmark. CodeQL runs separately through its own workflow.
 
 Once setup is complete, start with the scaffolded LeetCode 4 solution: write the brute-force version, implement the optimized solution, and compare them with stress tests. Verify ratings before adding problems to `tracker.md`, and reserve a weekly review time.
 
