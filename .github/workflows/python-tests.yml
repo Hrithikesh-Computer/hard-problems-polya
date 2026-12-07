@@ -24,7 +24,7 @@ jobs:
       - run: python scripts/run_experiment.py 0 > benchmarks/benchmark-run.json
       - name: Check benchmark regression
         run: python scripts/check_benchmarks.py benchmarks/benchmark-run.json benchmarks/benchmark-baseline.json
-      - uses: actions/upload-artifact@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: benchmark-and-coverage
           path: |
@@ -41,5 +41,5 @@ jobs:
           cache: pip
       - run: python -m pip install --upgrade pip==25.3
       - run: python -m pip install -r requirements.txt
-      - run: python -m mypy ai atcoder codeforces cses geometry kaggle leetcode physics probability scripts test_support.py test_rerooting.py
+      - run: python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py
       - run: python -m pytest --cov=. --cov-report=term-missing --cov-report=xml -q
