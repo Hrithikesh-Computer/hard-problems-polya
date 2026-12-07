@@ -233,13 +233,36 @@ Each `patterns/*.md` entry should record:
 
 This is the answer to Pólya's question “Have you seen it before?”
 
-## 11. Metrics (review monthly)
+## 11. Progress Dashboard
 
-Track hard problems solved per platform; percentage solved at hint level 0–1; average time to solve (should fall slowly); re-solve success rate; documented patterns; contest rating trend (Codeforces / AtCoder / LeetCode).
+<!-- tracker-dashboard:start -->
+<!-- Generated from tracker.md by scripts/generate_dashboard.py. -->
+**Tracked:** 46 | **Attempted:** 11 | **Solved:** 11
+
+Attempted includes solved problems.
+
+| Platform | Tracked | Attempted | Solved | Completion |
+|---|---:|---:|---:|---:|
+| AI | 14 | 5 | 5 | 36% |
+| AtCoder | 1 | 1 | 1 | 100% |
+| Codeforces | 2 | 2 | 2 | 100% |
+| Control | 1 | 0 | 0 | 0% |
+| Crypto | 1 | 0 | 0 | 0% |
+| CSES | 2 | 1 | 1 | 50% |
+| Geometry | 3 | 0 | 0 | 0% |
+| Kaggle | 9 | 1 | 1 | 11% |
+| Kattis | 2 | 0 | 0 | 0% |
+| LeetCode | 3 | 1 | 1 | 33% |
+| Physics | 4 | 0 | 0 | 0% |
+| Probability | 1 | 0 | 0 | 0% |
+| Project Euler | 3 | 0 | 0 | 0% |
+<!-- tracker-dashboard:end -->
+
+This snapshot is generated from `tracker.md`; do not edit the counts by hand. Update the tracker and run `python scripts/generate_dashboard.py`. CI checks that the generated section is current.
 
 ## 12. Getting Started
 
-Use Python 3.12 or newer. From the repository root, create an isolated environment and install the pinned development and problem-track dependencies:
+Use Python 3.12 or 3.13. From the repository root, create an isolated environment and install the lightweight test and development tools:
 
 ```powershell
 python -m venv .venv
@@ -248,7 +271,11 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-On macOS or Linux, activate the environment with `. .venv/bin/activate` instead. The requirements file includes the scientific and machine-learning libraries used by those tracks, so installation can take a while.
+On macOS or Linux, activate the environment with `. .venv/bin/activate` instead. Algorithm-only work does not need the AI or Kaggle libraries. To run the full repository suite or work in those tracks, install their optional dependencies:
+
+```powershell
+python -m pip install -e ".[ai,kaggle]"
+```
 
 Run the same core checks locally before opening a pull request:
 
@@ -256,14 +283,25 @@ Run the same core checks locally before opening a pull request:
 python -m compileall -q .
 python -m ruff check .
 python -m ruff format --check .
-python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py
-python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py
+python scripts/generate_dashboard.py --check
+python scripts/check_tracker_freshness.py
+python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py leetcode/2581-count-number-of-possible-root-nodes/test_solution.py
+python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/generate_dashboard.py scripts/new_problem.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py scripts/test_check_repo.py scripts/test_check_tracker_freshness.py scripts/test_generate_dashboard.py scripts/test_new_problem.py
+python -m pip check
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
 
-The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests with Python 3.12. Its `fast` job checks compilation, linting, formatting, the core mypy targets, the full test suite, coverage, and benchmark regressions. Its `heavy` job type-checks repository scripts and repeats the full test suite. CodeQL runs separately through its own workflow.
+The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests. `fast` checks compilation, linting, formatting, dashboard freshness, and benchmark regressions; `tests` runs the full suite on Python 3.12 and 3.13; `heavy` runs mypy; and `dependencies` runs `pip check`. CodeQL runs separately through its own workflow.
 
 Once setup is complete, start with the scaffolded LeetCode 4 solution: write the brute-force version, implement the optimized solution, and compare them with stress tests. Verify ratings before adding problems to `tracker.md`, and reserve a weekly review time.
+
+Create a notes file for a new problem with:
+
+```powershell
+python scripts/new_problem.py leetcode 0042 trapping-rain-water --difficulty hard --tags "two pointers" stack --source https://leetcode.com/problems/trapping-rain-water/
+```
+
+The command refuses to overwrite an existing folder and fills the metadata fields in `TEMPLATE.md`. For algorithm problems, add `solution.py`, an independent `brute.py`, and `test_solution.py` as the solution interface becomes clear. Update `tracker.md`, then regenerate the dashboard.
 
 ## References
 

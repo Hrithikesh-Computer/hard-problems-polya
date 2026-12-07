@@ -1,9 +1,16 @@
+---
+platform: {{platform}}
+source: {{source}}
+difficulty: {{difficulty}}
+tags: {{tags}}
+constraints: {{constraints}}
+hint_level: {{hint_level}}
+review_date: {{review_date}}
+---
+
 # <Problem title>
 
-- Platform / link:
-- Difficulty (site rating):
 - Date started: | Date solved: | Total time:
-- Hint ladder level reached (0–4):
 
 ## 1. Understand
 

@@ -12,22 +12,28 @@ Use Pólya's four phases for every nontrivial problem:
 ## Validation
 
 ```powershell
-python -m ruff format .
-python -m ruff check .
 python -m compileall -q .
+python -m ruff check .
+python -m ruff format --check .
+python scripts/generate_dashboard.py --check
+python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
 
-## Standard problem structure
+Run `python -m ruff format .` to apply formatting before committing. The full test suite imports optional AI and Kaggle dependencies; install them with `python -m pip install -e ".[ai,kaggle]"` when running all tests.
 
-Each problem folder should contain:
+## Problem metadata and structure
+
+Create new notes with `python scripts/new_problem.py <platform> <id> <slug>`. The YAML front matter records `platform`, `source`, `difficulty`, `tags`, `constraints`, `hint_level`, and `review_date`. Keep those fields factual; use an empty string or empty tag list when a value has not been verified.
+
+For a completed algorithm problem, keep these files together:
 
 - `notes.md` — Pólya phases, invariant, proof, complexity, and re-solve dates.
 - `brute.py` — an independent, usually simple reference implementation.
 - `solution.py` — the target implementation and public solve function.
 - `test_solution.py` — deterministic edge cases and randomized differential tests.
 
-A solved entry also needs a passing brute-force differential test, a documented time/space complexity, and a tracker review date.
+A solved entry needs a passing brute-force differential test, documented time/space complexity, and a tracker review date. ML, Kaggle, physics, and geometry projects can use track-specific validation (for example, held-out metrics, analytic checks, conservation tests, or exact predicates) instead of forcing an irrelevant `brute.py` into the folder.
 
 ## Conventions
 
@@ -37,3 +43,4 @@ A solved entry also needs a passing brute-force differential test, a documented 
 - Put randomized differential tests in a `test_solution.py` or `*_test.py` file.
 - Keep tests independent of machine-specific absolute paths.
 - Never mark a solution complete until the proof, complexity, and stress tests are documented.
+- Keep `tracker.md` as the single source of status; regenerate the README dashboard with `python scripts/generate_dashboard.py` instead of maintaining counts separately.

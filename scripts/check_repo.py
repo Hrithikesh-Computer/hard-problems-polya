@@ -6,12 +6,17 @@ COMMANDS = (
     ("ruff", [sys.executable, "-m", "ruff", "check", "."]),
     ("pytest", [sys.executable, "-m", "pytest", "--cov=.", "--cov-report=term-missing", "-q"]),
 )
+COMMAND_TIMEOUT_SECONDS = 300
 
 
 def main() -> int:
     for name, command in COMMANDS:
         print(f"== {name} ==")
-        result = subprocess.run(command, check=False)
+        try:
+            result = subprocess.run(command, check=False, timeout=COMMAND_TIMEOUT_SECONDS)
+        except subprocess.TimeoutExpired:
+            print(f"{name} timed out after {COMMAND_TIMEOUT_SECONDS} seconds", file=sys.stderr)
+            return 124
         if result.returncode:
             return result.returncode
     return 0
