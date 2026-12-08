@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Search Pell-equation solutions efficiently and compare their minimal x values.
+
+## Problem Statement
+
+- **Inputs / data:** D is a positive integer <= 1000 and is not a perfect square.
+- **Required result / objective:** D <= 1000 for which x^2 - D y^2 = 1 has the largest minimal x.
+- **Constraints / evaluation criteria:** Find minimal positive solution in x for each D, then maximize x.
+
 ## 1. Understand
 
 - **Unknown:** D <= 1000 for which x^2 - D y^2 = 1 has the largest minimal x.

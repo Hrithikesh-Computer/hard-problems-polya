@@ -3,6 +3,16 @@
 - Platform / link: Own out-of-box geometry challenge
 - Difficulty: Advanced computational geometry
 
+## Introduction
+
+The task is: Smallest circle containing every point.
+
+## Problem Statement
+
+- **Inputs / data:** A finite set of 2D points.
+- **Required result / objective:** Smallest circle containing every point.
+- **Constraints / evaluation criteria:** Avoid O(n!); handle floating-point points and degeneracy.
+
 ## Understand
 
 - Unknown: Smallest circle containing every point.

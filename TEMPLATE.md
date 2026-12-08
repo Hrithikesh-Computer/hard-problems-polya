@@ -12,6 +12,16 @@ review_date: {{review_date}}
 
 - Date started: | Date solved: | Total time:
 
+## Introduction
+
+Introduce the setting and motivation in a few plain-language sentences. State what is being asked and why it matters; do not describe the solution approach here.
+
+## Problem Statement
+
+- **Inputs / data:**
+- **Required result / objective:**
+- **Constraints / evaluation criteria:**
+
 ## 1. Understand
 
 - **Unknown:**

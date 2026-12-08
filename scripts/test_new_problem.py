@@ -10,7 +10,10 @@ def test_create_problem_populates_metadata(tmp_path: Path) -> None:
     template_path.write_text(
         "---\nplatform: {{platform}}\nsource: {{source}}\ndifficulty: {{difficulty}}\n"
         "tags: {{tags}}\nconstraints: {{constraints}}\nhint_level: {{hint_level}}\n"
-        "review_date: {{review_date}}\n---\n# <Problem title>\n",
+        "review_date: {{review_date}}\n---\n# <Problem title>\n\n"
+        "## Introduction\n\nWrite an introduction.\n\n"
+        "## Problem Statement\n\n- **Inputs / data:**\n"
+        "- **Required result / objective:**\n- **Constraints / evaluation criteria:**\n",
         encoding="utf-8",
     )
 
@@ -35,6 +38,8 @@ def test_create_problem_populates_metadata(tmp_path: Path) -> None:
     assert "hint_level: 1" in notes
     assert 'review_date: "2026-12-14"' in notes
     assert "# Trapping Rain Water" in notes
+    assert "## Introduction" in notes
+    assert "## Problem Statement" in notes
 
 
 def test_create_problem_refuses_to_overwrite(tmp_path: Path) -> None:
@@ -54,3 +59,19 @@ def test_create_problem_rejects_invalid_slug(tmp_path: Path, slug: str) -> None:
 
     with pytest.raises(ValueError, match="slug"):
         create_problem(tmp_path, template_path, "leetcode", "42", slug, "Hard")
+
+
+def test_all_problem_notes_have_introduction_and_statement() -> None:
+    repository_root = Path(__file__).resolve().parents[1]
+    notes_files = sorted(repository_root.rglob("notes.md"))
+
+    assert notes_files
+    for notes_path in notes_files:
+        notes = notes_path.read_text(encoding="utf-8")
+        assert "## Introduction" in notes, notes_path
+        assert "## Problem Statement" in notes, notes_path
+        introduction = notes.split("## Introduction", 1)[1].split("## Problem Statement", 1)[0].strip()
+        assert introduction, notes_path
+        assert "- **Inputs / data:** " in notes, notes_path
+        assert "- **Required result / objective:** " in notes, notes_path
+        assert "- **Constraints / evaluation criteria:** " in notes, notes_path

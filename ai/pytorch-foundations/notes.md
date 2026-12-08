@@ -3,6 +3,16 @@
 - Platform / link: Own PyTorch learning track
 - Difficulty: Advanced deep learning systems
 
+## Introduction
+
+The task is: Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.
+
+## Problem Statement
+
+- **Inputs / data:** Synthetic datasets, PyTorch tensors, losses, optimizers, and device selection.
+- **Required result / objective:** Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.
+- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+
 ## Understand
 
 - Unknown: Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.

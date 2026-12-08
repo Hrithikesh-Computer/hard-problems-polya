@@ -3,6 +3,16 @@
 - Platform / link: Own out-of-box ML diagnostic
 - Difficulty: Intermediate-to-advanced validation
 
+## Introduction
+
+The task is: Which distribution shift features separate train from test.
+
+## Problem Statement
+
+- **Inputs / data:** Train and test covariates.
+- **Required result / objective:** Which distribution shift features separate train from test.
+- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+
 ## Understand
 
 - Unknown: Which distribution shift features separate train from test.

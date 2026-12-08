@@ -3,6 +3,16 @@
 - Platform / link: Own AI/graph mini-project
 - Difficulty: Advanced graph learning
 
+## Introduction
+
+The task is: Learn node or graph-level predictions by propagating neighbor information.
+
+## Problem Statement
+
+- **Inputs / data:** Graph adjacency, node features, and optional labels.
+- **Required result / objective:** Learn node or graph-level predictions by propagating neighbor information.
+- **Constraints / evaluation criteria:** Preserve permutation equivariance and compare neighbor aggregation choices.
+
 ## Understand
 
 - Unknown: Learn node or graph-level predictions by propagating neighbor information.

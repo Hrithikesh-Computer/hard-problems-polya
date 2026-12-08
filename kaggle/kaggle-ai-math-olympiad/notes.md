@@ -3,6 +3,16 @@
 - Platform / link: Kaggle / AI Mathematical Olympiad
 - Difficulty: Research/AI competition
 
+## Introduction
+
+The task is: Generate correct mathematical proofs or final answers under strict response verification.
+
+## Problem Statement
+
+- **Inputs / data:** Olympiad-style problems and grader rules.
+- **Required result / objective:** Generate correct mathematical proofs or final answers under strict response verification.
+- **Constraints / evaluation criteria:** distinguish plausible generated text from formally or numerically verified answers.
+
 ## Understand
 
 - Unknown: Generate correct mathematical proofs or final answers under strict response verification.

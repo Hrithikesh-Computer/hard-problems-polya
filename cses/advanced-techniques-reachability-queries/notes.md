@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Preprocess a directed graph and answer on/off reachability questions.
+
+## Problem Statement
+
+- **Inputs / data:** A directed graph and q reachability queries.
+- **Required result / objective:** Whether node b is reachable from node a for each query.
+- **Constraints / evaluation criteria:** Answer all queries efficiently, including repeated reachability checks.
+
 ## 1. Understand
 
 - **Unknown:** Whether node b is reachable from node a for each query.

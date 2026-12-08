@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Build a model that forecasts many series while respecting hierarchy and seasonality.
+
+## Problem Statement
+
+- **Inputs / data:** Calendar, sales, and prices data; train/test calendar split.
+- **Required result / objective:** Hierarchical retail sales forecasts for the required horizon.
+- **Constraints / evaluation criteria:** Metric, public/private split, submission format, and leakage rules must match the competition.
+
 ## 1. Understand
 
 - **Unknown:** Hierarchical retail sales forecasts for the required horizon.

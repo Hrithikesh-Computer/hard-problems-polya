@@ -3,6 +3,16 @@
 - Platform / link: Kaggle Jigsaw Toxic Comment Classification
 - Difficulty: Featured NLP competition
 
+## Introduction
+
+The task is: Predict multiple toxic-language labels for comments.
+
+## Problem Statement
+
+- **Inputs / data:** text and multilabel targets.
+- **Required result / objective:** Predict multiple toxic-language labels for comments.
+- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+
 ## Understand
 
 - Unknown: Predict multiple toxic-language labels for comments.

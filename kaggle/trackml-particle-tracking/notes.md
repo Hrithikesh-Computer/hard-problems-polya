@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Recover curved trajectories from sparse detector hits.
+
+## Problem Statement
+
+- **Inputs / data:** Detector geometry, per-hit coordinates, truth labels in training events.
+- **Required result / objective:** Assign detector hits to charged-particle tracks.
+- **Constraints / evaluation criteria:** Reproduce the competition metric and event-level submission format.
+
 ## 1. Understand
 
 - Unknown: Assign detector hits to charged-particle tracks.

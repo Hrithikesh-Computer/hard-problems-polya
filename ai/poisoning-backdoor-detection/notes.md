@@ -3,6 +3,16 @@
 - Platform / link: Own AI security project
 - Difficulty: Advanced ML security
 
+## Introduction
+
+The task is: Detect anomalous training examples or triggers that may poison a model.
+
+## Problem Statement
+
+- **Inputs / data:** Training features/labels or activation clusters.
+- **Required result / objective:** Detect anomalous training examples or triggers that may poison a model.
+- **Constraints / evaluation criteria:** Compare clean vs poisoned validation behavior and detect trigger-like associations.
+
 ## Understand
 
 - Unknown: Detect anomalous training examples or triggers that may poison a model.

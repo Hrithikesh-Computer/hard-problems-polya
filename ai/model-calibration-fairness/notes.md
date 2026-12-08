@@ -3,6 +3,16 @@
 - Platform / link: Own responsible-AI project
 - Difficulty: Advanced ML reliability
 
+## Introduction
+
+The task is: Detect miscalibration and disparate error across groups.
+
+## Problem Statement
+
+- **Inputs / data:** predicted probabilities, labels, and protected/group identifiers.
+- **Required result / objective:** Detect miscalibration and disparate error across groups.
+- **Constraints / evaluation criteria:** Report calibration, equalized opportunity, demographic parity, and uncertainty; avoid claiming fairness from one metric alone.
+
 ## Understand
 
 - Unknown: Detect miscalibration and disparate error across groups.

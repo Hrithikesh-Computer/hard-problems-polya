@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Build lower and upper hull chains using exact orientations.
+
+## Problem Statement
+
+- **Inputs / data:** A set of integer planar points.
+- **Required result / objective:** The ordered vertices of the minimum convex polygon containing all points.
+- **Constraints / evaluation criteria:** Handle duplicates and collinear boundary points according to the target problem.
+
 ## 1. Understand
 
 - **Unknown:** The ordered vertices of the minimum convex polygon containing all points.

@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Find the smallest convex polygon containing every point.
+
+## Problem Statement
+
+- **Inputs / data:** Multiple integer coordinate points, grouped into test cases, with n = 0 ending input.
+- **Required result / objective:** The boundary vertices of the convex hull of all input points.
+- **Constraints / evaluation criteria:** Remove interior and duplicate points; preserve the required output format.
+
 ## 1. Understand
 
 - **Unknown:** The boundary vertices of the convex hull of all input points.

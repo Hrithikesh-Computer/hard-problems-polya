@@ -5,6 +5,16 @@
 - Date started: 2026-12-06 | Date solved:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Construct a cyclic unit-distance graph that remains sparser than the whole under every vertex subset.
+
+## Problem Statement
+
+- **Inputs / data:** `N >= 1`, `D >= 1`, and `D*N <= 5e4`.
+- **Required result / objective:** Whether a simple graph with `N` vertices and `D*N` edges can satisfy strict density bounds for every nonempty proper vertex subset.
+- **Constraints / evaluation criteria:** For every induced subset `X`, `E(X)/|X| < D`; whole density is exactly `D`.
+
 ## 1. Understand
 
 - **Unknown:** Whether a simple graph with `N` vertices and `D*N` edges can satisfy strict density bounds for every nonempty proper vertex subset.

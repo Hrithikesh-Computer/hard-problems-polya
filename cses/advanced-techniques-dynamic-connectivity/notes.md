@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Maintain components despite offline edge toggles.
+
+## Problem Statement
+
+- **Inputs / data:** A graph, edge insertions/deletions, and connectivity queries.
+- **Required result / objective:** Answer whether two vertices are connected after every edge update.
+- **Constraints / evaluation criteria:** Process updates and queries in one timeline.
+
 ## 1. Understand
 
 - Unknown: Answer whether two vertices are connected after every edge update.

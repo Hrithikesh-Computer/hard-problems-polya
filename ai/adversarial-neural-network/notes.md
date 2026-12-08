@@ -3,6 +3,16 @@
 - Platform / link: Own AI security/robustness project
 - Difficulty: Advanced ML and AI security
 
+## Introduction
+
+The task is: How to make a small image classifier robust to bounded perturbations.
+
+## Problem Statement
+
+- **Inputs / data:** Clean training/test images and an allowed L-infinity perturbation radius.
+- **Required result / objective:** How to make a small image classifier robust to bounded perturbations.
+- **Constraints / evaluation criteria:** Compare clean accuracy, adversarial accuracy, confidence calibration, and attack success.
+
 ## 1. Understand
 
 - Unknown: How to make a small image classifier robust to bounded perturbations.

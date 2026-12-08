@@ -3,6 +3,16 @@
 - Platform / link: Own AI mini-project
 - Difficulty: Advanced AI foundations
 
+## Introduction
+
+The task is: Optimal action policy in a stochastic gridworld.
+
+## Problem Statement
+
+- **Inputs / data:** States, four actions, rewards, terminal states, and transition probabilities.
+- **Required result / objective:** Optimal action policy in a stochastic gridworld.
+- **Constraints / evaluation criteria:** Choose policy/values without evaluating every candidate action by blind search.
+
 ## 1. Understand
 
 - Unknown: Optimal action policy in a stochastic gridworld.

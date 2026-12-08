@@ -3,6 +3,16 @@
 - Platform / link: Own out-of-box probability project
 - Difficulty: Advanced probability and stochastic processes
 
+## Introduction
+
+The task is: Expected hitting time and probability of absorbing at each boundary.
+
+## Problem Statement
+
+- **Inputs / data:** 1D state set, transition probabilities, starting state, absorbing boundaries.
+- **Required result / objective:** Expected hitting time and probability of absorbing at each boundary.
+- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+
 ## Understand
 
 - Unknown: Expected hitting time and probability of absorbing at each boundary.

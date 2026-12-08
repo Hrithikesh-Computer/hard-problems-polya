@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Compute the greatest distance between matching-time positions along two segments.
+
+## Problem Statement
+
+- **Inputs / data:** Start and end coordinates of each runner.
+- **Required result / objective:** Maximum stopping distance between two runners after an independent walk.
+- **Constraints / evaluation criteria:** The walkers may follow straight segments independently.
+
 ## 1. Understand
 
 - Unknown: Maximum stopping distance between two runners after an independent walk.

@@ -3,6 +3,16 @@
 - Platform / link: Own AI mini-project
 - Difficulty: Advanced deep learning foundations
 
+## Introduction
+
+The task is: Learn convolution, pooling, and receptive-field behavior without a neural framework.
+
+## Problem Statement
+
+- **Inputs / data:** Small grayscale images and a set of convolution kernels.
+- **Required result / objective:** Learn convolution, pooling, and receptive-field behavior without a neural framework.
+- **Constraints / evaluation criteria:** Implement stride, padding, pooling, feature-map dimensions, and output interpretation.
+
 ## Understand
 
 - Unknown: Learn convolution, pooling, and receptive-field behavior without a neural framework.

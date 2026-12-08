@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Find a geometric median of a point set.
+
+## Problem Statement
+
+- **Inputs / data:** Integer 2D customer positions.
+- **Required result / objective:** A point minimizing the sum of Euclidean distances to weighted customer coordinates.
+- **Constraints / evaluation criteria:** Return a centre within the required numerical tolerance.
+
 ## 1. Understand
 
 - Unknown: A point minimizing the sum of Euclidean distances to weighted customer coordinates.

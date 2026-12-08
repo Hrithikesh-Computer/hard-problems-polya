@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Sweep constraint lines into a bounded convex feasible region.
+
+## Problem Statement
+
+- **Inputs / data:** Linear inequalities of the form a*x + b*y <= c.
+- **Required result / objective:** The convex polygon formed by intersecting directed half-planes.
+- **Constraints / evaluation criteria:** Preserve exactness or state a robust epsilon policy.
+
 ## 1. Understand
 
 - Unknown: The convex polygon formed by intersecting directed half-planes.

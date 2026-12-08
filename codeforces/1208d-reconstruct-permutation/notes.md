@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Reconstruct a permutation from suffix contributions to the right of each position.
+
+## Problem Statement
+
+- **Inputs / data:** Prefix-sum-for-value array s; permutation length n.
+- **Required result / objective:** A permutation whose prefix sums of elements strictly greater than each value equal the given array.
+- **Constraints / evaluation criteria:** Recover a permutation from 1..n satisfying s[i] = sum of chosen values greater than p[i].
+
 ## 1. Understand
 
 - **Unknown:** A permutation whose prefix sums of elements strictly greater than each value equal the given array.

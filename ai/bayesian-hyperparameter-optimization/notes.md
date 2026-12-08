@@ -3,6 +3,16 @@
 - Platform / link: Own AI/optimization project
 - Difficulty: Advanced ML systems
 
+## Introduction
+
+The task is: Find hyperparameters with fewer evaluations than grid/random search.
+
+## Problem Statement
+
+- **Inputs / data:** A configurable machine-learning objective and a bounded search space.
+- **Required result / objective:** Find hyperparameters with fewer evaluations than grid/random search.
+- **Constraints / evaluation criteria:** Balance exploration and exploitation; handle noisy and integer/categorical values.
+
 ## Understand
 
 - Unknown: Find hyperparameters with fewer evaluations than grid/random search.

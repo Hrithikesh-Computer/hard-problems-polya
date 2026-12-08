@@ -5,6 +5,16 @@
 - Date started: 2026-12-06 | Date solved: 2026-12-06 | Total time:
 - Hint ladder level reached (0–4): 0
 
+## Introduction
+
+Maintain prices with lazy range changes and greedily buy products while enough money remains.
+
+## Problem Statement
+
+- **Inputs / data:** $n$ initial prices, $q$ updates or purchase operations.
+- **Required result / objective:** Range chmin prices and count products affordable during successive purchases.
+- **Constraints / evaluation criteria:** Range updates use minimum; purchase queries consume money left-to-right.
+
 ## 1. Understand
 
 - Unknown: Range chmin prices and count products affordable during successive purchases.

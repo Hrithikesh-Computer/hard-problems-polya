@@ -3,6 +3,16 @@
 - Platform / link: Own AI mini-project
 - Difficulty: Advanced deep learning
 
+## Introduction
+
+The task is: Learn next-token/state transitions from a sequence using recurrent hidden state.
+
+## Problem Statement
+
+- **Inputs / data:** Text characters or synthetic integer sequences.
+- **Required result / objective:** Learn next-token/state transitions from a sequence using recurrent hidden state.
+- **Constraints / evaluation criteria:** Preserve state across time; compare vanilla RNN, GRU/LSTM-like gates, and exploding gradients.
+
 ## Understand
 
 - Unknown: Learn next-token/state transitions from a sequence using recurrent hidden state.

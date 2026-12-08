@@ -3,6 +3,16 @@
 - Platform / link: Own adversarial deep-learning project
 - Difficulty: Advanced generative modeling
 
+## Introduction
+
+The task is: Train a generator and discriminator in a zero-sum learning process.
+
+## Problem Statement
+
+- **Inputs / data:** Simple 1D toy distributions instead of full image datasets.
+- **Required result / objective:** Train a generator and discriminator in a zero-sum learning process.
+- **Constraints / evaluation criteria:** Stabilize oscillation, mode collapse, discriminator overconfidence, and sample diversity.
+
 ## Understand
 
 - Unknown: Train a generator and discriminator in a zero-sum learning process.

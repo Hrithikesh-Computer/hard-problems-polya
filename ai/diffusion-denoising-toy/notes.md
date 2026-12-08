@@ -3,6 +3,16 @@
 - Platform / link: Own generative AI mini-project
 - Difficulty: Advanced generative modeling
 
+## Introduction
+
+The task is: Learn to reverse a gradual noise process and sample a simple distribution.
+
+## Problem Statement
+
+- **Inputs / data:** Samples from a one-dimensional target and a Gaussian noising schedule.
+- **Required result / objective:** Learn to reverse a gradual noise process and sample a simple distribution.
+- **Constraints / evaluation criteria:** Compare denoising loss, sample quality, variance schedule, and reverse-step count.
+
 ## Understand
 
 - Unknown: Learn to reverse a gradual noise process and sample a simple distribution.

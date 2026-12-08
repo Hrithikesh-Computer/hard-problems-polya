@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Find the largest empty convex hole among a pseudo-random point set.
+
+## Problem Statement
+
+- **Inputs / data:** The generated point set (or the complete problem data pattern).
+- **Required result / objective:** Largest-area convex polygon whose vertices are selected from the given point set and contains no other point.
+- **Constraints / evaluation criteria:** Enumerate points efficiently and use exact area predicates.
+
 ## 1. Understand
 
 - Unknown: Largest-area convex polygon whose vertices are selected from the given point set and contains no other point.

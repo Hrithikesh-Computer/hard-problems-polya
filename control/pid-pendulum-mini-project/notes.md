@@ -3,6 +3,16 @@
 - Platform / link: Own out-of-box control theory project
 - Difficulty: Advanced simulation/control
 
+## Introduction
+
+The task is: PID gains that stabilize an inverted pendulum around theta=0.
+
+## Problem Statement
+
+- **Inputs / data:** Cart position, pendulum angle, angular velocity, actuator force limit.
+- **Required result / objective:** PID gains that stabilize an inverted pendulum around theta=0.
+- **Constraints / evaluation criteria:** Relevant model or validation rule: Planar rigid bodies, friction and motor saturation included. Confirm exact source limits and evaluation criteria before implementation.
+
 ## Understand
 
 - Unknown: PID gains that stabilize an inverted pendulum around theta=0.

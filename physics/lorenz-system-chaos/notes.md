@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Study deterministic chaos in a three-dimensional nonlinear system.
+
+## Problem Statement
+
+- **Inputs / data:** sigma, rho, beta, initial state, time horizon.
+- **Required result / objective:** Sensitive trajectories and Lyapunov divergence for the Lorenz system.
+- **Constraints / evaluation criteria:** Integrate accurately and compare perturbed trajectories.
+
 ## 1. Understand
 
 - Unknown: Sensitive trajectories and Lyapunov divergence for the Lorenz system.

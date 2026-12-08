@@ -3,6 +3,16 @@
 - Platform / link: Own AI mini-project
 - Difficulty: Advanced deep learning
 
+## Introduction
+
+The task is: Learn a neural sequence-to-sequence model that copies discrete tokens without access to a direct lookup table.
+
+## Problem Statement
+
+- **Inputs / data:** Random token sequences and corresponding copied outputs.
+- **Required result / objective:** Learn a neural sequence-to-sequence model that copies discrete tokens without access to a direct lookup table.
+- **Constraints / evaluation criteria:** Characterize length generalization, attention behavior, gradient stability, and overfitting.
+
 ## 1. Understand
 
 - Unknown: Learn a neural sequence-to-sequence model that copies discrete tokens without access to a direct lookup table.

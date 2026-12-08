@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Find the middle value(s) of the merged order without fully merging the arrays.
+
+## Problem Statement
+
+- **Inputs / data:** Two individually sorted arrays, `nums1` and `nums2`.
+- **Required result / objective:** The median of the combined sorted values.
+- **Constraints / evaluation criteria:** Target `O(log(m+n))` time; check the current statement for empty-array and size limits.
+
 ## 1. Understand
 
 - **Unknown:** The median of the combined sorted values.

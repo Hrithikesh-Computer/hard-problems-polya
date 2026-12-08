@@ -3,6 +3,16 @@
 - Platform / link: Own AI systems project
 - Difficulty: Advanced AI and optimization
 
+## Introduction
+
+The task is: Select an architecture under an accuracy/computation tradeoff.
+
+## Problem Statement
+
+- **Inputs / data:** Searchable layer operations, model-size constraints, validation budget.
+- **Required result / objective:** Select an architecture under an accuracy/computation tradeoff.
+- **Constraints / evaluation criteria:** Penalize latency/parameters and avoid comparing architectures with different training budgets.
+
 ## Understand
 
 - Unknown: Select an architecture under an accuracy/computation tradeoff.

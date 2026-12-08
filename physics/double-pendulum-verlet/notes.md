@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Integrate a double-pendulum model and compare method accuracy.
+
+## Problem Statement
+
+- **Inputs / data:** Two point masses, rod lengths, gravity, initial angles and angular velocities.
+- **Required result / objective:** Angular trajectories and long-run energy error.
+- **Constraints / evaluation criteria:** Use a fixed time step first, then convergence-test it.
+
 ## 1. Understand
 
 - **Unknown:** Angular trajectories and long-run energy error.

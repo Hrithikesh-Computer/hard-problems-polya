@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Discretize a boundary-value problem and study iterative linear algebra.
+
+## Problem Statement
+
+- **Inputs / data:** Grid spacing, forcing, Dirichlet boundaries.
+- **Required result / objective:** Solve -u''=f under boundary conditions and compare linear solvers.
+- **Constraints / evaluation criteria:** Convergence and residual thresholds; compare on increasing grids.
+
 ## 1. Understand
 
 - Unknown: Solve -u''=f under boundary conditions and compare linear solvers.

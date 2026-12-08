@@ -3,6 +3,16 @@
 - Platform / link: Own out-of-box cryptographic reasoning exercise
 - Difficulty: Intermediate cryptography concepts
 
+## Introduction
+
+The task is: When a toy hash or fingerprint can separate a set of inputs with acceptable collision risk.
+
+## Problem Statement
+
+- **Inputs / data:** Universe size, expected number of objects, and output width.
+- **Required result / objective:** When a toy hash or fingerprint can separate a set of inputs with acceptable collision risk.
+- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+
 ## Understand
 
 - Unknown: When a toy hash or fingerprint can separate a set of inputs with acceptable collision risk.

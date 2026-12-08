@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Test many possible roots using a rerooting invariant.
+
+## Problem Statement
+
+- **Inputs / data:** Undirected tree edges and a set of correct directed guesses.
+- **Required result / objective:** Number of nodes that can be the root while satisfying at least k guessed directed edges.
+- **Constraints / evaluation criteria:** Re-root the tree and update the guessed-edge count efficiently.
+
 ## 1. Understand
 
 - Unknown: Number of nodes that can be the root while satisfying at least k guessed directed edges.

@@ -5,6 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Choose the fastest path across strips of different speeds.
+
+## Problem Statement
+
+- **Inputs / data:** Region widths and walking speeds.
+- **Required result / objective:** Optimal crossing time through concentric parallel speed regions.
+- **Constraints / evaluation criteria:** Add Snell/refraction or use optimized piecewise path segments.
+
 ## 1. Understand
 
 - Unknown: Optimal crossing time through concentric parallel speed regions.

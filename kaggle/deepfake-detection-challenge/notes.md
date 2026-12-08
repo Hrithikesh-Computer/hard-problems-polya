@@ -3,6 +3,16 @@
 - Platform / link: Kaggle Deepfake Detection Challenge
 - Difficulty: Research/AI competition
 
+## Introduction
+
+The task is: Classify whether a video is real or synthetically manipulated.
+
+## Problem Statement
+
+- **Inputs / data:** video frames and labels.
+- **Required result / objective:** Classify whether a video is real or synthetically manipulated.
+- **Constraints / evaluation criteria:** subject-level/grouped validation, temporal consistency, frame sampling, and compression robustness.
+
 ## Understand
 
 - Unknown: Classify whether a video is real or synthetically manipulated.

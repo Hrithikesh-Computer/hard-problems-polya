@@ -5,6 +5,16 @@
 - Date started: 2026-12-06 | Date solved:
 - Hint ladder level reached (0–4):
 
+## Introduction
+
+Fix `i`, then count pairs `(j,k)` on a bounded linear Diophantine line.
+
+## Problem Statement
+
+- **Inputs / data:** Integers `N`, `A`, `B`, `C`, `X`.
+- **Required result / objective:** Number of integer triples `(i,j,k)` with `1 <= i,j,k <= N` satisfying `A*i+B*j+C*k=X`.
+- **Constraints / evaluation criteria:** `N <= 1e6`, coefficients up to `1e9`, `X <= 3e15`; direct triples do not fit.
+
 ## 1. Understand
 
 - **Unknown:** Number of integer triples `(i,j,k)` with `1 <= i,j,k <= N` satisfying `A*i+B*j+C*k=X`.

@@ -3,6 +3,16 @@
 - Platform / link: Kaggle RSNA Pneumonia Detection Challenge
 - Difficulty: Research/AI competition
 
+## Introduction
+
+The task is: Detect lung-opacities and output localization boxes in chest radiographs.
+
+## Problem Statement
+
+- **Inputs / data:** DICOM images and annotations.
+- **Required result / objective:** Detect lung-opacities and output localization boxes in chest radiographs.
+- **Constraints / evaluation criteria:** Relevant model or validation rule: patient-level/subject-level splits. Confirm exact source limits and evaluation criteria before implementation.
+
 ## Understand
 
 - Unknown: Detect lung-opacities and output localization boxes in chest radiographs.

@@ -3,6 +3,16 @@
 - Platform / link: Own AI interpretability project
 - Difficulty: Advanced explainability
 
+## Introduction
+
+The task is: Explain a model through sparse, human-readable feature contributions or latent directions.
+
+## Problem Statement
+
+- **Inputs / data:** model predictions, input features, and a held-out background distribution.
+- **Required result / objective:** Explain a model through sparse, human-readable feature contributions or latent directions.
+- **Constraints / evaluation criteria:** preserve fidelity and sparsity; compare with unstructured ablations.
+
 ## Understand
 
 - Unknown: Explain a model through sparse, human-readable feature contributions or latent directions.

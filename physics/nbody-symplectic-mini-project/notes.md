@@ -3,6 +3,16 @@
 - Platform / link: Own out-of-box numerical physics project
 - Difficulty: Advanced numerical dynamics
 
+## Introduction
+
+The task is: Orbital trajectories and long-run energy error.
+
+## Problem Statement
+
+- **Inputs / data:** Gravitating point masses, positions, velocities, G, and time horizon.
+- **Required result / objective:** Orbital trajectories and long-run energy error.
+- **Constraints / evaluation criteria:** Relevant model or validation rule: 2D, Newtonian gravity, no collisions initially. Confirm exact source limits and evaluation criteria before implementation.
+
 ## Understand
 
 - Unknown: Orbital trajectories and long-run energy error.
