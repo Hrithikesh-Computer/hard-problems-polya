@@ -1,6 +1,9 @@
+import pytest
+
 from test_support import load_module
 
 module = load_module("adversarial_solution", "ai/adversarial-neural-network/solution.py")
+brute = load_module("adversarial_brute", "ai/adversarial-neural-network/brute.py")
 
 
 def test_fgsm_bounds_and_direction() -> None:
@@ -9,3 +12,57 @@ def test_fgsm_bounds_and_direction() -> None:
 
     assert all(0.0 <= pixel <= 1.0 for pixel in attacked)
     assert attacked == [0.6, 0.4]
+
+
+def test_fgsm_clips_to_image_bounds_and_preserves_zero_gradient() -> None:
+    assert module.fgsm([0.02, 0.98, 0.5], [-1.0, 1.0, 0.0], 0.1) == [0.0, 1.0, 0.5]
+
+
+def test_pgd_stays_in_linf_and_pixel_box() -> None:
+    image = [0.95, 0.05]
+    attacked = module.pgd(image, lambda point: [1.0, -1.0], epsilon=0.1, alpha=0.03, steps=10)
+
+    assert attacked == [1.0, 0.0]
+    for original, pixel in zip(image, attacked):
+        assert abs(pixel - original) <= 0.1 + 1e-12
+        assert 0.0 <= pixel <= 1.0
+
+
+def test_pgd_zero_steps_returns_clean_copy() -> None:
+    image = [0.2, 0.7]
+    result = module.pgd(image, lambda point: [1.0, 1.0], 0.1, 0.05, 0)
+
+    assert result == image
+    assert result is not image
+
+
+def test_pgd_rejects_invalid_arguments() -> None:
+    with pytest.raises(ValueError):
+        module.pgd([0.5], lambda point: [1.0], epsilon=-0.1, alpha=0.1, steps=1)
+    with pytest.raises(ValueError):
+        module.pgd([0.5], lambda point: [1.0], epsilon=0.1, alpha=-0.1, steps=1)
+    with pytest.raises(ValueError):
+        module.pgd([0.5], lambda point: [1.0], epsilon=0.1, alpha=0.1, steps=-1)
+
+
+def test_fgsm_rejects_mismatched_and_invalid_values() -> None:
+    with pytest.raises(ValueError):
+        module.fgsm([0.5], [1.0, -1.0], 0.1)
+    with pytest.raises(ValueError):
+        module.fgsm([], [], 0.1)
+    with pytest.raises(ValueError):
+        module.fgsm([float("nan")], [1.0], 0.1)
+
+
+def test_brute_force_finds_first_failed_candidate() -> None:
+    result, is_correct = brute.box_brute_force([0.5, 0.5], 0.1, lambda candidate: candidate[0] <= 0.5)
+
+    assert is_correct is False
+    assert result == [0.55, 0.5]
+
+
+def test_brute_force_reports_all_candidates_safe() -> None:
+    result, is_correct = brute.box_brute_force([0.5], 0.1, lambda candidate: True)
+
+    assert is_correct is True
+    assert result == [0.5]
