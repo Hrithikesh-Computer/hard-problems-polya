@@ -7,6 +7,10 @@
 
 The task is: Learn node or graph-level predictions by propagating neighbor information.
 
+## Use-Case Story
+
+A network analyst wants to label a node using both its own attributes and its neighbors. Message passing lets information travel along links before the model makes a node- or graph-level prediction.
+
 ## Problem Statement
 
 - **Inputs / data:** Graph adjacency, node features, and optional labels.

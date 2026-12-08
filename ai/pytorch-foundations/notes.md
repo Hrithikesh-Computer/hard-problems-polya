@@ -7,6 +7,10 @@
 
 The task is: Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.
 
+## Use-Case Story
+
+A research group wants to compare several neural architectures without changing the data split, seed, optimizer setup, or reporting process each time. A shared harness makes differences between runs easier to attribute and reproduce.
+
 ## Problem Statement
 
 - **Inputs / data:** Synthetic datasets, PyTorch tensors, losses, optimizers, and device selection.

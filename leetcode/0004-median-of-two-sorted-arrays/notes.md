@@ -9,6 +9,10 @@
 
 Find the middle value(s) of the merged order without fully merging the arrays.
 
+## Use-Case Story
+
+An analytics service receives two already-sorted streams of measurements and needs their combined median for a dashboard. The streams are too large to merge just to find the middle value.
+
 ## Problem Statement
 
 - **Inputs / data:** Two individually sorted arrays, `nums1` and `nums2`.

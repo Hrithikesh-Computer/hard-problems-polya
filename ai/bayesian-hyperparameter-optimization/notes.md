@@ -7,6 +7,10 @@
 
 The task is: Find hyperparameters with fewer evaluations than grid/random search.
 
+## Use-Case Story
+
+A researcher has a limited compute budget and each model training run takes a long time. They use results from previous trials to choose the next promising hyperparameter setting instead of searching every combination blindly.
+
 ## Problem Statement
 
 - **Inputs / data:** A configurable machine-learning objective and a bounded search space.

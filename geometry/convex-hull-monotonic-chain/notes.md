@@ -9,6 +9,10 @@
 
 Build lower and upper hull chains using exact orientations.
 
+## Use-Case Story
+
+A survey team has scattered points marking equipment around a site and wants the shortest polygonal fence enclosing them all. Points inside the boundary do not affect the fence, so only the hull vertices matter.
+
 ## Problem Statement
 
 - **Inputs / data:** A set of integer planar points.

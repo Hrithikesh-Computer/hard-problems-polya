@@ -7,6 +7,10 @@
 
 The task is: Detect lung-opacities and output localization boxes in chest radiographs.
 
+## Use-Case Story
+
+A radiology team wants to prioritize chest images that may contain lung opacities. A model predicts both whether a finding is present and where it appears so a clinician can review the image efficiently.
+
 ## Problem Statement
 
 - **Inputs / data:** DICOM images and annotations.

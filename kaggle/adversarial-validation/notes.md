@@ -7,6 +7,10 @@
 
 The task is: Which distribution shift features separate train from test.
 
+## Use-Case Story
+
+Before trusting cross-validation, a competition participant trains a classifier to distinguish training rows from test rows. Strong separation warns that the two sets may come from different distributions and that validation needs extra care.
+
 ## Problem Statement
 
 - **Inputs / data:** Train and test covariates.

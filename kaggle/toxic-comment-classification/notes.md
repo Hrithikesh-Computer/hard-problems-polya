@@ -7,6 +7,10 @@
 
 The task is: Predict multiple toxic-language labels for comments.
 
+## Use-Case Story
+
+A moderation queue receives a large volume of comments and needs to flag several kinds of harmful language. Because one comment can have multiple labels, the system must not force every example into a single category.
+
 ## Problem Statement
 
 - **Inputs / data:** text and multilabel targets.

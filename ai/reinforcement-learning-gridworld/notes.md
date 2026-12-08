@@ -7,6 +7,10 @@
 
 The task is: Optimal action policy in a stochastic gridworld.
 
+## Use-Case Story
+
+An agent moves through a small grid where actions may not always work as intended. It receives rewards for reaching a goal and penalties for hazards, and must learn which action to choose from each state.
+
 ## Problem Statement
 
 - **Inputs / data:** States, four actions, rewards, terminal states, and transition probabilities.

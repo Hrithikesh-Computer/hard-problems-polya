@@ -7,6 +7,10 @@
 
 The task is: Expected hitting time and probability of absorbing at each boundary.
 
+## Use-Case Story
+
+A particle moves randomly along a line until it reaches one of two absorbing boundaries. An analyst wants both the expected number of steps before it stops and the probability that it exits at each boundary.
+
 ## Problem Statement
 
 - **Inputs / data:** 1D state set, transition probabilities, starting state, absorbing boundaries.

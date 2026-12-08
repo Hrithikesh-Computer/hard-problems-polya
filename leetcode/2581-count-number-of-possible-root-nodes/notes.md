@@ -9,6 +9,10 @@
 
 Test many possible roots using a rerooting invariant.
 
+## Use-Case Story
+
+An investigator has a set of guesses about which way each tree edge points from a chosen root. They want to count the possible roots for which at least the required number of guesses are correct.
+
 ## Problem Statement
 
 - **Inputs / data:** Undirected tree edges and a set of correct directed guesses.

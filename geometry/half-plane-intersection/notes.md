@@ -9,6 +9,10 @@
 
 Sweep constraint lines into a bounded convex feasible region.
 
+## Use-Case Story
+
+A robot must remain inside several directional safety boundaries, each described by a linear inequality. Their intersection is the region where every safety rule holds at once.
+
 ## Problem Statement
 
 - **Inputs / data:** Linear inequalities of the form a*x + b*y <= c.

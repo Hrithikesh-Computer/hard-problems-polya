@@ -7,6 +7,10 @@
 
 The task is: Detect miscalibration and disparate error across groups.
 
+## Use-Case Story
+
+A team uses risk scores to decide which cases deserve human review. They need a score of 0.8 to mean roughly the same observed success rate across groups, and they compare group error rates to spot uneven treatment.
+
 ## Problem Statement
 
 - **Inputs / data:** predicted probabilities, labels, and protected/group identifiers.

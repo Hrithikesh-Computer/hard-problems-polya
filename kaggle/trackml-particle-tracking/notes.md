@@ -9,6 +9,10 @@
 
 Recover curved trajectories from sparse detector hits.
 
+## Use-Case Story
+
+A particle detector records many sensor hits after a collision. Physicists need to group compatible hits into trajectories so they can infer which path each charged particle followed through the detector.
+
 ## Problem Statement
 
 - **Inputs / data:** Detector geometry, per-hit coordinates, truth labels in training events.

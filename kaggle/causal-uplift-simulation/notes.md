@@ -7,6 +7,10 @@
 
 The task is: Predict individual treatment effect, not raw outcome.
 
+## Use-Case Story
+
+A campaign team can offer a discount to only some customers. They want to target people whose behavior changes because of the offer, rather than people who would purchase anyway, while avoiding leakage from post-treatment information.
+
 ## Problem Statement
 
 - **Inputs / data:** Covariates, randomized treatment, observed outcome.

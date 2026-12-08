@@ -7,6 +7,10 @@
 
 The task is: Select an architecture under an accuracy/computation tradeoff.
 
+## Use-Case Story
+
+An engineer must deploy a model on a device with a strict latency or compute budget. They compare candidate architectures to find one that meets the resource limit while retaining useful accuracy.
+
 ## Problem Statement
 
 - **Inputs / data:** Searchable layer operations, model-size constraints, validation budget.

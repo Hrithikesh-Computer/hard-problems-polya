@@ -7,6 +7,10 @@
 
 The task is: When a toy hash or fingerprint can separate a set of inputs with acceptable collision risk.
 
+## Use-Case Story
+
+A storage service uses short fingerprints to quickly compare many records. Before relying on them for deduplication, an engineer estimates how often distinct records collide as the collection grows and the fingerprint width changes.
+
 ## Problem Statement
 
 - **Inputs / data:** Universe size, expected number of objects, and output width.

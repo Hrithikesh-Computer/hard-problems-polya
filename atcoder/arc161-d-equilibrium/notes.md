@@ -9,6 +9,10 @@
 
 Construct a cyclic unit-distance graph that remains sparser than the whole under every vertex subset.
 
+## Use-Case Story
+
+A network designer wants a graph whose overall edge density does not hide an unexpectedly dense subgroup. They construct a network where every proper subset remains sparser than the whole graph under the stated density rule.
+
 ## Problem Statement
 
 - **Inputs / data:** `N >= 1`, `D >= 1`, and `D*N <= 5e4`.

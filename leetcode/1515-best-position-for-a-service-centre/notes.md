@@ -9,6 +9,10 @@
 
 Find a geometric median of a point set.
 
+## Use-Case Story
+
+A delivery service is choosing one depot for customers at known map coordinates. It wants to minimize the total straight-line distance customers travel to the depot.
+
 ## Problem Statement
 
 - **Inputs / data:** Integer 2D customer positions.

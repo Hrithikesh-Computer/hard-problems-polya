@@ -103,7 +103,7 @@ Name problem folders `<number>-<slug>`.
 
 ## 5. Per-Problem Template
 
-Copy [`TEMPLATE.md`](TEMPLATE.md) into a problem folder as `notes.md`. Every note should open with a plain-language introduction and a problem statement listing inputs, the required result, and verified constraints or evaluation criteria. For geometry and physics problems, include the setup block from that template between Phase 2 and Phase 3.
+Copy [`TEMPLATE.md`](TEMPLATE.md) into a problem folder as `notes.md`. Every note should include a plain-language introduction, a concrete use-case story, and a problem statement listing inputs, the required result, and verified constraints or evaluation criteria. For geometry and physics problems, include the setup block from that template between Phase 2 and Phase 3.
 
 ## 6. Curated Problem Lists
 

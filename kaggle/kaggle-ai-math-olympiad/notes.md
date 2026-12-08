@@ -7,6 +7,10 @@
 
 The task is: Generate correct mathematical proofs or final answers under strict response verification.
 
+## Use-Case Story
+
+A competition system receives a mathematical problem and must return an answer that an exact verifier can check. The solver must pair reasoning or candidate generation with reliable answer extraction and validation.
+
 ## Problem Statement
 
 - **Inputs / data:** Olympiad-style problems and grader rules.

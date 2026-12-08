@@ -7,6 +7,10 @@
 
 The task is: Learn next-token/state transitions from a sequence using recurrent hidden state.
 
+## Use-Case Story
+
+A monitoring system receives events in order and wants to predict what comes next. A recurrent model carries a compact hidden state forward so earlier events can inform later predictions.
+
 ## Problem Statement
 
 - **Inputs / data:** Text characters or synthetic integer sequences.

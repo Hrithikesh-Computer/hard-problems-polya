@@ -7,6 +7,10 @@
 
 The task is: PID gains that stabilize an inverted pendulum around theta=0.
 
+## Use-Case Story
+
+An engineer is tuning a cart-mounted pendulum that should remain upright despite disturbances. The actuator has a force limit, so the controller must stabilize the angle without demanding impossible inputs.
+
 ## Problem Statement
 
 - **Inputs / data:** Cart position, pendulum angle, angular velocity, actuator force limit.

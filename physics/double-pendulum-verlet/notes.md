@@ -9,6 +9,10 @@
 
 Integrate a double-pendulum model and compare method accuracy.
 
+## Use-Case Story
+
+A physics student simulates a double pendulum for a long time and wants to distinguish real chaotic motion from numerical drift. Comparing RK4 and velocity Verlet reveals how each integrator handles trajectories and energy.
+
 ## Problem Statement
 
 - **Inputs / data:** Two point masses, rod lengths, gravity, initial angles and angular velocities.

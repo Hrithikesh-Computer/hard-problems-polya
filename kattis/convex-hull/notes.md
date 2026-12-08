@@ -9,6 +9,10 @@
 
 Find the smallest convex polygon containing every point.
 
+## Use-Case Story
+
+A mapping tool receives many boundary and interior landmarks and must draw the outer fence around the entire site. The hull gives the boundary while discarding points that cannot affect it.
+
 ## Problem Statement
 
 - **Inputs / data:** Multiple integer coordinate points, grouped into test cases, with n = 0 ending input.

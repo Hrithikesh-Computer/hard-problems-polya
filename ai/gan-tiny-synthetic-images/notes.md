@@ -7,6 +7,10 @@
 
 The task is: Train a generator and discriminator in a zero-sum learning process.
 
+## Use-Case Story
+
+A designer needs many tiny synthetic patterns for a prototype but has only a small set of examples. A generator proposes patterns while a discriminator learns to tell generated examples from the real ones.
+
 ## Problem Statement
 
 - **Inputs / data:** Simple 1D toy distributions instead of full image datasets.

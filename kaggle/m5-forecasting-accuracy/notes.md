@@ -9,6 +9,10 @@
 
 Build a model that forecasts many series while respecting hierarchy and seasonality.
 
+## Use-Case Story
+
+A retailer must plan inventory for thousands of products across stores before the next sales horizon. Calendar events, prices, seasonality, and the hierarchy of product and store totals all affect useful forecasts.
+
 ## Problem Statement
 
 - **Inputs / data:** Calendar, sales, and prices data; train/test calendar split.

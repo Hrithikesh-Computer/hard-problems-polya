@@ -7,6 +7,10 @@
 
 The task is: Classify whether a video is real or synthetically manipulated.
 
+## Use-Case Story
+
+A media review team receives a video and needs a signal for whether it may have been synthetically manipulated. The model helps prioritize human review; it is not treated as proof by itself.
+
 ## Problem Statement
 
 - **Inputs / data:** video frames and labels.

@@ -9,6 +9,10 @@
 
 Maintain components despite offline edge toggles.
 
+## Use-Case Story
+
+A communications network gains and loses links over time, and an operator asks whether two sites can still reach one another after each change. Because all updates and queries are known in advance, the timeline can be processed offline.
+
 ## Problem Statement
 
 - **Inputs / data:** A graph, edge insertions/deletions, and connectivity queries.

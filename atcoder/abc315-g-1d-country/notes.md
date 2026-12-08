@@ -9,6 +9,10 @@
 
 Fix `i`, then count pairs `(j,k)` on a bounded linear Diophantine line.
 
+## Use-Case Story
+
+A planner has three bounded integer choices, each contributing a fixed multiple to a total. They need to count how many combinations land on one target while respecting the same upper bound for every choice.
+
 ## Problem Statement
 
 - **Inputs / data:** Integers `N`, `A`, `B`, `C`, `X`.

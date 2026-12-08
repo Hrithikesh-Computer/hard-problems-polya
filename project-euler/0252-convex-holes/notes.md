@@ -9,6 +9,10 @@
 
 Find the largest empty convex hole among a pseudo-random point set.
 
+## Use-Case Story
+
+Given a scattered set of generated points, a geometer looks for the largest convex polygon whose vertices come from the set and whose interior contains no other point. It is the largest empty “hole” that can be formed from the available locations.
+
 ## Problem Statement
 
 - **Inputs / data:** The generated point set (or the complete problem data pattern).

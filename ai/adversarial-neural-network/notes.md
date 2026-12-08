@@ -7,6 +7,10 @@
 
 The task is: How to make a small image classifier robust to bounded perturbations.
 
+## Use-Case Story
+
+An engineer is testing an image classifier before using it to inspect products. They want to know whether tiny, visually insignificant pixel changes could make the model mistake a damaged item for an acceptable one.
+
 ## Problem Statement
 
 - **Inputs / data:** Clean training/test images and an allowed L-infinity perturbation radius.

@@ -26,7 +26,7 @@ Run `python -m ruff format .` to apply formatting before committing. The full te
 
 Create new notes with `python scripts/new_problem.py <platform> <id> <slug>`. The YAML front matter records `platform`, `source`, `difficulty`, `tags`, `constraints`, `hint_level`, and `review_date`. Keep those fields factual; use an empty string or empty tag list when a value has not been verified.
 
-Every `notes.md` must open with an `Introduction` and a `Problem Statement`. The introduction gives a plain-language overview without revealing the solution. The statement identifies the inputs, required result, and source constraints or evaluation criteria; verify missing details against the linked source instead of guessing.
+Every `notes.md` must include an `Introduction`, a `Use-Case Story`, and a `Problem Statement`. The introduction gives a plain-language overview without revealing the solution. The story grounds the task in a concrete, faithful situation and explains how the result would be used. The statement identifies the inputs, required result, and source constraints or evaluation criteria; verify missing details against the linked source instead of guessing.
 
 For a completed algorithm problem, keep these files together:
 

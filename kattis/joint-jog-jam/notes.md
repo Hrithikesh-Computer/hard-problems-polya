@@ -9,6 +9,10 @@
 
 Compute the greatest distance between matching-time positions along two segments.
 
+## Use-Case Story
+
+Two runners travel along straight routes over the same time interval. A race analyst wants to know the greatest distance between them at any matching time, not the distance between unrelated points on their routes.
+
 ## Problem Statement
 
 - **Inputs / data:** Start and end coordinates of each runner.

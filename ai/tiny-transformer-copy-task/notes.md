@@ -7,6 +7,10 @@
 
 The task is: Learn a neural sequence-to-sequence model that copies discrete tokens without access to a direct lookup table.
 
+## Use-Case Story
+
+A sequence model is given a short list of token IDs and must reproduce it exactly. Testing longer sequences and repeated tokens reveals whether attention learned positional copying rather than memorizing examples.
+
 ## Problem Statement
 
 - **Inputs / data:** Random token sequences and corresponding copied outputs.

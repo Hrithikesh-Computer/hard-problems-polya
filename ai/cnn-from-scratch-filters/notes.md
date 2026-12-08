@@ -7,6 +7,10 @@
 
 The task is: Learn convolution, pooling, and receptive-field behavior without a neural framework.
 
+## Use-Case Story
+
+A learner wants to understand how an image model notices edges and shapes. They pass a small image through hand-built convolution filters and pooling steps, then inspect how those operations change its spatial representation.
+
 ## Problem Statement
 
 - **Inputs / data:** Small grayscale images and a set of convolution kernels.

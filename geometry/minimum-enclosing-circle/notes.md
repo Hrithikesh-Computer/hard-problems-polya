@@ -7,6 +7,10 @@
 
 The task is: Smallest circle containing every point.
 
+## Use-Case Story
+
+A radio operator needs one circular coverage area that contains every receiver location. The smallest such circle minimizes the required range while still covering the entire set.
+
 ## Problem Statement
 
 - **Inputs / data:** A finite set of 2D points.

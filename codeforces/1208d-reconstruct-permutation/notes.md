@@ -9,6 +9,10 @@
 
 Reconstruct a permutation from suffix contributions to the right of each position.
 
+## Use-Case Story
+
+An encoder stores, for every position, a summary of larger values that appear later. A decoder receives those summaries and must recover the original ordering without trying every permutation.
+
 ## Problem Statement
 
 - **Inputs / data:** Prefix-sum-for-value array s; permutation length n.

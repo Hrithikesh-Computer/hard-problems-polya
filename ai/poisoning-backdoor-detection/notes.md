@@ -7,6 +7,10 @@
 
 The task is: Detect anomalous training examples or triggers that may poison a model.
 
+## Use-Case Story
+
+A data curator suspects that a training set contains mislabeled examples or a hidden trigger that changes model behavior. They inspect suspicious patterns before trusting a model trained on that data.
+
 ## Problem Statement
 
 - **Inputs / data:** Training features/labels or activation clusters.

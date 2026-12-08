@@ -7,6 +7,10 @@
 
 The task is: Learn a nonlinear decision boundary using only NumPy-style operations.
 
+## Use-Case Story
+
+A small controller must activate when exactly one of two binary sensors is on, but not when both agree. A linear classifier cannot draw the required XOR boundary, so the learner tests how a hidden layer changes what can be represented.
+
 ## Problem Statement
 
 - **Inputs / data:** Two-dimensional binary samples with XOR labels.

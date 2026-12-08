@@ -9,6 +9,10 @@
 
 Study deterministic chaos in a three-dimensional nonlinear system.
 
+## Use-Case Story
+
+A researcher runs two simulations of the same chaotic system with nearly identical starting states. They track how quickly the trajectories separate to study sensitivity to initial conditions and estimate a Lyapunov exponent.
+
 ## Problem Statement
 
 - **Inputs / data:** sigma, rho, beta, initial state, time horizon.

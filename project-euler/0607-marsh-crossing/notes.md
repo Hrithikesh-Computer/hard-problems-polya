@@ -9,6 +9,10 @@
 
 Choose the fastest path across strips of different speeds.
 
+## Use-Case Story
+
+A traveler must cross several strips of marsh, where walking speed changes from one strip to the next. Choosing a route that is shortest in distance may not be fastest, so they optimize total travel time across the boundaries.
+
 ## Problem Statement
 
 - **Inputs / data:** Region widths and walking speeds.

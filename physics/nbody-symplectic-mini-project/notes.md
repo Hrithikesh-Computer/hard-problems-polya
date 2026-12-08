@@ -7,6 +7,10 @@
 
 The task is: Orbital trajectories and long-run energy error.
 
+## Use-Case Story
+
+An astronomy student predicts how several bodies move under mutual gravity over many orbits. They compare integrators not only by short-term position error but also by whether energy and momentum behave plausibly over long runs.
+
 ## Problem Statement
 
 - **Inputs / data:** Gravitating point masses, positions, velocities, G, and time horizon.

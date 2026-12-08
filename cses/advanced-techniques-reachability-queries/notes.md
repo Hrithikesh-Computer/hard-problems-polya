@@ -9,6 +9,10 @@
 
 Preprocess a directed graph and answer on/off reachability questions.
 
+## Use-Case Story
+
+A build system stores directed dependencies between tasks. Before scheduling work, it answers many questions of the form “does completing task A eventually make task B reachable?”
+
 ## Problem Statement
 
 - **Inputs / data:** A directed graph and q reachability queries.

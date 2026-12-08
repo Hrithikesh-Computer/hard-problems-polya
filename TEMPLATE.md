@@ -16,6 +16,10 @@ review_date: {{review_date}}
 
 Introduce the setting and motivation in a few plain-language sentences. State what is being asked and why it matters; do not describe the solution approach here.
 
+## Use-Case Story
+
+Describe a concrete person, system, or situation that needs this result. Explain what the inputs represent and how the output would be used; keep the story faithful to the problem rather than implying extra requirements.
+
 ## Problem Statement
 
 - **Inputs / data:**

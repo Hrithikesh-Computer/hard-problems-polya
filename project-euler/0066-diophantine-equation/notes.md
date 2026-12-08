@@ -9,6 +9,10 @@
 
 Search Pell-equation solutions efficiently and compare their minimal x values.
 
+## Use-Case Story
+
+A number theorist compares Pell equations for nonsquare values of $D$ up to 1000. For each one they find the smallest positive solution, then identify which equation requires the largest minimal $x$.
+
 ## Problem Statement
 
 - **Inputs / data:** D is a positive integer <= 1000 and is not a perfect square.

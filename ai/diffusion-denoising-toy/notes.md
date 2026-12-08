@@ -7,6 +7,10 @@
 
 The task is: Learn to reverse a gradual noise process and sample a simple distribution.
 
+## Use-Case Story
+
+A researcher starts with simple samples, gradually adds noise, and trains a small model to reverse that process. The toy experiment makes it possible to inspect how repeated denoising can turn random noise into plausible samples.
+
 ## Problem Statement
 
 - **Inputs / data:** Samples from a one-dimensional target and a Gaussian noising schedule.

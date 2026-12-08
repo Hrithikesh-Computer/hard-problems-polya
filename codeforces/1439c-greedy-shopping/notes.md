@@ -9,6 +9,10 @@
 
 Maintain prices with lazy range changes and greedily buy products while enough money remains.
 
+## Use-Case Story
+
+An online shop periodically lowers prices across a range of products. Customers then arrive with a budget and starting shelf position; the system must count how many consecutive products they can buy while updating prices efficiently.
+
 ## Problem Statement
 
 - **Inputs / data:** $n$ initial prices, $q$ updates or purchase operations.

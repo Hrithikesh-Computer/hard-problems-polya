@@ -9,6 +9,10 @@
 
 Discretize a boundary-value problem and study iterative linear algebra.
 
+## Use-Case Story
+
+An engineer models a steady one-dimensional temperature or potential profile from its source term and fixed endpoint values. They discretize the domain, then compare iterative solvers by residual and convergence as the grid is refined.
+
 ## Problem Statement
 
 - **Inputs / data:** Grid spacing, forcing, Dirichlet boundaries.
