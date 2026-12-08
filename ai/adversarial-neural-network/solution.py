@@ -59,8 +59,7 @@ def pgd(image: list[float], loss_gradient, epsilon: float, alpha: float, steps: 
         # 2. Clip relative to the original image by epsilon.
         adversarial = fgsm(adversarial, gradient, alpha)
         adversarial = [
-            max(original - epsilon, min(original + epsilon, pixel))
-            for pixel, original in zip(adversarial, image)
+            max(original - epsilon, min(original + epsilon, pixel)) for pixel, original in zip(adversarial, image)
         ]
         adversarial = [max(0.0, min(1.0, pixel)) for pixel in adversarial]
     return adversarial
