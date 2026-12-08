@@ -32,7 +32,7 @@ A factory engineer uses an image classifier to sort acceptable and damaged produ
 
 - **Simplest special case:** A linear two-dimensional classifier.
 - **Brute force:** Enumerate every combination of chosen offsets inside the tiny perturbation box.
-- **Key insight:** Under a first-order approximation, moving each coordinate by $\epsilon \cdot \operatorname{sign}(g_i)$ gives the steepest increase of the loss subject to an $L_\infty$ bound.
+- **Key insight:** Under a first-order approximation, moving each coordinate by $\epsilon \cdot \mathrm{sign}(g_i)$ gives the steepest increase of the loss subject to an $L_\infty$ bound.
 - **Failed idea:** Arbitrarily changing only the largest numerical pixel. It is the pixel's gradient, not its magnitude, that determines loss direction.
 
 ### Adversarial trade-offs
@@ -52,7 +52,7 @@ A classifier may be accurate on clean data but fragile to high-loss inputs. Robu
 For each coordinate,
 
 $$
-x_i^{adv} = \operatorname{clip}_{[0,1]}\left(x_i + \epsilon \cdot \operatorname{sign}(g_i)\right).
+x_i^{adv} = \mathrm{clip}_{[0,1]}\left(x_i + \epsilon \cdot \mathrm{sign}(g_i)\right).
 $$
 
 A positive derivative means loss rises when the pixel rises. A negative derivative means loss rises when the pixel falls. A zero derivative has no first-order preference; this implementation keeps the pixel unchanged.
