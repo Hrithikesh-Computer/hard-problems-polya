@@ -71,7 +71,10 @@ def test_brute_force_reports_all_candidates_safe() -> None:
 def test_pgd_tracks_highest_loss_iterate() -> None:
     image = [0.5]
     loss_values = iter([1.0, 0.5, 2.0])
-    loss = lambda point: next(loss_values)
+
+    def loss(point: list[float]) -> float:
+        del point
+        return next(loss_values)
 
     result = module.pgd(image, lambda point: [1.0], 0.1, 0.05, 2, loss=loss)
 
