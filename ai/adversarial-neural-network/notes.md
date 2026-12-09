@@ -1,7 +1,14 @@
+---
+platform: Own AI security/robustness project
+difficulty: Advanced ML and AI security
+tags: [adversarial-robustness, fgsm, pgd, machine-learning, ai-security]
+hint_level: 3
+review_date: 2026-12-09
+---
+
 # Adversarial Robustness of a Neural Network
 
-- Platform / link: Own AI security/robustness project
-- Difficulty: Advanced ML and AI security
+- Date started: 2026-12-08 | Date solved: 2026-12-09 | Total time: approximately 2 hours
 
 ## Introduction
 
@@ -18,89 +25,6 @@ A factory engineer uses an image classifier to sort acceptable and damaged produ
 - **Inputs / data:** A clean image $x \in [0,1]^n$, a loss gradient $\nabla_x L$, and an $L_\infty$ radius $\epsilon$.
 - **Required result / objective:** Implement first-order adversarial attacks and understand their relationship to robust training.
 - **Constraints / evaluation criteria:** Every attacked pixel stays in $[0,1]$ and within $\epsilon$ of the original image. Compare clean accuracy, adversarial accuracy, confidence calibration, and attack success.
-
-## Pólya Guide
-
-> Move through the stages in order. When a question reveals a gap, return to the earlier stage and clarify the problem before continuing.
-
-### 1. Understand
-
-**Ask**
-
-- What is the unknown: one adversarial image, a prediction change, or a robustness guarantee?
-- What is given: the clean image, loss gradient, epsilon, model interface, and labels?
-- Which values are fixed, and which values may change?
-- What exactly does $\|x'-x\|_\infty \leq \epsilon$ require?
-- What counts as success: an increased loss or a changed prediction?
-- Is the goal to attack one sample, measure a dataset, or train a more robust model?
-- Which edge cases must be handled: empty input, NaN, zero gradient, boundaries, or mismatched lengths?
-
-**Do**
-
-- Restate the objective: find $x'$ such that $x' \in [0,1]^n$, $\|x'-x\|_\infty \leq \epsilon$, and the loss or prediction becomes worse.
-- Draw the one-pixel constraint as $[0,1] \cap [x_i-\epsilon,x_i+\epsilon]$.
-- Work through $(0.5,0.5)$ with $g=(1,-1)$ and $\epsilon=0.1$ by hand.
-
-### 2. Plan
-
-**Ask**
-
-- Can a one-pixel or linear example explain the first-order direction?
-- Why does the gradient sign matter more than pixel magnitude?
-- What difference does repeated PGD provide over a one-step FGSM attack?
-- At every PGD iteration, which two constraints must remain true?
-- Could dense search verify the result for a tiny toy example?
-- How can an independent stronger attack prevent false confidence?
-
-**Do**
-
-- Solve a one-coordinate case first.
-- Use FGSM for the first approximation.
-- Repeat gradient steps for PGD.
-- Project every PGD result into the pixel box and epsilon box.
-- Keep validation, attack, brute-force checking, and metrics separate.
-- Write tests for sign direction, clipping, projection, zero steps, and invalid input.
-
-### 3. Carry Out
-
-**Ask**
-
-- Are image and gradient lengths equal and all values finite?
-- Are epsilon and alpha finite and non-negative?
-- Is steps a non-negative integer?
-- Does positive, negative, and zero gradient receive the correct step?
-- Does every pixel remain in $[0,1]$ after each operation?
-- Does every PGD result remain within epsilon of the original image?
-- Does each test check one behavior clearly?
-
-**Do**
-
-- Test `_validate_image_and_gradient` and radius validation first.
-- Implement FGSM, then reuse it inside PGD.
-- Apply this invariant after every PGD iteration: $0 \leq x'_i \leq 1$ and $|x'_i-x_i| \leq \epsilon$.
-- Return a new image; do not mutate the caller's input.
-- Run focused tests before the full suite.
-- If a test fails, isolate the smallest component and rerun it.
-
-### 4. Look Back
-
-**Ask**
-
-- Does the answer satisfy both constraints for every coordinate?
-- Can a small brute-force example confirm the result?
-- What happens when epsilon or alpha is zero, a pixel starts at a boundary, or the gradient is zero?
-- Does PGD improve on FGSM without increasing any constraint violation?
-- What changed in clean accuracy, adversarial accuracy, attack success, and calibration?
-- Did evaluation use unseen data and an independent stronger attack?
-- Which guarantee is still unknown because this is an empirical method, not a certificate?
-
-**Do**
-
-- Compare clean, FGSM, PGD, attack-success, and calibration metrics in a table.
-- Keep epsilon fixed for model comparisons and vary it in a separate sensitivity study.
-- Test random small vectors and compare them with brute force when feasible.
-- Record $O(n)$ for FGSM, $O(\mathrm{steps}\cdot n)$ for PGD, and $O(k^n)$ for dense brute force.
-- Revisit the problem after one week, one month, and three months.
 
 ## 1. Understand
 
@@ -127,8 +51,9 @@ A classifier may be accurate on clean data but fragile to high-loss inputs. Robu
 ### Step 1: Validate the input
 
 - Require image and gradient coordinates to have the same length.
+- Require every clean image value to be finite and in $[0,1]$.
 - Require radii and step counts to be non-negative or positive according to the operation.
-- Clip all values to $[0,1]$ and reject invalid finite values.
+- Reject out-of-range inputs. Clip only candidate adversarial images after applying a step or projection.
 
 ### Step 2: Implement FGSM
 
@@ -142,32 +67,57 @@ A positive derivative means loss rises when the pixel rises. A negative derivati
 
 ### Step 3: Implement the PGD iteration
 
-1. Start at the clean image.
+1. Start at the clean image, or use an additional random start for a stronger search.
 2. Compute the loss gradient at the current adversarial point.
-3. Take an FGSM-sized step toward higher loss.
+3. Take a step of size $\alpha$, normally smaller than the final radius $\epsilon$, toward higher loss.
 4. Project back into the intersection of $[0,1]^n$ and the $L_\infty$ box $[x_i-\epsilon,x_i+\epsilon]$.
 5. Repeat for the requested number of steps.
+6. Track the iterate with the highest observed loss; PGD does not guarantee that the final iterate has the highest loss.
 
-### Step 4: Brute-force the tiny case
+### Step 4: Train against adversarial examples
 
-For small inputs, enumerate candidate offsets with `itertools.product`. Apply each offset scaled by $\epsilon$, clip each coordinate to $[0,1]$, and run the predictor. Dense brute force is a verification tool, not a scalable solution.
+Adversarial training solves the min-max problem
+
+$$
+\min_{\theta}\mathbb{E}_{(x,y)}\left[
+\max_{\|\delta\|_\infty \leq \epsilon} L(\theta,x+\delta,y)
+\right].$$
+
+In practice, PGD supplies an approximate inner maximizer for each training batch, and the model parameters are updated to minimize loss on those perturbed examples. This can improve robust accuracy but may reduce clean accuracy, so both baselines must be reported.
 
 ### Step 5: Compare metrics
 
 - Clean accuracy: fraction predicted correctly without attacks.
 - Adversarial accuracy: fraction predicted correctly after attacks.
-- Attack success: fraction where an initially correct prediction becomes incorrect.
+- Attack success: over samples that were correct before the attack, fraction whose prediction flips after the attack.
 - Confidence calibration: compare predicted confidence with observed correctness.
+
+### Step 6: Use analytic and brute-force checks
+
+For logistic regression $f(x)=w^Tx+b$, the exact worst-case absolute change in the logit within an unrestricted $L_\infty$ box is
+
+$$
+\max_{\|\delta\|_\infty \leq \epsilon}|w^T\delta|=\epsilon\|w\|_1.
+$$
+
+The sign vector $\mathrm{sign}(w)$ reaches this bound. Pixel clipping can reduce the reachable change but cannot increase it.
+
+Dense brute force is useful for tiny toy inputs. Enumerating offsets such as $\{-1,0,+1\}$ samples the box but does not exhaust it. It is therefore a grid lower-bound check for nonlinear models. For a linear model, checking the vertices of the small box is exact where no pixel clipping restricts the vertex set.
 
 ## 4. Look Back
 
-- **Why FGSM is correct:** Its sign-gradient direction maximizes the first-order linear approximation $g^T\Delta x$ under $\|\Delta x\|_\infty \leq \epsilon$.
-- **Why PGD is correct:** Each step increases a local first-order approximation, and projection guarantees every returned point remains feasible.
-- **Time complexity:** FGSM is $O(n)$. PGD is $O(steps \cdot n)$ plus gradient evaluation. Dense brute force is $O(k^n)$ for $k$ candidate offsets per coordinate.
+- **Seen this before:** Related to constrained optimization, gradient descent, and projection onto an intersection of sets.
+- **Related problem solved:** PGD generalizes projected first-order optimization; the same idea applies to bounded control and robust decisions.
+- **Stress test passed:** The focused suite covers direction, clipping, PGD bounds, zero steps, invalid inputs, brute-force comparison, and metric denominators.
+- **Why FGSM is correct:** Its sign-gradient direction maximizes the linear approximation $g^T\Delta x$ under $\|\Delta x\|_\infty \leq \epsilon$. It is exactly optimal for a loss linear in the input and otherwise only a first-order approximation.
+- **Why PGD is correct:** Every step follows a local first-order direction and projects into both the pixel box and the original-image epsilon box. It remains feasible but does not guarantee a global loss maximum.
+- **Time complexity:** FGSM uses $O(n)$ coordinate work. PGD uses `steps` forward-and-backward passes plus $O(n)$ projection work. Dense brute force is $O(k^n)$ for $k$ offsets per coordinate.
 - **Space complexity:** FGSM and PGD use $O(n)$ additional storage; brute force can use $O(n)$ with an iterator.
-- **Alternative solutions:** Direct convex optimization for linear models, zero-th-order attacks, random-start PGD, or stronger certified methods.
-- **Key insight in ONE sentence:** First-order attacks search a small bounded neighbourhood of the input, and PGD improves them by repeating gradient steps followed by strict projection.
-- **What can block learning:** Confusing epsilon for a fraction of the perturbation box, forgetting pixel bounds, or comparing a weak attack as if it proved robustness.
+- **Alternative solutions:** Linear-model closed-form analysis, direct convex optimization, random-restart PGD, zero-th-order attacks, and certified verification methods.
+- **Guard against false confidence:** Repeat PGD with more steps and random starts, compare with a different attack family, and inspect a diverse set of initially correct samples. A small accuracy drop can arise from gradient masking.
+- **Key insight in ONE sentence:** First-order attacks approximate the worst bounded input by gradient sign, repeated projected steps, and a best-iterate check.
+- **What blocked learning:** Confusing epsilon with image intensity scale, forgetting $[0,1]$ clipping, and treating a weak empirical attack as a robustness certificate.
+- **Re-solve dates:** +1 week / +1 month / +3 months
 
 ## Worked Example
 
@@ -175,7 +125,10 @@ For $x=(0.5,0.5)$, $g=(1,-1)$, and $\epsilon=0.1$:
 
 1. The first coordinate has positive gradient: add $0.1$.
 2. The second coordinate has negative gradient: subtract $0.1$.
-3. Clip to $[0,1]$, and also enforce $|x_i-x_{i,0}|\leq0.1$.
+3. Clip to $[0,1]$, and also enforce $\|x-x_0\|_\infty\leq0.1$.
 4. The result is $(0.6,0.4)$.
 
 The implementation should pass the direct FGSM test, then reject a PGD point outside either permitted interval.
+
+- **Success criterion:** The optimization objective is to increase cross-entropy or another model loss. The reported security metric is label misclassification. A higher loss does not necessarily imply a label flip.
+- **Perturbation scale:** Inputs are normalized to $[0,1]$. For example, $8/255$ in the 0–255 scale is approximately $0.03137$ in the normalized scale.

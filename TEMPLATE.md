@@ -28,6 +28,16 @@ Describe a concrete person, system, or situation that needs this result. Explain
 
 ## 1. Understand
 
+**Ask:**
+- What is the unknown, and what quantity will count as the answer?
+- What information is given, and which constraints may interact?
+- Can the problem be restated in a simpler, equivalent form?
+- What is one small example or boundary case?
+
+**Do:**
+- Separate known facts from assumptions.
+- Draw or write the constraints and units clearly.
+
 - **Unknown:**
 - **Given / data:**
 - **Condition / constraints (and what complexity they imply):**
@@ -37,12 +47,14 @@ Describe a concrete person, system, or situation that needs this result. Explain
 
 ## 2. Plan
 
-- **Seen this or part of it before?**
-- **Related problem I already solved:**
-- **Simpler version I can solve first:**
-- **Brute force + complexity:**
-- **Ideas tried that FAILED (and why):**
-- **Key insight:**
+**Ask:**
+- Have I solved a related problem with a similar invariant or construction?
+- What is the simplest special case, and what brute-force oracle can verify it?
+- Which failed idea should be avoided, and why did it fail?
+
+**Do:**
+- State the key insight in one sentence.
+- Separate input validation, core solving, brute-force checking, and metrics.
 
 ## 2b. Geometry / Physics Setup
 
@@ -57,11 +69,30 @@ Include this block for geometry and physics problems.
 
 ## 3. Carry Out
 
+**Ask:**
+- Are the invariant and projection or construction maintained after every step?
+- Which helper can be tested independently?
+- Is the implementation returning or mutating the original input correctly?
+
+**Do:**
+- Test the smallest known example before the full implementation.
+- Add edge-case tests and rerun the focused suite.
+
 - **Algorithm steps:**
 - **Why it is correct (invariant / proof sketch):**
 - **Code:** `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
+
+**Ask:**
+- Does the solution answer the original question rather than only a simpler case?
+- Can brute force or an analytic check verify a small instance?
+- What remains empirical, and what is proved?
+- What assumption could fail outside the test examples?
+
+**Do:**
+- Run a small stress test and report the result.
+- Compare time, space, alternatives, and false-confidence risks.
 
 - **Stress test passed?** (N random cases)
 - **Time / space complexity:**

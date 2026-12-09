@@ -66,3 +66,32 @@ def test_brute_force_reports_all_candidates_safe() -> None:
 
     assert is_correct is True
     assert result == [0.5]
+
+
+def test_pgd_tracks_highest_loss_iterate() -> None:
+    image = [0.5]
+    loss_values = iter([1.0, 0.5, 2.0])
+    loss = lambda point: next(loss_values)
+
+    result = module.pgd(image, lambda point: [1.0], 0.1, 0.05, 2, loss=loss)
+
+    assert result == [0.6]
+
+
+def test_logistic_worst_case_is_eps_times_l1_norm() -> None:
+    assert module.logistic_worst_case_logit_change([1.0, -2.0, 0.5], 0.1) == 0.35000000000000003
+
+
+def test_attack_success_uses_initially_correct_denominator() -> None:
+    rate = module.attack_success_rate(
+        labels=[0, 1, 1, 1],
+        clean_predictions=[0, 1, 0, 1],
+        attacked_predictions=[1, 0, 0, 1],
+    )
+
+    assert rate == 2.0 / 3.0
+
+
+def test_pgd_rejects_out_of_range_clean_image() -> None:
+    with pytest.raises(ValueError):
+        module.pgd([1.1], lambda point: [1.0], 0.1, 0.05, 1)
