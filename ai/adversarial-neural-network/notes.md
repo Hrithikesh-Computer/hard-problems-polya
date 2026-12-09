@@ -19,6 +19,89 @@ A factory engineer uses an image classifier to sort acceptable and damaged produ
 - **Required result / objective:** Implement first-order adversarial attacks and understand their relationship to robust training.
 - **Constraints / evaluation criteria:** Every attacked pixel stays in $[0,1]$ and within $\epsilon$ of the original image. Compare clean accuracy, adversarial accuracy, confidence calibration, and attack success.
 
+## Pólya Guide
+
+> Move through the stages in order. When a question reveals a gap, return to the earlier stage and clarify the problem before continuing.
+
+### 1. Understand
+
+**Ask**
+
+- What is the unknown: one adversarial image, a prediction change, or a robustness guarantee?
+- What is given: the clean image, loss gradient, epsilon, model interface, and labels?
+- Which values are fixed, and which values may change?
+- What exactly does $\|x'-x\|_\infty \leq \epsilon$ require?
+- What counts as success: an increased loss or a changed prediction?
+- Is the goal to attack one sample, measure a dataset, or train a more robust model?
+- Which edge cases must be handled: empty input, NaN, zero gradient, boundaries, or mismatched lengths?
+
+**Do**
+
+- Restate the objective: find $x'$ such that $x' \in [0,1]^n$, $\|x'-x\|_\infty \leq \epsilon$, and the loss or prediction becomes worse.
+- Draw the one-pixel constraint as $[0,1] \cap [x_i-\epsilon,x_i+\epsilon]$.
+- Work through $(0.5,0.5)$ with $g=(1,-1)$ and $\epsilon=0.1$ by hand.
+
+### 2. Plan
+
+**Ask**
+
+- Can a one-pixel or linear example explain the first-order direction?
+- Why does the gradient sign matter more than pixel magnitude?
+- What difference does repeated PGD provide over a one-step FGSM attack?
+- At every PGD iteration, which two constraints must remain true?
+- Could dense search verify the result for a tiny toy example?
+- How can an independent stronger attack prevent false confidence?
+
+**Do**
+
+- Solve a one-coordinate case first.
+- Use FGSM for the first approximation.
+- Repeat gradient steps for PGD.
+- Project every PGD result into the pixel box and epsilon box.
+- Keep validation, attack, brute-force checking, and metrics separate.
+- Write tests for sign direction, clipping, projection, zero steps, and invalid input.
+
+### 3. Carry Out
+
+**Ask**
+
+- Are image and gradient lengths equal and all values finite?
+- Are epsilon and alpha finite and non-negative?
+- Is steps a non-negative integer?
+- Does positive, negative, and zero gradient receive the correct step?
+- Does every pixel remain in $[0,1]$ after each operation?
+- Does every PGD result remain within epsilon of the original image?
+- Does each test check one behavior clearly?
+
+**Do**
+
+- Test `_validate_image_and_gradient` and radius validation first.
+- Implement FGSM, then reuse it inside PGD.
+- Apply this invariant after every PGD iteration: $0 \leq x'_i \leq 1$ and $|x'_i-x_i| \leq \epsilon$.
+- Return a new image; do not mutate the caller's input.
+- Run focused tests before the full suite.
+- If a test fails, isolate the smallest component and rerun it.
+
+### 4. Look Back
+
+**Ask**
+
+- Does the answer satisfy both constraints for every coordinate?
+- Can a small brute-force example confirm the result?
+- What happens when epsilon or alpha is zero, a pixel starts at a boundary, or the gradient is zero?
+- Does PGD improve on FGSM without increasing any constraint violation?
+- What changed in clean accuracy, adversarial accuracy, attack success, and calibration?
+- Did evaluation use unseen data and an independent stronger attack?
+- Which guarantee is still unknown because this is an empirical method, not a certificate?
+
+**Do**
+
+- Compare clean, FGSM, PGD, attack-success, and calibration metrics in a table.
+- Keep epsilon fixed for model comparisons and vary it in a separate sensitivity study.
+- Test random small vectors and compare them with brute force when feasible.
+- Record $O(n)$ for FGSM, $O(\mathrm{steps}\cdot n)$ for PGD, and $O(k^n)$ for dense brute force.
+- Revisit the problem after one week, one month, and three months.
+
 ## 1. Understand
 
 - **Unknown:** Which bounded input perturbation maximizes the model loss and whether robust training can reduce that success.
