@@ -34,19 +34,33 @@ def fgsm(image: list[float], gradient: list[float], epsilon: float) -> list[floa
     return attacked
 
 
+def project_pgd_step(image: list[float], original: list[float], epsilon: float) -> list[float]:
+    """Project onto [0,1]^n intersected with the original L-infinity box."""
+    if len(image) != len(original):
+        raise ValueError("image and original must have equal length")
+    if not image:
+        raise ValueError("image must not be empty")
+    _validate_radius(epsilon)
+    if any(not math.isfinite(float(value)) for value in [*image, *original]):
+        raise ValueError("image values must be finite")
+    if any(value < 0.0 or value > 1.0 for value in original):
+        raise ValueError("original image values must be in [0, 1]")
+
+    return [
+        max(0.0, min(1.0, max(pixel_original - epsilon, min(pixel_original + epsilon, pixel))))
+        for pixel, pixel_original in zip(image, original)
+    ]
+
+
 def pgd(
     image: list[float],
     loss_gradient,
     epsilon: float,
-    alpha: float,
-    steps: int,
+    alpha: float | None = None,
+    steps: int = 10,
     loss=None,
 ) -> list[float]:
-    """Return a projected PGD iterate.
-
-    If loss is supplied, return the observed iterate with highest loss.
-    Otherwise, return the final projected iterate.
-    """
+    """Return a projected PGD iterate with optional best-loss tracking."""
     if not callable(loss_gradient):
         raise TypeError("loss_gradient must be callable")
     if loss is not None and not callable(loss):
@@ -58,9 +72,13 @@ def pgd(
     if any(value < 0.0 or value > 1.0 for value in image):
         raise ValueError("image values must be in [0, 1]")
     _validate_radius(epsilon)
-    _validate_radius(alpha)
     if isinstance(steps, bool) or not isinstance(steps, int) or steps < 0:
         raise ValueError("steps must be a non-negative integer")
+    if alpha is None:
+        if steps == 0:
+            raise ValueError("steps must be positive when alpha is omitted")
+        alpha = 2.5 * epsilon / steps
+    _validate_radius(alpha)
 
     adversarial = image[:]
     best = image[:]
@@ -70,10 +88,7 @@ def pgd(
         gradient = loss_gradient(adversarial)
         _validate_image_and_gradient(adversarial, gradient)
         adversarial = fgsm(adversarial, gradient, alpha)
-        adversarial = [
-            max(original - epsilon, min(original + epsilon, pixel)) for pixel, original in zip(adversarial, image)
-        ]
-        adversarial = [max(0.0, min(1.0, pixel)) for pixel in adversarial]
+        adversarial = project_pgd_step(adversarial, image, epsilon)
 
         if loss is not None:
             candidate_loss = float(loss(adversarial))
@@ -140,3 +155,29 @@ def attack_success_rate(labels: list[int], clean_predictions: list[int], attacke
         for label, clean, attacked in zip(labels, clean_predictions, attacked_predictions)
     )
     return became_wrong / correctly_classified
+
+
+def expected_calibration_error(labels: list[int], probabilities: list[float], bins: int = 10) -> float:
+    """Compute equal-width binned expected calibration error (ECE)."""
+    if len(labels) != len(probabilities):
+        raise ValueError("labels and probabilities must have equal length")
+    if isinstance(bins, bool) or not isinstance(bins, int) or bins <= 0:
+        raise ValueError("bins must be a positive integer")
+
+    groups: list[list[tuple[int, float]]] = [[] for _ in range(bins)]
+    for label, probability in zip(labels, probabilities):
+        if not math.isfinite(probability) or probability < 0.0 or probability > 1.0:
+            raise ValueError("probabilities must be finite and in [0, 1]")
+        index = min(bins - 1, int(probability * bins))
+        groups[index].append((label, probability))
+
+    if not labels:
+        return 0.0
+
+    ece = 0.0
+    for group in groups:
+        if group:
+            accuracy = sum(label for label, _ in group) / len(group)
+            confidence = sum(probability for _, probability in group) / len(group)
+            ece += len(group) / len(labels) * abs(accuracy - confidence)
+    return ece

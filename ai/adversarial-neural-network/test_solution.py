@@ -98,3 +98,19 @@ def test_attack_success_uses_initially_correct_denominator() -> None:
 def test_pgd_rejects_out_of_range_clean_image() -> None:
     with pytest.raises(ValueError):
         module.pgd([1.1], lambda point: [1.0], 0.1, 0.05, 1)
+
+
+def test_project_pgd_step_uses_clipped_feasible_box() -> None:
+    assert module.project_pgd_step([1.05, -0.2], [0.95, 0.05], 0.1) == [1.0, 0.0]
+
+
+def test_pgd_default_alpha_is_two_point_five_epsilon_over_steps() -> None:
+    result = module.pgd([0.5], lambda point: [1.0], epsilon=0.1, steps=10)
+
+    assert result == [0.6]
+
+
+def test_expected_calibration_error() -> None:
+    ece = module.expected_calibration_error([1, 0, 1, 0], [0.9, 0.8, 0.7, 0.1])
+
+    assert abs(ece - 0.325) < 1e-12

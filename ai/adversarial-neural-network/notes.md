@@ -3,7 +3,8 @@ platform: Own AI security/robustness project
 difficulty: Advanced ML and AI security
 tags: [adversarial-robustness, fgsm, pgd, machine-learning, ai-security]
 hint_level: 3
-review_date: 2026-12-09
+hint_used: "Implemented in a dependency-free style; then checked sign direction, projection, and worst-case linear analysis against small examples."
+review_date: 2026-12-16
 ---
 
 # Adversarial Robustness of a Neural Network
@@ -34,6 +35,8 @@ A factory engineer uses an image classifier to sort acceptable and damaged produ
 - **In my own words:** Starting with a valid image, move in the input direction that makes the loss increase, while never leaving the image box or the allowed perturbation box.
 - **Small example:** For $x=(0.5,0.5)$ and $g=(1,-1)$ with $\epsilon=0.1$, FGSM returns $(0.6,0.4)$.
 - **Edge cases:** Empty images; negative or non-finite radii; mismatched image and gradient lengths; zero gradient; constant-pixel images; zero-step PGD; values already at boundaries.
+- **Success criterion:** The optimization objective is to increase cross-entropy or another model loss. The reported security metric is label misclassification. A higher loss does not necessarily imply a label flip.
+- **Perturbation scale:** Inputs are normalized to $[0,1]$. For example, $8/255$ is approximately $0.03137$ in that scale.
 
 ## 2. Plan
 
@@ -50,10 +53,11 @@ A classifier may be accurate on clean data but fragile to high-loss inputs. Robu
 
 ### Step 1: Validate the input
 
-- Require image and gradient coordinates to have the same length.
-- Require every clean image value to be finite and in $[0,1]$.
-- Require radii and step counts to be non-negative or positive according to the operation.
-- Reject out-of-range inputs. Clip only candidate adversarial images after applying a step or projection.
+- $\epsilon$ must be finite and $\epsilon \geq 0$.
+- $\alpha$ must be finite and $\alpha \geq 0$.
+- `steps` must be an integer greater than or equal to zero.
+- Every clean image value must be finite and in $[0,1]$.
+- Reject out-of-range clean inputs. Clip only candidate adversarial images after applying a step or projection.
 
 ### Step 2: Implement FGSM
 
@@ -67,12 +71,12 @@ A positive derivative means loss rises when the pixel rises. A negative derivati
 
 ### Step 3: Implement the PGD iteration
 
-1. Start at the clean image, or use an additional random start for a stronger search.
-2. Compute the loss gradient at the current adversarial point.
-3. Take a step of size $\alpha$, normally smaller than the final radius $\epsilon$, toward higher loss.
-4. Project back into the intersection of $[0,1]^n$ and the $L_\infty$ box $[x_i-\epsilon,x_i+\epsilon]$.
-5. Repeat for the requested number of steps.
-6. Track the iterate with the highest observed loss; PGD does not guarantee that the final iterate has the highest loss.
+1. Start at the clean image, or use a random start for a stronger search.
+2. Compute $g=\nabla_x L(x)$.
+3. Apply $x \leftarrow x+\alpha\cdot\mathrm{sign}(g)$.
+4. If `alpha` is omitted, use $\alpha=2.5\epsilon/\mathrm{steps}$.
+5. Project coordinate-wise onto $[\max(0,x_i-\epsilon),\min(1,x_i+\epsilon)]$.
+6. Repeat and track the iterate with the highest observed loss.
 
 ### Step 4: Train against adversarial examples
 
@@ -81,7 +85,8 @@ Adversarial training solves the min-max problem
 $$
 \min_{\theta}\mathbb{E}_{(x,y)}\left[
 \max_{\|\delta\|_\infty \leq \epsilon} L(\theta,x+\delta,y)
-\right].$$
+\right]
+$$
 
 In practice, PGD supplies an approximate inner maximizer for each training batch, and the model parameters are updated to minimize loss on those perturbed examples. This can improve robust accuracy but may reduce clean accuracy, so both baselines must be reported.
 
@@ -91,6 +96,7 @@ In practice, PGD supplies an approximate inner maximizer for each training batch
 - Adversarial accuracy: fraction predicted correctly after attacks.
 - Attack success: over samples that were correct before the attack, fraction whose prediction flips after the attack.
 - Confidence calibration: compare predicted confidence with observed correctness.
+- **ECE:** Partition predicted confidence into equal-width bins, weight each bin by its fraction of samples, and sum the absolute difference between bin accuracy and mean confidence. Report ECE on clean and attacked inputs.
 
 ### Step 6: Use analytic and brute-force checks
 
@@ -102,16 +108,16 @@ $$
 
 The sign vector $\mathrm{sign}(w)$ reaches this bound. Pixel clipping can reduce the reachable change but cannot increase it.
 
-Dense brute force is useful for tiny toy inputs. Enumerating offsets such as $\{-1,0,+1\}$ samples the box but does not exhaust it. It is therefore a grid lower-bound check for nonlinear models. For a linear model, checking the vertices of the small box is exact where no pixel clipping restricts the vertex set.
+Dense brute force is useful for tiny toy inputs. Enumerating offsets such as $\{-1,0,+1\}$ samples the box but does not exhaust it. It is therefore a grid lower-bound check for nonlinear models. For a linear model, the feasible coordinate interval is $[\max(0,x_i-\epsilon),\min(1,x_i+\epsilon)]$, and checking its vertices is exact because a linear function attains its maximum over a box at a vertex.
 
 ## 4. Look Back
 
 - **Seen this before:** Related to constrained optimization, gradient descent, and projection onto an intersection of sets.
-- **Related problem solved:** PGD generalizes projected first-order optimization; the same idea applies to bounded control and robust decisions.
-- **Stress test passed:** The focused suite covers direction, clipping, PGD bounds, zero steps, invalid inputs, brute-force comparison, and metric denominators.
+- **Related problem solved:** None yet. An applicable repository example is `geometry/half-plane-intersection`, but it has not been used as a direct solution.
+- **Stress test passed:** Not yet benchmarked at scale. The focused suite currently covers direction, clipping, PGD bounds, zero steps, invalid inputs, brute-force comparison, and metric denominators; no random stress-count claim is made yet.
 - **Why FGSM is correct:** Its sign-gradient direction maximizes the linear approximation $g^T\Delta x$ under $\|\Delta x\|_\infty \leq \epsilon$. It is exactly optimal for a loss linear in the input and otherwise only a first-order approximation.
 - **Why PGD is correct:** Every step follows a local first-order direction and projects into both the pixel box and the original-image epsilon box. It remains feasible but does not guarantee a global loss maximum.
-- **Time complexity:** FGSM uses $O(n)$ coordinate work. PGD uses `steps` forward-and-backward passes plus $O(n)$ projection work. Dense brute force is $O(k^n)$ for $k$ offsets per coordinate.
+- **Time complexity:** FGSM uses one forward-and-backward gradient evaluation plus $O(n)$ coordinate work. PGD uses `steps` forward-and-backward passes plus $O(n)$ projection work. Dense brute force is $O(k^n)$ for $k$ offsets per coordinate.
 - **Space complexity:** FGSM and PGD use $O(n)$ additional storage; brute force can use $O(n)$ with an iterator.
 - **Alternative solutions:** Linear-model closed-form analysis, direct convex optimization, random-restart PGD, zero-th-order attacks, and certified verification methods.
 - **Guard against false confidence:** Repeat PGD with more steps and random starts, compare with a different attack family, and inspect a diverse set of initially correct samples. A small accuracy drop can arise from gradient masking.
@@ -130,5 +136,13 @@ For $x=(0.5,0.5)$, $g=(1,-1)$, and $\epsilon=0.1$:
 
 The implementation should pass the direct FGSM test, then reject a PGD point outside either permitted interval.
 
-- **Success criterion:** The optimization objective is to increase cross-entropy or another model loss. The reported security metric is label misclassification. A higher loss does not necessarily imply a label flip.
-- **Perturbation scale:** Inputs are normalized to $[0,1]$. For example, $8/255$ in the 0–255 scale is approximately $0.03137$ in the normalized scale.
+## Experimental Results
+
+No neural-network training benchmark has been run in this dependency-free implementation yet. Add a held-out test table before marking robust overfitting as checked:
+
+| Model / evaluation | Clean accuracy | FGSM accuracy | PGD accuracy | Attack success | ECE |
+|---|---:|---:|---:|---:|---:|
+| Baseline, clean/adversarial | Not measured | Not measured | Not measured | Not measured | Not measured |
+| Adversarial-trained, clean/adversarial | Not measured | Not measured | Not measured | Not measured | Not measured |
+
+Evaluate with a held-out set and an attack not used for training. Report the fixed epsilon for every row.
