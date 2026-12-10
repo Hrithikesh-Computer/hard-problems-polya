@@ -11,7 +11,7 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | ABC315G | AtCoder | Ai + Bj + Ck = X | 550 points (ABC G) | Modular arithmetic, congruences | 2026-12-06 | 2026-12-06 | 0 | 2026-12-17 | Implemented |
 | 2143 | CSES | Reachability Queries | Advanced Techniques | SCC, bitsets, DAG DP | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
 | — | Geometry | Convex Hull Monotonic Chain | Practice | Cross products, convex hull | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
-| — | Physics | Double Pendulum: RK4 vs Verlet | Practice | ODEs, numerical stability | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
+| — | Physics | Double Pendulum RK4 Step | Practice | ODEs, numerical stability, energy conservation | 2026-12-06 | 2026-12-11 | 0 | 2026-12-18 | Implemented |
 | — | Kaggle | M5 Forecasting Accuracy | Featured | Forecasting, validation, hierarchy | 2026-12-06 |  | 0 |  | Attempted |
 | 1515 | LeetCode | Best Position for a Service Centre | Hard | Geometric median, numerical optimization | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
 | 2581 | LeetCode | Count Number of Possible Root Nodes | Hard | Rerooting DP, trees | 2026-12-06 | 2026-12-06 | 0 | 2026-12-17 | Implemented |
@@ -25,7 +25,7 @@ Verify the current rating on the platform before adding a problem. Keep one row 
 | — | Physics | 1D Poisson: Jacobi vs Conjugate Gradient | Advanced practice | PDE discretization, iterative linear algebra | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
 | — | Kaggle | TrackML Particle Tracking | Research (past competition) | Graphs, geometry, RANSAC, tracks | 2026-12-06 |  | 0 |  | Attempted |
 | — | Geometry | Minimum Enclosing Circle | Advanced practice | Randomized incremental geometry | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
-| — | Physics | N-Body Symplectic Mini-Project | Advanced practice | Symplectic integration, conservation | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
+| — | Physics | N-Body Symplectic Mini-Project | Advanced practice | Symplectic integration, conservation | 2026-12-06 | 2026-12-11 | 0 | 2026-12-18 | Implemented |
 | — | Probability | Random-Walk Hitting Times | Advanced practice | Markov chains, Monte Carlo | 2026-12-06 | 2026-12-10 | 0 | 2026-12-17 | Implemented |
 | — | Kaggle | Causal Uplift Simulation | Research practice | Causal ML, uplift modeling | 2026-12-06 |  | 0 |  | Attempted |
 | — | Kaggle | Adversarial Validation | Research practice | Distribution shift, validation | 2026-12-06 |  | 0 |  | Attempted |

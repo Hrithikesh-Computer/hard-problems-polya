@@ -34,16 +34,16 @@ A learner advances point masses under softened pairwise gravity and checks actio
 
 - State and units: Positions and velocities are mutable 2D lists; `G`, masses, and `dt` must use consistent units.
 - Steps: Compute pairwise accelerations, apply a half velocity update, advance positions, recompute acceleration, and apply the second half velocity update.
-- Proof and conservation checks: Pair-force contributions are equal and opposite in force; weighted acceleration therefore sums to zero. Long-run energy behavior is not measured by the implementation.
+- Proof and conservation checks: Pair-force contributions are equal and opposite in force; weighted acceleration therefore sums to zero. The mechanical-energy diagnostic is checked for bounded drift over a fixed-step two-body orbit.
 - Code: `solution.py`; brute: `reference.py`
 
 ## Look Back
 
-- A one-step reference comparison can use the RK4 helper; focused tests check pair-force balance and isolated drift.
-- The code does not provide an energy or angular-momentum diagnostic.
+- Focused tests check pair-force balance, isolated drift, input validation, softening, and bounded energy drift on a two-body orbit.
+- `mechanical_energy` reports kinetic plus Plummer-softened potential energy; long-run energy is bounded, not exactly constant.
 
 ## Verified behavior and limits
 
 - The implementation is a two-dimensional Newtonian pairwise force with Plummer-style softening `r² + epsilon²`, followed by an in-place velocity-Verlet step. Pair interactions are accumulated symmetrically; gravitational constant multiplies the acceleration in the integrator.
 - It checks one 2D position and velocity per mass, rejects negative masses/softening, and rejects coincident particles when softening is zero. Positive softening changes the force law; collisions are not modeled as events. The direct pair loop costs O(n²) per acceleration evaluation.
-- Focused tests verify weighted pair-force balance, an isolated body's drift, and shape errors (`pytest physics/nbody-symplectic-mini-project/test_solution.py`). No long-run energy benchmark is claimed.
+- Focused tests verify weighted pair-force balance, isolated drift, finite/shape validation, softening propagation, and bounded energy drift (`pytest physics/nbody-symplectic-mini-project/test_solution.py`). The energy check is a deterministic small-orbit regression, not a general stability guarantee.

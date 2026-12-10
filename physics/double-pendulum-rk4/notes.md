@@ -2,7 +2,7 @@
 
 - Platform / link: Own mini-project
 - Difficulty (site rating): Numerical dynamics
-- Date started: | Date solved: | Total time:
+- Date started: 2026-12-06 | Date solved: 2026-12-11 | Total time: not recorded
 - Hint ladder level reached (0–4):
 
 ## Introduction
@@ -44,7 +44,7 @@ A student uses a fixed-size state transition to explore the angular equations fo
 - **Degenerate cases:** Coincident endpoints, zero length, zero mass.
 - **Integer or floating point?** Floating point; use eps in 1e-10 range for validation only.
 - **Limiting / special cases:** Small-angle pendulum; equal and rigid limiting models.
-- **Checks:** The all-zero equilibrium and a small forward/backward step round trip are tested. Energy conservation and time-step convergence are not implemented here.
+- **Checks:** The all-zero equilibrium, analytic energy derivative, forward/backward step, and RK4 energy-error convergence under step refinement are tested.
 
 ## 3. Carry Out
 
@@ -54,7 +54,7 @@ A student uses a fixed-size state transition to explore the angular equations fo
 
 ## 4. Look Back
 
-- **Stress test passed?** Focused equilibrium and reversibility checks are in `test_solution.py`.
+- **Stress test passed?** Focused equilibrium, reversibility, energy-derivative, and time-step convergence checks are in `test_solution.py`.
 - **Time / space complexity:** O(1) work and O(1) additional space per step for this fixed-size state.
 - **Alternative solutions:** A smaller time step or an implicit method can be considered for other accuracy or stability needs, but neither is implemented.
 - **Key insight in ONE sentence:** One RK4 call advances the hard-coded equal-mass, equal-length model by one time step.
@@ -65,5 +65,5 @@ A student uses a fixed-size state transition to explore the angular equations fo
 ## Verified behavior and limits
 
 - `equations` and `rk4_step` implement the standard planar double-pendulum angular equations only for equal unit point masses, equal unit rod lengths, and the supplied gravity constant (default 9.81). Angles are measured from the downward vertical; the all-zero state is a fixed point.
-- The code contains one classical RK4 step, not a velocity-Verlet implementation, trajectory driver, energy calculation, or convergence study. `dt` may be positive or negative; there is no claimed long-time energy guarantee.
-- Focused tests check the resting equilibrium and a small forward/backward step round trip (`pytest physics/double-pendulum-verlet/test_solution.py`).
+- The code contains one classical RK4 step, not a velocity-Verlet implementation or trajectory driver. `mechanical_energy` reports energy for the equal-unit-mass/equal-unit-length model. RK4 does not conserve energy exactly over long runs.
+- Focused tests check the resting equilibrium, a small forward/backward step round trip, analytic energy-rate conservation, and decreasing RK4 energy error (`pytest physics/double-pendulum-rk4/test_solution.py`).
