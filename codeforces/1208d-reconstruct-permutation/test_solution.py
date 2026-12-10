@@ -14,3 +14,18 @@ def test_restore_permutation_exhaustive_small_cases() -> None:
             ]
             actual = solution.restore_permutation(suffix_sums)
             assert actual == list(permutation), (permutation, suffix_sums, actual)
+
+
+def test_restore_permutation_long_position_and_invalid_input() -> None:
+    permutation = list(range(1, 301))
+    suffix_sums = [
+        sum(permutation[j] for j in range(i + 1, 300) if permutation[j] > permutation[i]) for i in range(300)
+    ]
+    assert solution.restore_permutation(suffix_sums) == permutation
+
+    try:
+        solution.restore_permutation([999])
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid suffix array must be rejected")

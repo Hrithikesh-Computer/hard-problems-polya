@@ -1,4 +1,25 @@
+import pytest
+
 from test_support import load_module
+
+
+def test_grouped_stratified_splits_partition_groups_and_balance_classes() -> None:
+    grouped = load_module("grouped_balanced", "kaggle/grouped-stratified-validation.py")
+    groups = [group for group in range(6) for _ in range(2)]
+    labels = [1, 1, 1, 1, 1, 0, 1, 0, 0, 0, 0, 0]
+
+    splits = grouped.grouped_stratified_splits(groups, labels, folds=3, seed=13)
+
+    assert splits == grouped.grouped_stratified_splits(groups, labels, folds=3, seed=13)
+    validation_indices = []
+    for training, validation in splits:
+        assert set(training).isdisjoint(validation)
+        assert set(training) | set(validation) == set(range(len(groups)))
+        assert {groups[index] for index in training}.isdisjoint({groups[index] for index in validation})
+        validation_indices.extend(validation)
+        assert sum(labels[index] for index in validation) == 2
+        assert len(validation) == 4
+    assert sorted(validation_indices) == list(range(len(groups)))
 
 
 def test_rolling_origin_splits() -> None:
@@ -6,6 +27,14 @@ def test_rolling_origin_splits() -> None:
     splits = rolling.rolling_origin_splits(12, 6, 2)
     assert len(splits) == 3
     assert all(len(test) == 2 for _, test in splits[:-1])
+
+
+def test_grouped_stratified_splits_validate_inputs() -> None:
+    grouped = load_module("grouped", "kaggle/grouped-stratified-validation.py")
+    with pytest.raises(ValueError):
+        grouped.grouped_stratified_splits([1, 1], [0, 1], folds=3)
+    with pytest.raises(ValueError):
+        grouped.grouped_stratified_splits([1, 2], [0, 2], folds=2)
 
 
 def test_kaggle_baseline_helpers() -> None:

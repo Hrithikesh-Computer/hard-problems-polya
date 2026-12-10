@@ -12,6 +12,7 @@ Use Pólya's four phases for every nontrivial problem:
 ## Validation
 
 ```powershell
+python scripts/check_repo.py
 python -m compileall -q .
 python -m ruff check .
 python -m ruff format --check .
@@ -20,7 +21,17 @@ python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shoppin
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
 
-Run `python -m ruff format .` to apply formatting before committing. The full test suite imports optional AI and Kaggle dependencies; install them with `python -m pip install -e ".[ai,kaggle]"` when running all tests.
+Run `python -m ruff format .` to apply formatting before committing. The full test suite imports optional AI and Kaggle dependencies; install them
+with `python -m pip install -e ".[ai,kaggle]"` when running all tests. Install
+`.[ai,vision]` to use the adversarial benchmark's MNIST/CIFAR-10 loaders.
+
+The CI benchmark command runs the PyTorch XOR experiment and reports measured
+classification error (`mean`) and accuracy on the full XOR truth table (the
+same four inputs used for training). This is a training/implementation smoke
+metric, not a held-out generalization estimate. The output also records seed,
+runtime, Python, and hardware metadata. The regression checker fails on missing
+or invalid results and enforces the maximum error regression relative to the
+recorded baseline plus the minimum accuracy in `benchmarks/benchmark-baseline.json`.
 
 ### Completion checklist
 

@@ -18,7 +18,8 @@ def candidate_edges(
     max_delta_z: float = 50.0,
 ) -> list[tuple[int, int, float]]:
     """Build a small-event, geometric candidate graph (not a fitted track assignment)."""
-    if min(max_delta_phi, max_delta_r, max_delta_z) < 0:
+    limits = (max_delta_phi, max_delta_r, max_delta_z)
+    if any(not np.isfinite(limit) for limit in limits) or min(limits) < 0:
         raise ValueError("candidate limits must be non-negative")
     features = cylindrical_features(hits)
     edges = []

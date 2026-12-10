@@ -1,5 +1,7 @@
 import random
 
+import pytest
+
 from test_support import load_module
 
 
@@ -37,3 +39,11 @@ def test_fairness_and_architecture_search() -> None:
     nas = load_module("nas", "ai/neural-architecture-search/solution.py")
     models = [{"accuracy": 0.9, "cost": 10}, {"accuracy": 0.8, "cost": 5}, {"accuracy": 0.7, "cost": 8}]
     assert len(nas.pareto_frontier(models)) == 2
+
+
+def test_calibration_rejects_invalid_probability_inputs() -> None:
+    fairness = load_module("fairness_validation", "ai/model-calibration-fairness/solution.py")
+    with pytest.raises(ValueError):
+        fairness.calibration_error([0, 1], [0.2, 1.2])
+    with pytest.raises(ValueError):
+        fairness.calibration_error([0, 2], [0.2, 0.8])

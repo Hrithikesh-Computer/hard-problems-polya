@@ -47,6 +47,7 @@ An analytics service receives two already-sorted streams of measurements and nee
 
 - **Stress test passed?** Yes: 1,000 seeded differential cases against the linear merge reference, plus empty-side, duplicate, and large-magnitude cases.
 - **Time / space complexity:** `O(log(min(m,n)))` time and `O(1)` auxiliary space.
+- **Boundary sentinels:** Use infinities for missing partition values rather than fixed-magnitude integers, so valid inputs are not mistaken for sentinels.
 - **Why it is correct:** A valid partition puts the left half of the combined sorted order on the left of both cut points. Binary search moves the cut in the shorter array until the two cross-boundary inequalities hold; the median is the greatest left value, or the average of that and the least right value.
 - **Alternative solutions:**
 - **Key insight in ONE sentence:**

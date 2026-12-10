@@ -1,5 +1,5 @@
 {
-  "mean": 0.1,
+  "mean": 0.0,
   "maximum_mean_regression": 0.1,
-  "minimum_accuracy": 0.0
+  "minimum_accuracy": 0.9
 }

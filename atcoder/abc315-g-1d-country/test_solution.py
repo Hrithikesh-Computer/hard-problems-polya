@@ -3,6 +3,7 @@ import random
 from test_support import load_module
 
 solution = load_module("atcoder_solution", "atcoder/abc315-g-1d-country/solution.py")
+brute = load_module("atcoder_brute", "atcoder/abc315-g-1d-country/brute.py")
 
 
 def test_abc315_g_differential() -> None:
@@ -19,3 +20,4 @@ def test_abc315_g_differential() -> None:
             )
             actual = solution.solve(n, a, b, c, x)
             assert actual == expected, (n, a, b, c, x, actual, expected)
+            assert actual == brute.brute(n, a, b, c, x), (n, a, b, c, x, actual)

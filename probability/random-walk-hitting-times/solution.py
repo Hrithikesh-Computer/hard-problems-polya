@@ -1,3 +1,6 @@
+import math
+
+
 def hitting_probability(left: int, right: int, start: int, p_right: float) -> float:
     """Solve boundary probabilities for a biased 1D random walk."""
     _validate_walk(left, right, start, p_right)
@@ -14,7 +17,12 @@ def hitting_probability(left: int, right: int, start: int, p_right: float) -> fl
     r = (1.0 - p_right) / p_right
     if r == 1.0:
         return (start - left) / (right - left)
-    return (r ** (start - left) - 1.0) / (r ** (right - left) - 1.0)
+    n = right - left
+    s = start - left
+    log_r = math.log(r) if math.isfinite(r) else math.inf
+    if r > 1.0:
+        return (1.0 - math.exp((s - n) * log_r)) / (1.0 - math.exp(-n * log_r))
+    return (math.exp(s * log_r) - math.exp(n * log_r)) / (1.0 - math.exp(n * log_r))
 
 
 def hitting_time(left: int, right: int, start: int, p_right: float) -> float:
@@ -32,7 +40,12 @@ def hitting_time(left: int, right: int, start: int, p_right: float) -> float:
         return float(s * (n - s))
 
     r = (1 - p_right) / p_right
-    return 1.0 / (2 * p_right - 1.0) * (s - n * (1 - r**s) / (1 - r**n))
+    log_r = math.log(r) if math.isfinite(r) else math.inf
+    if r > 1.0:
+        ratio = (math.exp(-n * log_r) - math.exp((s - n) * log_r)) / (math.exp(-n * log_r) - 1.0)
+    else:
+        ratio = (1.0 - math.exp(s * log_r)) / (1.0 - math.exp(n * log_r))
+    return (s - n * ratio) / (1.0 - 2.0 * p_right)
 
 
 def _validate_walk(left: int, right: int, start: int, p_right: float) -> None:

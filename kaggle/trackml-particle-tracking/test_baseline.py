@@ -18,3 +18,16 @@ def test_cylindrical_features_reject_malformed_or_nonfinite_hits() -> None:
         trackml.cylindrical_features(np.array([1.0, 2.0, 3.0]))
     with pytest.raises(ValueError):
         trackml.cylindrical_features(np.array([[1.0, np.nan, 2.0]]))
+
+
+def test_candidate_edges_reject_invalid_limits() -> None:
+    hits = np.array([[1.0, 0.0, 0.0]])
+    with pytest.raises(ValueError):
+        trackml.candidate_edges(hits, max_delta_phi=np.nan)
+
+
+def test_connected_track_baseline_assigns_nearby_hits_and_empty_events() -> None:
+    hits = np.array([[1.0, 0.0, 0.0], [2.0, 0.0, 0.0], [3.0, 0.0, 0.0], [0.0, 2.0, 0.0]])
+
+    assert trackml.connected_track_baseline(hits).tolist() == [1, 1, 1, 2]
+    assert trackml.connected_track_baseline(np.empty((0, 3))).tolist() == []

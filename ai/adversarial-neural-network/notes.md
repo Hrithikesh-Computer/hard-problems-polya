@@ -15,7 +15,9 @@ review_date: 2026-12-10
 
 This problem asks how to test and improve a small image classifier against tiny pixel changes. An allowed perturbation radius is the bound on how far each pixel may move, measured with the $L_\infty$ norm.
 
-The project uses simplified, dependency-free implementations so the attack mechanics can be understood before using a framework such as PyTorch or TensorFlow.
+The core attack implementation is dependency-free, so the mechanics can be
+understood before using a framework such as PyTorch or TensorFlow. The optional
+PyTorch benchmark below provides a trained-model experiment.
 
 ## Use-Case Story
 
@@ -72,6 +74,8 @@ A positive derivative means loss rises when the pixel rises. A negative derivati
 ### Step 3: Implement the PGD iteration
 
 1. Start at the clean image, or use a random start for a stronger search.
+   Random starts are sampled only from each coordinate's feasible intersection:
+   `[max(0, x_i-epsilon), min(1, x_i+epsilon)]`.
 2. Compute $g=\nabla_x L(x)$.
 3. Apply $x \leftarrow x+\alpha\cdot\mathrm{sign}(g)$.
 4. If `alpha` is omitted, use $\alpha=2.5\epsilon/\mathrm{steps}$.
@@ -139,19 +143,30 @@ The implementation should pass the direct FGSM test, then reject a PGD point out
 
 ## Experimental Results
 
-No neural-network training benchmark has been run in this dependency-free implementation yet. Add a held-out test table before marking robust overfitting as checked:
+### Real-image pilot: scikit-learn handwritten digits
 
-| Model / evaluation | Clean accuracy | FGSM accuracy | PGD accuracy | Attack success | ECE |
-|---|---:|---:|---:|---:|---:|
-| Baseline, clean/adversarial | Not measured; dependency-free toy has no trained dataset | Not measured | Not measured | Not measured | Not measured |
-| Adversarial-trained, clean/adversarial | Not measured; requires a held-out image dataset and framework training loop | Not measured | Not measured | Not measured | Not measured |
+The following is a small, held-out pilot on scikit-learn's 8x8 handwritten
+digits (not MNIST/CIFAR-10). The 1,797 samples were split stratified by class
+into 1,438 training and 359 test images using each listed seed. Results show
+mean ± population standard deviation over three independent seeds; accuracy,
+attack success, and ECE are percentages.
 
-Evaluate with a held-out set and an attack not used for training. Report for every row:
+| Model | Clean acc. | FGSM acc. | PGD-10 acc. | PGD-10 acc. (2 restarts) | SPSA acc. | PGD attack success | Clean / attacked ECE |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Baseline | 45.78 ± 14.31 | 39.18 ± 12.69 | 39.46 ± 12.86 | 39.46 ± 12.86 | 44.10 ± 14.24 | 14.25 ± 1.58 | 32.57 ± 13.69 / 26.52 ± 12.33 |
+| PGD-trained | 32.68 ± 4.44 | 27.95 ± 4.20 | 27.86 ± 4.10 | 27.86 ± 4.10 | 31.29 ± 4.44 | 15.67 ± 2.16 | 20.07 ± 4.48 / 15.35 ± 4.16 |
 
-- Dataset and held-out split size
-- Fixed epsilon in normalized $[0,1]$ units
-- FGSM epsilon, PGD step size, steps, and random restarts
-- Random seed and number of independent runs
+Protocol: $\epsilon=8/255$ in normalized $[0,1]$ pixel units; three epochs;
+5-step PGD adversarial training; evaluation with 10-step PGD, two restarts,
+and SPSA using three steps and two random directions. Seeds were
+`20261210`, `20261211`, and `20261212`. The PGD attack-success denominator is
+the number of initially correct predictions. SPSA is a gradient-free
+cross-check, not a certificate.
+
+This pilot does **not** show a benefit from adversarial training: robust-model
+accuracy was lower than the baseline in these short runs, and the baseline
+varied substantially across seeds. Do not generalize this result to MNIST or
+CIFAR-10; use a larger benchmark and tune training before drawing conclusions.
 
 ### Synthetic local benchmark
 
@@ -159,3 +174,45 @@ Evaluate with a held-out set and an attack not used for training. Report for eve
 seeded 500-sample linear-classifier benchmark. It reports clean, FGSM, and PGD
 accuracy plus flip rates. This is a reproducible toy baseline, not evidence of
 real-world robustness or held-out neural-network performance.
+
+### Neural-network benchmark
+
+`python ai/adversarial-neural-network/torch_benchmark.py` trains a small
+PyTorch CNN on a reproducible synthetic 8x8 image dataset. It reports baseline
+and adversarial-trained clean accuracy, attacked accuracy, and attack-success
+rates. The optional `digits` dataset adds a stratified held-out real-image
+pilot. Use
+`--json-output result.json` for a machine-readable result and `--seeds 1 2 3`
+for a seed sweep. Training uses `--pgd-steps`; evaluation defaults to 20-step
+PGD with three restarts and a separate SPSA attack. Adjust these independently
+with `--eval-pgd-steps`, `--eval-pgd-restarts`, `--spsa-steps`, and
+`--spsa-directions`. Evaluation is intentionally stronger than the default
+training attack; SPSA supplies a gradient-free cross-check.
+
+Install `.[ai,vision]` to enable the optional MNIST/CIFAR-10 dataset loaders.
+It also installs scikit-learn for the `digits` dataset.
+Use `--train-samples` and `--test-samples` for a deterministic, seeded subset
+smoke run; larger reported evaluations should use the complete official split.
+The same extra enables the bundled scikit-learn handwritten-digits dataset
+(`--dataset digits`), which uses 1,797 real 8x8 images and a seeded stratified
+80/20 split. This is a lightweight real-image check, not a substitute for
+MNIST or CIFAR-10.
+
+The PyTorch benchmark also supports:
+
+- FGSM, 40-step-style PGD, and random-restart PGD
+- Zeroth-order SPSA evaluation alongside white-box attacks
+- Untargeted and targeted attacks
+- Clean, FGSM, PGD, restart-PGD, and target-success metrics
+- Equal-width ECE on clean and attacked logits
+- Top-1 and Top-5 accuracy helpers
+- Epsilon sweeps for both baseline and adversarial-trained models
+- Synthetic linear, nonlinear, MNIST, and CIFAR-10 datasets
+- Baseline/robust checkpoint files and JSON/CSV exports
+- Cross-model transfer checks for gradient-masking detection
+- Mean, population standard deviation, and worst/best seed summaries
+
+The transfer diagnostic compares source-crafted transferred attacks with
+target-model white-box attacks, evaluating both on the same target. A positive
+white-box-minus-transfer accuracy gap is a warning signal, not proof of
+gradient masking.

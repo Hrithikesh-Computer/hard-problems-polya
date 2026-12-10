@@ -23,6 +23,7 @@ brute = load_module(
         ([2], [], 2.0),
         ([1, 1], [1, 1], 1.0),
         ([10**35], [-(10**35)], 0.0),
+        ([10**300], [10**300], float(10**300)),
     ],
 )
 def test_median_examples(left: list[int], right: list[int], expected: float) -> None:

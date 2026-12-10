@@ -4,7 +4,9 @@ def majority_answer(candidates: list[str]) -> str:
     frequencies: dict[str, int] = {}
     for candidate in candidates:
         frequencies[candidate] = frequencies.get(candidate, 0) + 1
-    return max(frequencies, key=lambda candidate: (frequencies[candidate], candidate))
+    # Preserve candidate appearance order for ties instead of selecting
+    # an arbitrary answer by lexicographic string order.
+    return max(frequencies, key=frequencies.get)
 
 
 def verified_answer(candidates: list[str], verifier) -> str | None:

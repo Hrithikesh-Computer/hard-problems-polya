@@ -39,14 +39,15 @@ An encoder stores, for every position, a summary of larger values that appear la
 
 ## 3. Carry Out
 
-- **Algorithm steps:**
-- **Why it is correct (invariant / proof sketch):**
+- **Algorithm steps:** Maintain remaining values and their weighted prefix sums in a Fenwick tree. For each `s[i]`, find the value whose inclusive remaining prefix sum is `remaining_sum - s[i]`, then remove it.
+- **Why it is correct (invariant / proof sketch):** If `p[i]` is selected, the remaining values greater than it sum to `s[i]`; therefore, the remaining prefix through `p[i]` sums to `remaining_sum - s[i]`. Since remaining values are positive, Fenwick binary lifting finds that unique prefix endpoint.
 - **Code:** `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
 
 - **Stress test passed?**
-- **Time / space complexity:**
+- **Time / space complexity:** `O(n log n)` time and `O(n)` auxiliary space.
+- **Invalid inputs:** Reject negative suffix sums, sums exceeding the remaining total, and values that do not match a remaining-prefix sum.
 - **Alternative solutions:**
 - **Key insight in ONE sentence:**
 - **What blocked me:**

@@ -32,7 +32,7 @@ A planner has three bounded integer choices, each contributing a fixed multiple 
 
 - **Seen this or part of it before?** Modular linear congruences.
 - **Simpler version:** Fix both `i,j` and test whether `k` is in range.
-- **Brute force:** O(N^3), or O(N^2) by fixing two variables.
+- **Brute force:** `brute.py` enumerates `(i,j)` and counts only an integral in-range `k`; O(N^2) time.
 - **Key insight:** For a fixed `i,j`, `k=(X-A*i-B*j)/C` has at most one value; for fixed `i`, count `j` whose remainder modulo `C` is compatible.
 
 ## 3. Carry Out

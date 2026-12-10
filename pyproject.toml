@@ -19,6 +19,10 @@ ai = [
 	"numpy==2.3.5",
 	"torch==2.9.1",
 ]
+vision = [
+	"scikit-learn==1.7.2",
+	"torchvision==0.24.1",
+]
 kaggle = [
 	"numpy==2.3.5",
 	"scikit-learn==1.7.2",

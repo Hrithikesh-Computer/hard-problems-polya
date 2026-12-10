@@ -23,6 +23,12 @@ def predict(
 
 
 def train_xor(hidden_size: int = 8, epochs: int = 5000, learning_rate: float = 0.05, seed: int = 0) -> dict:
+    if hidden_size <= 0:
+        raise ValueError("hidden_size must be positive")
+    if epochs <= 0:
+        raise ValueError("epochs must be positive")
+    if learning_rate <= 0:
+        raise ValueError("learning_rate must be positive")
     rng = np.random.default_rng(seed)
     x = np.array([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])
     y = np.array([[0.0], [1.0], [1.0], [0.0]])

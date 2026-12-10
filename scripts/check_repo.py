@@ -4,6 +4,10 @@ import sys
 COMMANDS = (
     ("compileall", [sys.executable, "-m", "compileall", "-q", "."]),
     ("ruff", [sys.executable, "-m", "ruff", "check", "."]),
+    ("format", [sys.executable, "-m", "ruff", "format", "--check", "."]),
+    ("dashboard", [sys.executable, "scripts/generate_dashboard.py", "--check"]),
+    ("tracker freshness", [sys.executable, "scripts/check_tracker_freshness.py"]),
+    ("public docs", [sys.executable, "scripts/check_public_docs.py", "scripts"]),
     ("pytest", [sys.executable, "-m", "pytest", "--cov=.", "--cov-report=term-missing", "-q"]),
 )
 COMMAND_TIMEOUT_SECONDS = 300

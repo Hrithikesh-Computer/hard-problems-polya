@@ -1,9 +1,18 @@
+import math
+
+
 def calibration_error(labels: list[int], probabilities: list[float], bins: int = 10) -> float:
     if bins <= 0:
         raise ValueError("bins must be positive")
     if len(labels) != len(probabilities):
         raise ValueError("labels and probabilities must have equal length")
-    groups = [[] for _ in range(bins)]
+    if not labels:
+        raise ValueError("labels and probabilities must not be empty")
+    if any(label not in (0, 1) for label in labels):
+        raise ValueError("labels must be binary")
+    if any(not math.isfinite(probability) or probability < 0.0 or probability > 1.0 for probability in probabilities):
+        raise ValueError("probabilities must be finite values in [0, 1]")
+    groups: list[list[tuple[int, float]]] = [[] for _ in range(bins)]
     for label, probability in zip(labels, probabilities):
         index = min(bins - 1, int(max(0.0, min(1.0, probability)) * bins))
         groups[index].append((label, probability))
@@ -19,6 +28,8 @@ def calibration_error(labels: list[int], probabilities: list[float], bins: int =
 
 
 def true_positive_rate(labels: list[int], predictions: list[int]) -> float:
+    if len(labels) != len(predictions):
+        raise ValueError("labels and predictions must have equal length")
     positives = sum(label == 1 for label in labels)
     if positives == 0:
         return 0.0
@@ -26,6 +37,8 @@ def true_positive_rate(labels: list[int], predictions: list[int]) -> float:
 
 
 def demographic_parity(labels: list[int], predictions: list[int], groups: list[int]) -> dict[int, float]:
+    if len(labels) != len(predictions) or len(labels) != len(groups):
+        raise ValueError("labels, predictions, and groups must have equal length")
     unique = sorted(set(groups))
     return {
         group: sum(predictions[i] == 1 for i in range(len(groups)) if groups[i] == group)
@@ -35,6 +48,8 @@ def demographic_parity(labels: list[int], predictions: list[int], groups: list[i
 
 
 def equalized_opportunity(labels: list[int], predictions: list[int], groups: list[int]) -> dict[int, float]:
+    if len(labels) != len(predictions) or len(labels) != len(groups):
+        raise ValueError("labels, predictions, and groups must have equal length")
     unique = sorted(set(groups))
     result = {}
     for group in unique:

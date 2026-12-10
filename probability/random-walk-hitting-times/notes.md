@@ -33,4 +33,5 @@ A particle moves randomly along a line until it reaches one of two absorbing bou
 
 - For an integer interval `left < right`, the endpoints are absorbing; `p_right` is the one-step probability of moving right from an interior state. The solution returns the probability of absorption at `left` and the expected number of steps to either endpoint.
 - Endpoint starts return immediate absorption (time zero). Deterministic probabilities 0 and 1 return the corresponding one-sided distance; invalid intervals, starts, or probabilities are rejected. Near `p_right=0.5`, the formulas use the symmetric-walk limit within `1e-12` to avoid cancellation.
+- With `n = right-left`, `s = start-left`, and `r=(1-p_right)/p_right`, the left-absorption probability is `(r**s-1)/(r**n-1)` when `r != 1`; the expected time uses the corresponding right-absorption probability in `(s-n*P_right)/(1-2*p_right)`. Exponent-scaled forms avoid overflow for strongly biased walks.
 - Focused checks cover the fair formula, deterministic endpoints, and invalid inputs (`pytest probability/random-walk-hitting-times/test_solution.py`). These are analytical formulas, not Monte Carlo estimates.

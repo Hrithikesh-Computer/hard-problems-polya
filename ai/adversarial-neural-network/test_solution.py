@@ -206,3 +206,27 @@ def test_reproducible_randomized_feasibility_stress() -> None:
         for original, pixel in zip(image, pgd_attacked):
             assert abs(pixel - original) <= epsilon + 1e-12
             assert 0.0 <= pixel <= 1.0
+
+
+def test_pgd_random_start_is_sampled_from_feasible_interval() -> None:
+    class RecordingRng:
+        def __init__(self) -> None:
+            self.bounds: list[tuple[float, float]] = []
+
+        def uniform(self, low: float, high: float) -> float:
+            self.bounds.append((low, high))
+            return (low + high) / 2.0
+
+    rng = RecordingRng()
+    module.pgd(
+        [0.02, 0.98],
+        lambda point: [1.0, -1.0],
+        epsilon=0.1,
+        alpha=0.05,
+        steps=0,
+        random_start=True,
+        rng=rng,
+    )
+
+    assert rng.bounds[0] == (pytest.approx(0.0), pytest.approx(0.12))
+    assert rng.bounds[1] == (pytest.approx(0.88), pytest.approx(1.0))

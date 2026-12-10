@@ -11,6 +11,7 @@
 - Peak memory:
 - Final training loss:
 - Held-out metric:
+- Metric definition (including optimization direction):
 - Gradient norm / NaN count:
 - Failure modes:
 - Ablations:

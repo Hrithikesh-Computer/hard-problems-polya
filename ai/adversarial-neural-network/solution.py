@@ -111,10 +111,12 @@ def pgd(
     if random_start:
         generator = rng if rng is not None else random
         adversarial = [
-            max(original - epsilon, min(original + epsilon, generator.uniform(original - epsilon, original + epsilon)))
+            generator.uniform(
+                max(0.0, original - epsilon),
+                min(1.0, original + epsilon),
+            )
             for original in clean
         ]
-        adversarial = [max(0.0, min(1.0, pixel)) for pixel in adversarial]
 
     best = adversarial[:]
     best_loss = _finite_loss(loss(best), "loss") if loss is not None else None

@@ -12,6 +12,8 @@ def train_test_auc(features_train, features_test, classifier) -> float:
         raise ValueError("train and test must have the same feature columns")
     if len(features_train) < 2 or len(features_test) < 2:
         raise ValueError("train and test must each contain at least two rows")
+    if not np.isfinite(features_train).all() or not np.isfinite(features_test).all():
+        raise ValueError("features must contain only finite values")
     features = np.vstack((features_train, features_test))
     labels = np.concatenate((np.zeros(len(features_train)), np.ones(len(features_test))))
 
