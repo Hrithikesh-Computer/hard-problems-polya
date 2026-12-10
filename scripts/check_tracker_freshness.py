@@ -5,6 +5,8 @@ from typing import TypedDict
 
 
 class ReviewItem(TypedDict):
+    """Represent a tracker row and its scheduled review date."""
+
     review_date: date
     row: str
 
