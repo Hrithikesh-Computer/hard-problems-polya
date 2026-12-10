@@ -10,7 +10,8 @@ REPO_ROOT = Path(__file__).resolve().parent
 
 
 def load_module(name: str, relative_path: str) -> ModuleType:
-    path = (REPO_ROOT / relative_path).resolve()
+    portable_path = relative_path.replace("\\", "/")
+    path = (REPO_ROOT / portable_path).resolve()
     spec = importlib.util.spec_from_file_location(name, path)
     if spec is None or spec.loader is None:
         raise ImportError(f"Could not load module {name} from {path}")
