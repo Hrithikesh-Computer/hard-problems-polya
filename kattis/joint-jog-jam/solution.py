@@ -1,3 +1,6 @@
+from numerical_tolerances import GEOMETRY_EPS
+
+
 def squared_distance(a: tuple[float, float], b: tuple[float, float]) -> float:
     return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2
 
@@ -13,8 +16,8 @@ def maximum_distance(
     a = relative[0] ** 2 + relative[1] ** 2
     b = 2 * (delta[0] * relative[0] + delta[1] * relative[1])
 
-    if abs(a) < 1e-12:
-        candidates = (0.0, 1.0)
+    if abs(a) < GEOMETRY_EPS:
+        candidates: tuple[float, ...] = (0.0, 1.0)
     else:
         vertex = -b / (2 * a)
         candidates = (0.0, 1.0, min(1.0, max(0.0, vertex)))

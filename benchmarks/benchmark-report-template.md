@@ -2,8 +2,10 @@
 
 - Experiment:
 - Seed:
-- Dataset split:
+- Python version:
 - Hardware:
+- Reproducibility command:
+- Dataset split:
 - Epochs:
 - Training time:
 - Peak memory:
@@ -12,4 +14,3 @@
 - Gradient norm / NaN count:
 - Failure modes:
 - Ablations:
-- Reproducibility command:

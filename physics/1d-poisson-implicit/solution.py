@@ -6,6 +6,8 @@ def forcing_sine(x: float) -> float:
 
 
 def poisson_matrix(n: int) -> list[list[float]]:
+    if n < 1:
+        raise ValueError("n must be positive")
     matrix = [[0.0] * n for _ in range(n)]
     for i in range(n):
         matrix[i][i] = 2.0
@@ -17,8 +19,14 @@ def poisson_matrix(n: int) -> list[list[float]]:
 
 
 def jacobi(matrix: list[list[float]], rhs: list[float], initial: list[float], iterations: int) -> list[float]:
-    x = initial[:]
     n = len(rhs)
+    if len(matrix) != n or len(initial) != n or any(len(row) != n for row in matrix):
+        raise ValueError("matrix, rhs, and initial vector dimensions must match")
+    if iterations < 0:
+        raise ValueError("iterations must be non-negative")
+    if any(matrix[i][i] == 0 for i in range(n)):
+        raise ValueError("matrix diagonal entries must be non-zero")
+    x = initial[:]
     for _ in range(iterations):
         next_x = [0.0] * n
         for i in range(n):
@@ -29,6 +37,9 @@ def jacobi(matrix: list[list[float]], rhs: list[float], initial: list[float], it
 
 
 def residual(matrix: list[list[float]], rhs: list[float], x: list[float]) -> float:
+    n = len(rhs)
+    if len(matrix) != n or len(x) != n or any(len(row) != n for row in matrix):
+        raise ValueError("matrix, rhs, and solution vector dimensions must match")
     values = [sum(row[j] * x[j] for j in range(len(x))) - rhs[i] for i, row in enumerate(matrix)]
     return math.sqrt(sum(value * value for value in values))
 

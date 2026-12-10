@@ -1,7 +1,7 @@
 # Restore Permutation
 
 - Platform / link: Codeforces 1208D / https://codeforces.com/problemset/problem/1208/D
-- Difficulty (site rating): 1900+ candidate (verify current rating)
+- Difficulty (site rating): 1900+
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 

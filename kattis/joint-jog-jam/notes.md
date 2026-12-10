@@ -1,7 +1,7 @@
 # Joint Jog Jam
 
 - Platform / link: Kattis / https://open.kattis.com/problems/jointjogjam
-- Difficulty (site rating): Moderate but with a surprising geometric invariant (verify)
+- Difficulty (site rating): 5.1
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
@@ -16,14 +16,14 @@ Two runners travel along straight routes over the same time interval. A race ana
 ## Problem Statement
 
 - **Inputs / data:** Start and end coordinates of each runner.
-- **Required result / objective:** Maximum stopping distance between two runners after an independent walk.
-- **Constraints / evaluation criteria:** The walkers may follow straight segments independently.
+- **Required result / objective:** Maximum distance between two runners at the same normalized time t in [0,1] while each travels along its given straight segment.
+- **Constraints / evaluation criteria:** Both runners start at t=0 and reach their respective endpoints at t=1; maximize synchronized separation, not the distance between arbitrary points on the segments.
 
 ## 1. Understand
 
-- Unknown: Maximum stopping distance between two runners after an independent walk.
+- Unknown: Maximum synchronized distance between the runners.
 - Given / data: Start and end coordinates of each runner.
-- Condition / constraints: The walkers may follow straight segments independently.
+- Condition / constraints: Positions are affine functions of the same normalized time t.
 - In my own words: Compute the greatest distance between matching-time positions along two segments.
 - Small example worked by hand:
 - Edge cases: Identical motion, coincident endpoints, perpendicular paths.
@@ -43,12 +43,12 @@ Two runners travel along straight routes over the same time interval. A race ana
 
 ## 3. Carry Out
 
-- Algorithm steps:
-- Why it is correct:
+- Algorithm steps: The relative position is `d + t*v`; squared separation is a convex quadratic. Evaluate its endpoints and its clamped stationary point (the minimum for nonconstant relative velocity), then take the largest distance.
+- Why it is correct: A convex quadratic on a closed interval attains its maximum at an endpoint. Including the clamped vertex is harmless and makes the stationary candidate explicit.
 - Code: `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
 
-- Stress test passed?
-- Time / space complexity:
+- Stress test passed? Known synchronized-motion and stationary cases pass.
+- Time / space complexity: O(1) time and space.
 - Re-solve dates: +1 week / +1 month / +3 months

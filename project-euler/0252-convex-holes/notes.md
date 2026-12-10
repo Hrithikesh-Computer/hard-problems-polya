@@ -1,7 +1,7 @@
 # Convex Holes
 
 - Platform / link: Project Euler 252 / https://projecteuler.net/problem=252
-- Difficulty (site rating): 40%+ (verify)
+- Difficulty (site rating): 80%
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
@@ -15,15 +15,15 @@ Given a scattered set of generated points, a geometer looks for the largest conv
 
 ## Problem Statement
 
-- **Inputs / data:** The generated point set (or the complete problem data pattern).
-- **Required result / objective:** Largest-area convex polygon whose vertices are selected from the given point set and contains no other point.
-- **Constraints / evaluation criteria:** Enumerate points efficiently and use exact area predicates.
+- **Inputs / data:** The first 500 points from the problem's specified quadratic pseudorandom sequence.
+- **Required result / objective:** Largest-area convex polygon with vertices from the point set and no other supplied points in its interior; other points may lie on the perimeter.
+- **Constraints / evaluation criteria:** Return the area to one decimal place. Use exact integer orientation and area predicates.
 
 ## 1. Understand
 
-- Unknown: Largest-area convex polygon whose vertices are selected from the given point set and contains no other point.
-- Given / data: The generated point set (or the complete problem data pattern).
-- Condition / constraints: Enumerate points efficiently and use exact area predicates.
+- Unknown: Maximum area of an empty convex polygon selected from 500 generated integer points.
+- Given / data: The exact recurrence, seed, coordinate modulus, and coordinate shift from the Project Euler statement.
+- Condition / constraints: Interior points invalidate a polygon but perimeter points are allowed; area calculations can stay exact until final division by two.
 - In my own words: Find the largest empty convex hole among a pseudo-random point set.
 - Small example worked by hand:
 - Edge cases: Collinear triples, duplicate projections, hole of 3 points.
@@ -44,13 +44,13 @@ Given a scattered set of generated points, a geometer looks for the largest conv
 
 ## 3. Carry Out
 
-- Algorithm steps:
-- Why it is correct:
+- Algorithm steps: For each candidate lowest polygon vertex, sort the remaining points by exact polar order. Precompute bitmasks of points strictly left of each directed edge; an empty fan triangle has an empty intersection of its three left masks. Dynamic programming extends empty fan triangles while enforcing strict convex turns. Points on the perimeter are allowed; points on internal fan diagonals are rejected.
+- Why it is correct: Every convex polygon has a unique lowest vertex and a fan triangulation from that vertex. If the polygon is empty, every fan triangle has empty interior; conversely, empty fan triangles with strict convex turns form an empty convex polygon. The DP maximizes the sum of doubled triangle areas, which equals the polygon's doubled area.
 - Code: `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
 
-- Stress test passed?
-- Time / space complexity:
+- Stress test passed? Yes: exact DP matches a subset-enumeration oracle on seeded tiny sets, the published 20-point example gives 1049694.5, and the 500-point input gives 104924.0.
+- Time / space complexity: O(n^4) worst-case time for per-anchor triangle and chain transitions; O(n^2) stored edge masks, segment flags, and per-anchor DP state. Strictly interior tests use Python integer bitsets.
 - Alternative solutions:
 - Re-solve dates: +1 week / +1 month / +3 months

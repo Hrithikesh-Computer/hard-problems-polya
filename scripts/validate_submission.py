@@ -3,6 +3,7 @@ import sys
 
 
 def validate_rows(path: str, expected_columns: list[str]) -> bool:
+    """Validate submission column names and reject empty values."""
     with open(path, newline="", encoding="utf-8") as handle:
         reader = csv.DictReader(handle)
         if reader.fieldnames != expected_columns:
@@ -14,6 +15,7 @@ def validate_rows(path: str, expected_columns: list[str]) -> bool:
 
 
 def main() -> None:
+    """Validate a submission CSV from command-line arguments."""
     if len(sys.argv) != 3:
         raise SystemExit("usage: validate_submission.py <csv> <comma-separated-columns>")
     columns = sys.argv[2].split(",")

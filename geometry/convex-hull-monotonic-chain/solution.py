@@ -6,6 +6,8 @@ def convex_hull(points: list[tuple[int, int]], include_collinear: bool = False) 
     unique = sorted(set(points))
     if len(unique) <= 1:
         return unique
+    if all(cross(unique[0], unique[-1], point) == 0 for point in unique[1:-1]):
+        return unique if include_collinear else [unique[0], unique[-1]]
 
     lower: list[tuple[int, int]] = []
     for point in unique:

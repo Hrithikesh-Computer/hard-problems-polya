@@ -5,6 +5,14 @@ State = list[list[float]]
 
 def accelerations(masses: list[float], positions: list[list[float]], softening: float = 1e-9) -> list[list[float]]:
     n = len(masses)
+    if len(positions) != n or any(len(position) != 2 for position in positions):
+        raise ValueError("provide one 2D position for each mass")
+    if any(mass < 0 for mass in masses):
+        raise ValueError("masses must be non-negative")
+    if softening < 0:
+        raise ValueError("softening must be non-negative")
+    if softening == 0 and any(positions[i] == positions[j] for i in range(n) for j in range(i + 1, n)):
+        raise ValueError("coincident positions require positive softening")
     result = [[0.0, 0.0] for _ in range(n)]
     for i in range(n):
         for j in range(i + 1, n):
@@ -28,6 +36,8 @@ def velocity_verlet(
     dt: float,
     gravitational_constant: float,
 ) -> None:
+    if len(velocities) != len(masses) or any(len(velocity) != 2 for velocity in velocities):
+        raise ValueError("provide one 2D velocity for each mass")
     acceleration = accelerations(masses, positions)
     for i in range(len(masses)):
         acceleration[i][0] *= gravitational_constant

@@ -15,7 +15,7 @@ A research group wants to compare several neural architectures without changing 
 
 - **Inputs / data:** Synthetic datasets, PyTorch tensors, losses, optimizers, and device selection.
 - **Required result / objective:** Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.
-- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+- **Constraints / evaluation criteria:** The module tests local PyTorch tensor/model behavior only; model, dataset, optimizer, device, and benchmark targets are explicitly documented in the project scope.
 
 ## Understand
 

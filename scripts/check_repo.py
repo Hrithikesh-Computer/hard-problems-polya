@@ -10,6 +10,7 @@ COMMAND_TIMEOUT_SECONDS = 300
 
 
 def main() -> int:
+    """Run repository compile, lint, and test checks in sequence."""
     for name, command in COMMANDS:
         print(f"== {name} ==")
         try:

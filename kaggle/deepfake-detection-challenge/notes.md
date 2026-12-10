@@ -29,3 +29,9 @@ A media review team receives a video and needs a signal for whether it may have 
 - Baseline: one frame per video + image classifier.
 - Stronger: temporal networks and forensic feature heads.
 - Key insight: matching actor/subject splits avoids memorizing identities instead of manipulation cues.
+
+## Runnable preprocessing/validation helper and data limits
+
+`baseline.py` supplies seeded frame-index sampling, temporal probability aggregation, and `grouped_video_splits(video_groups, labels, folds=5)` for group-isolated validation. The split helper expects labels at video-row level and group IDs identifying subjects or source videos; the grouping choice must prevent identity leakage in the actual dataset. No video decoder, frame classifier, competition videos/labels, or trained weights are provided, so this is not a video detector or valid submission. No performance or leaderboard score is claimed.
+
+Run the synthetic tests from the repository root with `pytest kaggle/deepfake-detection-challenge/test_baseline.py`.

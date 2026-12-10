@@ -20,4 +20,6 @@ jobs:
           gh label create monthly-review --description "Monthly repository review" --color 0E8A16 || true
           title="Monthly review $(date -u +%Y-%m)"
           body="Review tracker progress, re-solve success, hint-level trends, repeated mistakes, and next month's priorities."
+          queue="$(python scripts/check_tracker_freshness.py 2>&1 || true)"
+          body="${body}"$'\n\n'"${queue}"
           gh issue create --title "$title" --label "monthly-review" --body "$body" || true

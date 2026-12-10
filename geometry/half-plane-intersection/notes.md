@@ -7,7 +7,7 @@
 
 ## Introduction
 
-Sweep constraint lines into a bounded convex feasible region.
+Enumerate the vertices of a bounded convex feasible region from linear inequalities.
 
 ## Use-Case Story
 
@@ -24,15 +24,15 @@ A robot must remain inside several directional safety boundaries, each described
 - Unknown: The convex polygon formed by intersecting directed half-planes.
 - Given / data: Linear inequalities of the form a*x + b*y <= c.
 - Condition / constraints: Preserve exactness or state a robust epsilon policy.
-- In my own words: Sweep constraint lines into a bounded convex feasible region.
+- In my own words: Find feasible pairwise boundary intersections and order the resulting polygon vertices.
 - Small example worked by hand:
 - Edge cases: Parallel constraints, redundant constraints, empty/interior-unbounded regions.
 
 ## 2. Plan
 
 - Simplest special case: Three axis-aligned inequalities.
-- Brute force: Pairwise line intersections, then test every candidate against all constraints.
-- Key insight:
+- Algorithm: Pairwise line intersections, then test every candidate against all constraints.
+- Key insight: A bounded polygon's vertices are feasible intersections of pairs of its boundary lines.
 
 ## 2b. Geometry / Physics Setup
 
@@ -44,13 +44,20 @@ A robot must remain inside several directional safety boundaries, each described
 
 ## 3. Carry Out
 
-- Algorithm steps:
-- Why it is correct:
-- Code: `solution.py`; brute force: `brute.py`
+- Algorithm steps: Reject unbounded normal configurations; enumerate nonparallel pair intersections; retain those satisfying every inequality; take their convex hull.
+- Why it is correct: Every vertex is the intersection of at least two active boundary lines; checking all constraints filters out non-feasible intersections, and their convex hull orders the feasible vertices.
+- Code: `solution.py`
 
 ## 4. Look Back
 
-- Stress test passed?
-- Time / space complexity:
+- Stress test passed? Focused bounded, empty, unbounded, and degenerate cases are in `test_solution.py`.
+- Time / space complexity: O(m^3) time and O(m^2) candidate storage.
 - Alternative alternatives:
 - Re-solve dates: +1 week / +1 month / +3 months
+
+## Verified behavior and limits
+
+- Inputs use the closed inequalities `a*x + b*y <= c`; exact `Fraction` inputs retain exact intersections. Zero-normal constraints with negative `c` are infeasible; nonnegative zero-normal constraints are redundant.
+- The routine returns vertices only for feasible, bounded regions with nonzero area. It returns `None` for empty, unbounded, and lower-dimensional feasible regions; these cases are intentionally not distinguished.
+- Boundedness is checked by sorting nonzero constraint-normal directions and verifying every circular angular gap is strictly less than 180 degrees. Pairwise line intersections and feasibility checks take O(m^3) time in the worst case and O(m^2) candidate storage for m constraints.
+- Focused tests verify an exact rational rectangle plus boundedness, infeasibility, and a contradictory zero-normal constraint (`pytest geometry/half-plane-intersection/test_solution.py`).

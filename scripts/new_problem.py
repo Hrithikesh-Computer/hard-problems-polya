@@ -30,6 +30,7 @@ def create_problem(
     hint_level: int = 0,
     review_date: str = "",
 ) -> Path:
+    """Create a metadata-filled problem notes file from the repository template."""
     if platform not in PLATFORMS:
         raise ValueError(f"Unsupported platform: {platform}")
     if not IDENTIFIER_PATTERN.fullmatch(problem_id):
@@ -65,6 +66,7 @@ def create_problem(
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the problem scaffold command."""
     parser = argparse.ArgumentParser(description="Create a metadata-filled problem notes file.")
     parser.add_argument("platform", choices=PLATFORMS)
     parser.add_argument("problem_id")

@@ -1,3 +1,4 @@
+from itertools import combinations
 from math import hypot
 from random import Random
 
@@ -14,21 +15,17 @@ def circle_two(a: Point, b: Point) -> tuple[Point, float]:
 
 
 def circle_three(a: Point, b: Point, c: Point) -> tuple[Point, float] | None:
-    d = 2 * (a[0] * (b[1] - c[1]) + b[0] * (c[1] - a[1]) + c[0] * (a[1] - b[1]))
-    if abs(d) < 1e-12:
+    ab_x, ab_y = b[0] - a[0], b[1] - a[1]
+    ac_x, ac_y = c[0] - a[0], c[1] - a[1]
+    determinant = ab_x * ac_y - ab_y * ac_x
+    if determinant == 0:
         return None
-    ux = (
-        (a[0] * a[0] + a[1] * a[1]) * (b[1] - c[1])
-        + (b[0] * b[0] + b[1] * b[1]) * (c[1] - a[1])
-        + (c[0] * c[0] + c[1] * c[1]) * (a[1] - b[1])
-    ) / d
-    uy = (
-        (a[0] * a[0] + a[1] * a[1]) * (c[0] - b[0])
-        + (b[0] * b[0] + b[1] * b[1]) * (a[0] - c[0])
-        + (c[0] * c[0] + c[1] * c[1]) * (b[0] - a[0])
-    ) / d
-    centre = (ux, uy)
-    return centre, hypot(a[0] - ux, a[1] - uy)
+    ab_squared = ab_x * ab_x + ab_y * ab_y
+    ac_squared = ac_x * ac_x + ac_y * ac_y
+    offset_x = (ab_squared * ac_y - ac_squared * ab_y) / (2 * determinant)
+    offset_y = (ab_x * ac_squared - ac_x * ab_squared) / (2 * determinant)
+    centre = (a[0] + offset_x, a[1] + offset_y)
+    return centre, hypot(offset_x, offset_y)
 
 
 def minimum_enclosing_circle(points: list[Point]) -> tuple[Point, float]:
@@ -54,4 +51,9 @@ def minimum_enclosing_circle(points: list[Point]) -> tuple[Point, float]:
                 candidate = circle_three(other, third, point)
                 if candidate is not None:
                     centre, radius = candidate
+                else:
+                    centre, radius = max(
+                        (circle_two(a, b) for a, b in combinations((other, third, point), 2)),
+                        key=lambda circle: circle[1],
+                    )
     return centre, radius

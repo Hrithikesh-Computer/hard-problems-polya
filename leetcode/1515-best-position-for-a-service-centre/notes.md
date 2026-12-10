@@ -1,7 +1,7 @@
 # Best Position for a Service Centre
 
 - Platform / link: LeetCode 1515 / https://leetcode.com/problems/best-position-for-a-service-centre/
-- Difficulty (site rating): Hard (verify)
+- Difficulty (site rating): Hard
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 

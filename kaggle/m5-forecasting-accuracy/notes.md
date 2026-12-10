@@ -52,3 +52,9 @@ A retailer must plan inventory for thousands of products across stores before th
 - **What blocked me:**
 - **Where else can this idea be used?**
 - **Re-solve dates:** +1 week / +1 month / +3 months
+
+## Runnable baseline and data limits
+
+`baseline.py` exposes `seasonal_naive(train, horizon=28, season_length=7)`. Pass a two-dimensional series-by-time matrix (or a pandas DataFrame) to repeat each series' last weekly pattern; short and empty histories are handled explicitly. This is a deliberately simple forecast helper, not a complete M5 submission pipeline. No competition CSVs are included, so hierarchy reconciliation, calendar/price features, exact validation, and official submission formatting remain data-dependent. No leaderboard score is claimed.
+
+Run its synthetic tests from the repository root with `pytest kaggle/m5-forecasting-accuracy/test_baseline.py`.

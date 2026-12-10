@@ -1,41 +1,58 @@
 def reachability_queries(n: int, edges: list[tuple[int, int]], queries: list[tuple[int, int]]) -> list[bool]:
-    graph = [[] for _ in range(n)]
-    reverse = [[] for _ in range(n)]
+    """Answer one-based CSES reachability queries using SCC condensation."""
+    if isinstance(n, bool) or not isinstance(n, int) or n <= 0:
+        raise ValueError("n must be a positive integer")
+    for a, b in [*edges, *queries]:
+        if (
+            isinstance(a, bool)
+            or isinstance(b, bool)
+            or not isinstance(a, int)
+            or not isinstance(b, int)
+            or not 1 <= a <= n
+            or not 1 <= b <= n
+        ):
+            raise ValueError("edge and query vertices must be in [1, n]")
+
+    graph: list[list[int]] = [[] for _ in range(n)]
+    reverse: list[list[int]] = [[] for _ in range(n)]
     for a, b in edges:
-        graph[a].append(b)
-        reverse[b].append(a)
+        graph[a - 1].append(b - 1)
+        reverse[b - 1].append(a - 1)
 
     seen = [False] * n
     order: list[int] = []
-
-    def dfs(u: int) -> None:
-        seen[u] = True
-        for v in graph[u]:
-            if not seen[v]:
-                dfs(v)
-        order.append(u)
-
     for u in range(n):
-        if not seen[u]:
-            dfs(u)
+        if seen[u]:
+            continue
+        dfs_stack: list[tuple[int, bool]] = [(u, False)]
+        while dfs_stack:
+            node, exiting = dfs_stack.pop()
+            if exiting:
+                order.append(node)
+            elif not seen[node]:
+                seen[node] = True
+                dfs_stack.append((node, True))
+                for neighbor in graph[node]:
+                    if not seen[neighbor]:
+                        dfs_stack.append((neighbor, False))
 
     component = [-1] * n
     component_count = 0
-
-    def assign(u: int) -> None:
-        component[u] = component_count
-        for v in reverse[u]:
-            if component[v] == -1:
-                assign(v)
-
     for u in reversed(order):
         if component[u] == -1:
-            assign(u)
+            component[u] = component_count
+            component_stack = [u]
+            while component_stack:
+                node = component_stack.pop()
+                for neighbor in reverse[node]:
+                    if component[neighbor] == -1:
+                        component[neighbor] = component_count
+                        component_stack.append(neighbor)
             component_count += 1
 
-    dag = [set() for _ in range(component_count)]
+    dag: list[set[int]] = [set() for _ in range(component_count)]
     for a, b in edges:
-        ca, cb = component[a], component[b]
+        ca, cb = component[a - 1], component[b - 1]
         if ca != cb:
             dag[ca].add(cb)
 
@@ -47,17 +64,17 @@ def reachability_queries(n: int, edges: list[tuple[int, int]], queries: list[tup
     for ca in range(component_count):
         for cb in dag[ca]:
             indegree[cb] += 1
-    stack = [u for u, degree in enumerate(indegree) if degree == 0]
-    while stack:
-        u = stack.pop()
+    topo_stack = [u for u, degree in enumerate(indegree) if degree == 0]
+    while topo_stack:
+        u = topo_stack.pop()
         topo.append(u)
         for v in dag[u]:
             indegree[v] -= 1
             if indegree[v] == 0:
-                stack.append(v)
+                topo_stack.append(v)
 
     for u in reversed(topo):
         for v in dag[u]:
             reach[u] |= reach[v]
 
-    return [bool(reach[component[a]] & (1 << component[b])) for a, b in queries]
+    return [bool(reach[component[a - 1]] & (1 << component[b - 1])) for a, b in queries]

@@ -1,7 +1,7 @@
 # Median of Two Sorted Arrays
 
 - Platform / link: LeetCode / https://leetcode.com/problems/median-of-two-sorted-arrays/
-- Difficulty (site rating): Hard (verify current rating)
+- Difficulty (site rating): Hard
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
@@ -45,8 +45,9 @@ An analytics service receives two already-sorted streams of measurements and nee
 
 ## 4. Look Back
 
-- **Stress test passed?** (N random cases)
-- **Time / space complexity:**
+- **Stress test passed?** Yes: 1,000 seeded differential cases against the linear merge reference, plus empty-side, duplicate, and large-magnitude cases.
+- **Time / space complexity:** `O(log(min(m,n)))` time and `O(1)` auxiliary space.
+- **Why it is correct:** A valid partition puts the left half of the combined sorted order on the left of both cut points. Binary search moves the cut in the shorter array until the two cross-boundary inequalities hold; the median is the greatest left value, or the average of that and the least right value.
 - **Alternative solutions:**
 - **Key insight in ONE sentence:**
 - **What blocked me:**

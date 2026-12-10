@@ -15,7 +15,7 @@ Before trusting cross-validation, a competition participant trains a classifier 
 
 - **Inputs / data:** Train and test covariates.
 - **Required result / objective:** Which distribution shift features separate train from test.
-- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+- **Constraints / evaluation criteria:** This is a synthetic distribution-shift exercise. It has no official metric or competition dataset until a concrete source is supplied.
 
 ## Understand
 
@@ -29,3 +29,9 @@ Before trusting cross-validation, a competition participant trains a classifier 
 - Simpler case: One numeric feature shifted by a constant.
 - Baseline: Logistic classifier using train/test labels.
 - Key insight: High cross-validation AUC for train-versus-test indicates exploitable distribution shift.
+
+## Runnable diagnostic and data limits
+
+`adversarial.py` offers `train_test_auc(train, test, classifier_factory)` for a cross-validated train-vs-test AUC and `feature_shift_report(train, test)` for numeric standardized mean differences. Pass consistently encoded feature matrices to the classifier helper; AUC near 0.5 only says the selected classifier/features did not separate the samples, not that train/test distributions are identical. These diagnostics do not select a valid competition split by themselves. Actual train/test matrices are not present, so no measured shift or competition score is reported.
+
+Run the synthetic tests from the repository root with `pytest kaggle/adversarial-validation/test_adversarial.py`.

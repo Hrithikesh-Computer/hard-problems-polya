@@ -1,4 +1,4 @@
-# 1D Poisson: Jacobi vs Conjugate Gradient
+# 1D Poisson Jacobi Iteration
 
 - Platform / link: Own mini-project
 - Difficulty (site rating): Advanced numerical methods
@@ -7,48 +7,54 @@
 
 ## Introduction
 
-Discretize a boundary-value problem and study iterative linear algebra.
+Build a one-dimensional Poisson matrix and apply fixed-count Jacobi iteration.
 
 ## Use-Case Story
 
-An engineer models a steady one-dimensional temperature or potential profile from its source term and fixed endpoint values. They discretize the domain, then compare iterative solvers by residual and convergence as the grid is refined.
+An engineer constructs the standard tridiagonal matrix for a one-dimensional Dirichlet problem and checks a Jacobi approximation using its residual.
 
 ## Problem Statement
 
 - **Inputs / data:** Grid spacing, forcing, Dirichlet boundaries.
-- **Required result / objective:** Solve -u''=f under boundary conditions and compare linear solvers.
-- **Constraints / evaluation criteria:** Convergence and residual thresholds; compare on increasing grids.
+- **Required result / objective:** A fixed-count Jacobi iterate and its residual norm.
+- **Constraints / evaluation criteria:** The caller controls iteration count; the helper does not test convergence or include grid-spacing scaling.
 
 ## 1. Understand
 
-- Unknown: Solve -u''=f under boundary conditions and compare linear solvers.
+- Unknown: A Jacobi iterate approximating the solution of a finite-difference Poisson system.
 - Given / data: Grid spacing, forcing, Dirichlet boundaries.
-- Condition / constraints: Convergence and residual thresholds; compare on increasing grids.
-- In my own words: Discretize a boundary-value problem and study iterative linear algebra.
+- Condition / constraints: The caller controls iteration count and right-hand-side scaling.
+- In my own words: Apply Jacobi iteration to the standard one-dimensional Poisson matrix.
 - Small example worked by hand:
 - Edge cases: f=0, homogeneous boundary values, highly oscillatory forcing.
 
 ## 2. Plan
 
 - Simplest special case: 2-point mesh with exact linear solution.
-- Brute force: Dense Gaussian elimination for a reference solution.
-- Key insight:
+- Reference check: Construct a right-hand side from a known small-system solution and verify its residual.
+- Key insight: Each Jacobi update uses the previous iterate's neighboring values, so all components update simultaneously.
 
 ## 2b. Geometry / Physics Setup
 
 - Coordinate system: 1D interval [0,1] with evenly spaced nodes.
 - Model: Steady diffusion/Poisson equation.
 - Floating point: Use residual norm and grid-refinement convergence.
-- Checks: Dimensional consistency, exact sinusoidal source, symmetry, energy norm decrease.
+- Checks: The residual is measured in the Euclidean norm; the test constructs a right-hand side from a known solution.
 
 ## 3. Carry Out
 
-- Algorithm steps:
-- Why it is correct:
-- Code: `solution.py`; brute force: `brute.py`
+- Algorithm steps: For each iteration, compute every component from the old iterate and the current matrix row; then replace the entire vector.
+- Why it is correct: The fixed point of the Jacobi update satisfies `A*x=rhs` when the diagonal is nonzero. For the built tridiagonal matrix, the iteration converges for finite positive n.
+- Code: `solution.py`
 
 ## 4. Look Back
 
 - Stress test passed?
-- Time / space complexity:
+- Time / space complexity: With dense Python lists, matrix storage is O(n²) and each iteration is O(n²), even though this particular matrix is tridiagonal.
 - Re-solve dates: +1 week / +1 month / +3 months
+
+## Verified behavior and limits
+
+- `poisson_matrix(n)` builds the n-by-n tridiagonal matrix with diagonal 2 and adjacent diagonals -1. `jacobi` solves a caller-supplied square system by a fixed number of iterations; it does not stop based on residual tolerance and does not implement conjugate gradient.
+- `residual` returns the Euclidean norm of `A*x-rhs`. Matrix/vector size mismatches, zero Jacobi diagonal entries, negative iteration counts, and nonpositive grid sizes are rejected. The matrix has not been scaled by a grid-spacing factor; callers must apply any physical discretization scaling consistently to the right-hand side.
+- Focused tests verify a three-variable solution by residual and invalid dimensions/settings (`pytest physics/1d-poisson-implicit/test_solution.py`).

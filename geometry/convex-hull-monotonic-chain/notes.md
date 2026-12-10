@@ -33,9 +33,9 @@ A survey team has scattered points marking equipment around a site and wants the
 - **Seen this or part of it before?**
 - **Related problem I already solved:**
 - **Simpler version I can solve first:** Convex hull of <= 3 points.
-- **Brute force + complexity:** Enumerate candidate hull edges; O(n^3).
+- **Brute force + complexity:** Enumerate candidate hull edges; O(n^3) reference approach.
 - **Ideas tried that FAILED (and why):**
-- **Key insight:**
+- **Key insight:** Sorting allows the lower and upper chains to discard points that make a non-left turn.
 
 ## 2b. Geometry / Physics Setup
 
@@ -48,16 +48,22 @@ A survey team has scattered points marking equipment around a site and wants the
 
 ## 3. Carry Out
 
-- **Algorithm steps:**
-- **Why it is correct (invariant / proof sketch):**
-- **Code:** `solution.py`; brute force: `brute.py`
+- **Algorithm steps:** Sort and deduplicate, scan left-to-right and right-to-left, popping turns that cannot lie on the selected boundary.
+- **Why it is correct (invariant / proof sketch):** Each chain keeps the outer boundary of the processed sorted prefix; a clockwise turn or excluded collinear turn lies inside the eventual hull.
+- **Code:** `solution.py`
 
 ## 4. Look Back
 
-- **Stress test passed?**
-- **Time / space complexity:**
-- **Alternative solutions:**
-- **Key insight in ONE sentence:**
+- **Stress test passed?** Focused edge cases are in `test_solution.py`.
+- **Time / space complexity:** O(n log n) time from sorting and O(n) auxiliary space.
+- **Alternative solutions:** Graham scan also uses sorting and orientation tests.
+- **Key insight in ONE sentence:** Sorted points plus exact orientation tests build the boundary in linear scans.
 - **What blocked me:**
 - **Where else can this idea be used?** (link `patterns/geometry-primitives.md`)
 - **Re-solve dates:** +1 week / +1 month / +3 months
+
+## Verified behavior and limits
+
+- `convex_hull` removes duplicate points and returns a counterclockwise hull without repeating the first vertex. With `include_collinear=False`, points strictly inside an edge are omitted; when all inputs are collinear and the option is enabled, all distinct points are returned in sorted order.
+- Integer cross products make orientation decisions exact for the integer inputs in this API. Sorting dominates the O(n log n) time; the two chain scans are linear after sorting.
+- Focused tests cover duplicates, one unique point, collinear input in both modes, and a square with an interior point (`pytest geometry/convex-hull-monotonic-chain/test_solution.py`).

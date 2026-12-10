@@ -39,14 +39,14 @@ A build system stores directed dependencies between tasks. Before scheduling wor
 
 ## 3. Carry Out
 
-- **Algorithm steps:**
-- **Why it is correct (invariant / proof sketch):**
+- **Algorithm steps:** Use iterative Kosaraju to find strongly connected components, condense them into a DAG, then process reverse topological order to store each component's reachable components as an integer bitset.
+- **Why it is correct (invariant / proof sketch):** Vertices in one SCC reach each other. In the condensation DAG, a component reaches itself and every component reachable from an outgoing neighbor. Reverse topological processing therefore computes the exact transitive closure; a query becomes a bit lookup.
 - **Code:** `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
 
-- **Stress test passed?**
-- **Time / space complexity:**
+- **Stress test passed?** Yes: seeded random graphs matched per-query DFS; cyclic, disconnected, self-query, invalid-label, and 2,500-node chain cases pass.
+- **Time / space complexity:** SCC construction is `O(n+m)`. DAG bitset propagation uses `O((c+e_c) * c / w)` machine-word work in the dense worst case, with `O(c^2/w + n+m)` storage, where c is the number of SCCs, `e_c` condensation edges, and w the integer bit width. Query answering is O(1) bit lookup after preprocessing.
 - **Alternative solutions:**
 - **Key insight in ONE sentence:**
 - **What blocked me:**

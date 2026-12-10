@@ -1,7 +1,7 @@
 # Diophantine Equation
 
 - Platform / link: Project Euler / https://projecteuler.net/problem=66
-- Difficulty (site rating): 40%+ (verify current rating)
+- Difficulty (site rating): 40%
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
@@ -43,14 +43,14 @@ Not applicable.
 
 ## 3. Carry Out
 
-- **Algorithm steps:**
-- **Why it is correct (invariant / proof sketch):**
+- **Algorithm steps:** Generate the continued-fraction convergents of `sqrt(D)` until `x*x - D*y*y == 1`; evaluate each nonsquare D and retain the largest minimal x.
+- **Why it is correct (invariant / proof sketch):** Convergents of the periodic continued fraction of an irrational square root enumerate the best rational approximations. The first convergent satisfying Pell's equation gives the minimal positive solution; comparing these first solutions gives the requested D.
 - **Code:** `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
 
-- **Stress test passed?**
-- **Time / space complexity:**
+- **Stress test passed?** Small ranges match the independent y-enumerating reference; known values D=2, 3, 13 and the published answer D=661 are checked.
+- **Time / space complexity:** For each D, the continued fraction has a finite period; the number of convergents to the first Pell solution is proportional to that period. Integer arithmetic costs depend on the growing bit length of x and y.
 - **Alternative solutions:**
 - **Key insight in ONE sentence:**
 - **What blocked me:**

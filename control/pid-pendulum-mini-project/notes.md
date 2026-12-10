@@ -5,27 +5,33 @@
 
 ## Introduction
 
-The task is: PID gains that stabilize an inverted pendulum around theta=0.
+The task is: Apply a saturated PID controller to a simplified scalar angle model.
 
 ## Use-Case Story
 
-An engineer is tuning a cart-mounted pendulum that should remain upright despite disturbances. The actuator has a force limit, so the controller must stabilize the angle without demanding impossible inputs.
+A learner checks PID force saturation and the response of a toy scalar angle model. The model is not a cart-mounted or physically complete inverted pendulum.
 
 ## Problem Statement
 
-- **Inputs / data:** Cart position, pendulum angle, angular velocity, actuator force limit.
-- **Required result / objective:** PID gains that stabilize an inverted pendulum around theta=0.
-- **Constraints / evaluation criteria:** Relevant model or validation rule: Planar rigid bodies, friction and motor saturation included. Confirm exact source limits and evaluation criteria before implementation.
+- **Inputs / data:** Initial angle and angular velocity, controller gains, time step, step count, and force limit.
+- **Required result / objective:** A list of simulated angle, angular velocity, and clamped force values.
+- **Constraints / evaluation criteria:** The implemented model uses acceleration `force - theta`, not cart/pendulum rigid-body dynamics.
 
 ## Understand
 
-- Unknown: PID gains that stabilize an inverted pendulum around theta=0.
-- Given: Cart position, pendulum angle, angular velocity, actuator force limit.
-- Assumptions: Planar rigid bodies, friction and motor saturation included.
-- Edge cases: Pendulum downward/upward, actuator saturation, noisy angle sensing.
+- Unknown: The simulated sequence of angle, angular velocity, and controller force.
+- Given: Initial state, gains, time step, step count, and force limit.
+- Assumptions: Scalar toy angular dynamics with a saturated force.
+- Edge cases: Zero state, actuator saturation, zero step count; sensing noise and physical pendulum orientations are not modeled.
 
 ## Plan
 
-- Simplest case: Linearized pendulum without cart dynamics.
-- Brute force: Grid/random search over gains plus short simulations.
-- Key insight: Proportional-integral-derivative feedback changes damping and steady-state error, but poorly tuned gains can excite the unstable mode.
+- Simplest case: Zero angle and zero angular velocity.
+- Reference check: Verify saturation, startup derivative, and one update.
+- Key insight: A controller's force is bounded before it is applied to the simplified state update.
+
+## Verified behavior and limits
+
+- This code is a deliberately simplified scalar model: controller output is clamped to `[-force_limit, force_limit]`, and the simulated acceleration is `force - theta` with unit inertia and stiffness. It omits cart translation, friction, motor dynamics, and sensor noise; it is not a full inverted-pendulum model.
+- `simulate_pid` uses a fixed positive time step, explicit integral accumulation, a backward-difference derivative, and semi-implicit Euler state updates. Initial previous error is initialized to the current error to avoid a derivative kick at startup. Negative step counts and force limits are rejected.
+- Focused tests verify startup derivative behavior, saturation, and invalid settings (`pytest control/pid-pendulum-mini-project/test_solution.py`); no gain set or stabilization claim is made.

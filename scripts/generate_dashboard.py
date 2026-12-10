@@ -21,6 +21,7 @@ COLUMNS = (
 
 
 def parse_tracker(tracker_text: str) -> list[dict[str, str]]:
+    """Parse tracker Markdown rows into dictionaries."""
     rows: list[dict[str, str]] = []
     for line in tracker_text.splitlines():
         if not line.strip().startswith("|"):
@@ -36,6 +37,7 @@ def parse_tracker(tracker_text: str) -> list[dict[str, str]]:
 
 
 def render_dashboard(tracker_text: str) -> str:
+    """Render the README progress dashboard for tracker rows."""
     rows = parse_tracker(tracker_text)
     platforms: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
@@ -77,6 +79,7 @@ def render_dashboard(tracker_text: str) -> str:
 
 
 def update_dashboard(readme_path: Path, tracker_path: Path, check: bool = False) -> bool:
+    """Update or validate the README tracker dashboard section."""
     readme = readme_path.read_text(encoding="utf-8")
     if readme.count(START_MARKER) != 1 or readme.count(END_MARKER) != 1:
         raise ValueError("README must contain exactly one tracker dashboard marker pair")
@@ -94,6 +97,7 @@ def update_dashboard(readme_path: Path, tracker_path: Path, check: bool = False)
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Run the dashboard generator command."""
     parser = argparse.ArgumentParser(description="Generate the README progress dashboard from tracker.md.")
     parser.add_argument("--check", action="store_true", help="fail if the README dashboard is stale")
     parser.add_argument("--readme", type=Path, default=ROOT / "README.md")

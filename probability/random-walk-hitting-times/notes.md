@@ -15,16 +15,22 @@ A particle moves randomly along a line until it reaches one of two absorbing bou
 
 - **Inputs / data:** 1D state set, transition probabilities, starting state, absorbing boundaries.
 - **Required result / objective:** Expected hitting time and probability of absorbing at each boundary.
-- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+- **Constraints / evaluation criteria:** Integer boundaries with `left < right`, an inclusive starting state, and a fixed right-step probability in `[0,1]`.
 
 ## Understand
 
 - Unknown: Expected hitting time and probability of absorbing at each boundary.
 - Given: 1D state set, transition probabilities, starting state, absorbing boundaries.
-- Edge cases: Drift, biased walks, closed intervals, zero transition probability.
+- Edge cases: Starting at either absorbing boundary, fair drift, and deterministic right-step probabilities 0 and 1.
 
 ## Plan
 
 - Simpler case: Symmetric walk on {0,1,2,3}.
 - Brute force: Explicit sparse linear equations for small intervals and Monte Carlo simulation.
-- Key insight: Hitting probabilities and times solve linear recurrences or Poisson equations derived by first-step analysis.
+- Key insight: First-step recurrences give closed forms for the left-absorption probability and expected absorption time.
+
+## Verified behavior and limits
+
+- For an integer interval `left < right`, the endpoints are absorbing; `p_right` is the one-step probability of moving right from an interior state. The solution returns the probability of absorption at `left` and the expected number of steps to either endpoint.
+- Endpoint starts return immediate absorption (time zero). Deterministic probabilities 0 and 1 return the corresponding one-sided distance; invalid intervals, starts, or probabilities are rejected. Near `p_right=0.5`, the formulas use the symmetric-walk limit within `1e-12` to avoid cancellation.
+- Focused checks cover the fair formula, deterministic endpoints, and invalid inputs (`pytest probability/random-walk-hitting-times/test_solution.py`). These are analytical formulas, not Monte Carlo estimates.

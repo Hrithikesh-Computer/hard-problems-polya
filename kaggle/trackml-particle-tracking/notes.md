@@ -46,3 +46,9 @@ A particle detector records many sensor hits after a collision. Physicists need 
 - Time / space complexity:
 - Alternative solutions:
 - Re-solve dates: +1 week / +1 month / +3 months
+
+## Runnable preprocessing baseline and data limits
+
+`baseline.py` provides cylindrical-coordinate preprocessing and `candidate_edges(hits, ...)`, which builds a thresholded geometric graph for small arrays of `[x, y, z]` hits. Its pairwise search is quadratic and is an educational candidate-generation example, not a TrackML track assignment or valid competition submission. TrackML event files, detector geometry, truth labels, and official event scoring are not included; performance and competition-format output cannot be established here. No leaderboard score is claimed.
+
+Run the synthetic tests from the repository root with `pytest kaggle/trackml-particle-tracking/test_baseline.py`.

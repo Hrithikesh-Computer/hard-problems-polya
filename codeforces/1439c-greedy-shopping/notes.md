@@ -1,7 +1,7 @@
 # Greedy Shopping
 
 - Platform / link: Codeforces 1439C / https://codeforces.com/problemset/problem/1439C
-- Difficulty (site rating): 2300–2600 candidate (verify)
+- Difficulty (site rating): 2300+
 - Date started: 2026-12-06 | Date solved: 2026-12-06 | Total time:
 - Hint ladder level reached (0–4): 0
 

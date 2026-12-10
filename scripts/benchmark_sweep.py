@@ -2,6 +2,7 @@ import random
 
 
 def benchmark_seeds(objective, seeds: list[int]) -> dict:
+    """Run an objective under fixed seeds and summarize aggregate statistics."""
     results = []
     for seed in seeds:
         random.seed(seed)

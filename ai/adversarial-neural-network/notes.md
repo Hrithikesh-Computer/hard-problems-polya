@@ -4,7 +4,7 @@ difficulty: Advanced ML and AI security
 tags: [adversarial-robustness, fgsm, pgd, machine-learning, ai-security]
 hint_level: 3
 hint_used: "Implemented in a dependency-free style; then checked sign direction, projection, and worst-case linear analysis against small examples."
-review_date: 2026-12-16
+review_date: 2026-12-10
 ---
 
 # Adversarial Robustness of a Neural Network
@@ -114,7 +114,8 @@ Dense brute force is useful for tiny toy inputs. Enumerating offsets such as $\{
 
 - **Seen this before:** Related to constrained optimization, gradient descent, and projection onto an intersection of sets.
 - **Related problem solved:** None yet. An applicable repository example is `geometry/half-plane-intersection`, but it has not been used as a direct solution.
-- **Stress test passed:** Not yet benchmarked at scale. The focused suite currently covers direction, clipping, PGD bounds, zero steps, invalid inputs, brute-force comparison, and metric denominators; no random stress-count claim is made yet.
+- **Stress test passed:** Yes. The focused suite covers direction, clipping, PGD bounds, zero steps, invalid inputs, brute-force comparison, and metric denominators. A seeded 500-case random feasibility stress test also checks FGSM and PGD stay within the $[0,1]^n$ pixel box and $\epsilon$-sized $L_\infty$ box.
+- **Certified robustness:** An empirical $L_\infty$ result is not a certificate. Formal verification or a certified training method is required to prove robustness over the entire permitted region.
 - **Why FGSM is correct:** Its sign-gradient direction maximizes the linear approximation $g^T\Delta x$ under $\|\Delta x\|_\infty \leq \epsilon$. It is exactly optimal for a loss linear in the input and otherwise only a first-order approximation.
 - **Why PGD is correct:** Every step follows a local first-order direction and projects into both the pixel box and the original-image epsilon box. It remains feasible but does not guarantee a global loss maximum.
 - **Time complexity:** FGSM uses one forward-and-backward gradient evaluation plus $O(n)$ coordinate work. PGD uses `steps` forward-and-backward passes plus $O(n)$ projection work. Dense brute force is $O(k^n)$ for $k$ offsets per coordinate.
@@ -142,7 +143,19 @@ No neural-network training benchmark has been run in this dependency-free implem
 
 | Model / evaluation | Clean accuracy | FGSM accuracy | PGD accuracy | Attack success | ECE |
 |---|---:|---:|---:|---:|---:|
-| Baseline, clean/adversarial | Not measured | Not measured | Not measured | Not measured | Not measured |
-| Adversarial-trained, clean/adversarial | Not measured | Not measured | Not measured | Not measured | Not measured |
+| Baseline, clean/adversarial | Not measured; dependency-free toy has no trained dataset | Not measured | Not measured | Not measured | Not measured |
+| Adversarial-trained, clean/adversarial | Not measured; requires a held-out image dataset and framework training loop | Not measured | Not measured | Not measured | Not measured |
 
-Evaluate with a held-out set and an attack not used for training. Report the fixed epsilon for every row.
+Evaluate with a held-out set and an attack not used for training. Report for every row:
+
+- Dataset and held-out split size
+- Fixed epsilon in normalized $[0,1]$ units
+- FGSM epsilon, PGD step size, steps, and random restarts
+- Random seed and number of independent runs
+
+### Synthetic local benchmark
+
+`python ai/adversarial-neural-network/benchmark.py` runs a dependency-free,
+seeded 500-sample linear-classifier benchmark. It reports clean, FGSM, and PGD
+accuracy plus flip rates. This is a reproducible toy baseline, not evidence of
+real-world robustness or held-out neural-network performance.

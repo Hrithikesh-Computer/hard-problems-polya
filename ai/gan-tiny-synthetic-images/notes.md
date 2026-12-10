@@ -1,31 +1,52 @@
-# Tiny GAN: Synthetic 1D Images
-
-- Platform / link: Own adversarial deep-learning project
-- Difficulty: Advanced generative modeling
+# Tiny GAN for Synthetic 1D Samples
 
 ## Introduction
 
-The task is: Train a generator and discriminator in a zero-sum learning process.
+This project illustrates alternating generator and discriminator updates on
+small synthetic scalar data using only the Python standard library.
 
 ## Use-Case Story
 
-A designer needs many tiny synthetic patterns for a prototype but has only a small set of examples. A generator proposes patterns while a discriminator learns to tell generated examples from the real ones.
+A learner can compare generated scalar samples with a toy target distribution
+and inspect how alternating updates affect both networks.
 
 ## Problem Statement
 
-- **Inputs / data:** Simple 1D toy distributions instead of full image datasets.
-- **Required result / objective:** Train a generator and discriminator in a zero-sum learning process.
-- **Constraints / evaluation criteria:** Stabilize oscillation, mode collapse, discriminator overconfidence, and sample diversity.
+- **Inputs / data:** A list of real scalar samples and seeded Gaussian noise.
+- **Required result / objective:** Train an affine generator against a logistic discriminator.
+- **Constraints / evaluation criteria:** Inspect loss histories and distribution distances; do not infer image quality.
 
-## Understand
+This project includes a minimal alternating GAN loop and distribution checks
+using only the Python standard library. The "image" scale is intentionally
+reduced to a scalar so the update rules can be inspected.
 
-- Unknown: Train a generator and discriminator in a zero-sum learning process.
-- Given: Simple 1D toy distributions instead of full image datasets.
-- Conditions: Stabilize oscillation, mode collapse, discriminator overconfidence, and sample diversity.
-- Edge cases: mode collapse, constant noise, degenerate discriminator, no validation data.
+## Training
 
-## Plan
+`train_toy_gan(real_samples, steps=500, learning_rate=0.01, batch_size=16,
+seed=0)` trains an affine Gaussian-noise generator `x = scale * z + shift`
+against a logistic discriminator that sees only the scalar sample. Each step
+updates the discriminator with binary cross-entropy, then updates the generator
+with the non-saturating objective. The result includes both parameter pairs and
+the loss histories. A seed gives reproducible results.
 
-- Simplest case: Generator and discriminator for a mixture of two scalars.
-- Brute force: Grid search over generator parameters.
-- Key insight: Alternating gradients solve a non-convex minimax game, so distribution checks are essential beyond discriminator loss.
+`generator_attempt` samples from the learned affine mapping. `moment_distance`
+compares means and variances, and `distribution_divergence` compares normalized
+histograms (L1 distance; range is shared by the two sample sets).
+
+```python
+from solution import generator_attempt, train_toy_gan
+
+training = train_toy_gan([-1.0, -0.8, 0.8, 1.0], steps=300, seed=2)
+sample = generator_attempt(0.25, training["generator_parameters"])
+```
+
+Run focused tests from the repository root with
+`pytest ai/gan-tiny-synthetic-images/test_solution.py`.
+
+## Scope and limitations
+
+This is not a full image GAN. An affine transform of one Gaussian cannot
+represent multiple modes, arbitrary pixel structure, or complex data
+distributions. The scalar discriminator is a deliberately weak linear
+classifier, training can oscillate, and losses are not quality benchmarks.
+Use synthetic examples only; no real-world/Kaggle result is implied.

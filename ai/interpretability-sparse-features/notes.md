@@ -1,31 +1,52 @@
-# Interpretability with Sparse Features
-
-- Platform / link: Own AI interpretability project
-- Difficulty: Advanced explainability
+# Sparse, Model-Agnostic Feature Explanations
 
 ## Introduction
 
-The task is: Explain a model through sparse, human-readable feature contributions or latent directions.
+The helpers explain a scalar prediction for a short feature vector, using
+explicit perturbations and exact coalition enumeration. No model or dataset is
+bundled; pass a deterministic callable `predict(list[float]) -> float`.
 
 ## Use-Case Story
 
-A reviewer receives a model prediction but cannot act on a long list of weak signals. They want a compact explanation showing which few input features or latent directions most influenced the result.
+A model reviewer wants to explain one model decision to a user with a short,
+inspectable feature vector. The reviewer needs a sparse attribution that is
+easy to verify and clearly marked as an exact local approximation rather than
+a claim about global or causal importance.
 
 ## Problem Statement
 
-- **Inputs / data:** model predictions, input features, and a held-out background distribution.
-- **Required result / objective:** Explain a model through sparse, human-readable feature contributions or latent directions.
-- **Constraints / evaluation criteria:** preserve fidelity and sparsity; compare with unstructured ablations.
+- **Inputs / data:** A scalar prediction function, one feature sample, a baseline sample, and a maximum number of features.
+- **Required result / objective:** Compute subset fidelity, an ablation curve, exact sparse Shapley-like attributions, and an omitted-attribution residual.
+- **Constraints / evaluation criteria:** Small feature counts, finite numeric inputs, exact coalition enumeration, and a clear out-of-distribution caveat.
 
-## Understand
+## Explanation methods
 
-- Unknown: Explain a model through sparse, human-readable feature contributions or latent directions.
-- Given: model predictions, input features, and a held-out background distribution.
-- Conditions: preserve fidelity and sparsity; compare with unstructured ablations.
-- Edge cases: correlated features, nonlinear interactions, out-of-domain values, negative/positive cancellation.
+`subset_fidelity(predict, sample, mask_values, maximum_features, tolerance=0)`
+searches feature subsets to retain while masking every other feature. It
+returns the smallest retained subset whose prediction error is within the
+tolerance, if one exists; otherwise it returns the subset with lowest error.
 
-## Plan
+`feature_ablation_curve` reports the worst output change among all subsets of
+each size when those selected features are replaced by their mask values.
+`shapley_values` computes exact Shapley attributions relative to a baseline;
+their sum equals the prediction difference from that baseline, up to floating
+point error. `sparse_explanation` keeps the largest absolute attributions and
+reports the omitted sum and residual. Coalition enumeration is exponential.
 
-- Simpler case: linear model with one redundant feature pair.
-- Brute force: enumerate all feature subsets for tiny inputs.
-- Key insight: stable explanations require repeated sampling or model-agnostic perturbation, not a single gradient snapshot.
+```python
+from solution import sparse_explanation
+
+predict = lambda features: 2 * features[0] + features[1]
+result = sparse_explanation(predict, [3.0, 1.0], [0.0, 0.0], maximum_features=1)
+```
+
+Run focused tests from the repository root with
+`pytest ai/interpretability-sparse-features/test_solution.py`.
+
+## Scope and limitations
+
+Masking can create out-of-distribution inputs, and correlated features can
+share or redistribute attribution. Exact enumeration becomes impractical as
+feature count grows; use only small toy inputs. These are local explanations
+of one scalar output, not proof of causal importance, global model behavior, or
+feature safety.

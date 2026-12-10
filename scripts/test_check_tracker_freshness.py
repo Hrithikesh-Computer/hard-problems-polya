@@ -1,6 +1,8 @@
 from datetime import date
 
-from scripts.check_tracker_freshness import check_tracker
+import pytest
+
+from scripts.check_tracker_freshness import check_tracker, review_queue
 
 
 def test_check_tracker_reports_past_implemented_reviews(tmp_path) -> None:
@@ -25,3 +27,25 @@ def test_check_tracker_accepts_future_review_dates(tmp_path) -> None:
     )
 
     assert check_tracker(str(tracker), date(2026, 1, 10)) == []
+
+
+def test_review_queue_includes_only_reviews_in_window(tmp_path) -> None:
+    tracker = tmp_path / "tracker.md"
+    tracker.write_text(
+        "| 1 | LeetCode | Due soon | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-12 | Implemented |\n"
+        "| 2 | LeetCode | Too late | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-20 | Implemented |\n"
+        "| 3 | LeetCode | Past due | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Implemented |\n",
+        encoding="utf-8",
+    )
+
+    queue = review_queue(str(tracker), date(2026, 1, 10), within_days=7)
+
+    assert [item["review_date"] for item in queue] == [date(2026, 1, 12)]
+
+
+def test_review_queue_rejects_negative_window(tmp_path) -> None:
+    tracker = tmp_path / "tracker.md"
+    tracker.write_text("", encoding="utf-8")
+
+    with pytest.raises(ValueError):
+        review_queue(str(tracker), date(2026, 1, 10), within_days=-1)

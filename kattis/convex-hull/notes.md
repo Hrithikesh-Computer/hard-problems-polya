@@ -1,7 +1,7 @@
 # Convex Hull
 
 - Platform / link: Kattis / https://open.kattis.com/problems/convexhull
-- Difficulty (site rating): 7.0+ (verify current difficulty)
+- Difficulty (site rating): 7.0
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 

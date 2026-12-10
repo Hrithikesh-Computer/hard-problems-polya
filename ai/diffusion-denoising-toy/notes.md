@@ -1,31 +1,54 @@
-# Diffusion/Denoising Toy Model
-
-- Platform / link: Own generative AI mini-project
-- Difficulty: Advanced generative modeling
+# Gaussian Diffusion and Denoising Toy
 
 ## Introduction
 
-The task is: Learn to reverse a gradual noise process and sample a simple distribution.
+This dependency-free exercise demonstrates additive Gaussian noise and exact
+Gaussian denoising with an analytically known prior.
 
 ## Use-Case Story
 
-A researcher starts with simple samples, gradually adds noise, and trains a small model to reverse that process. The toy experiment makes it possible to inspect how repeated denoising can turn random noise into plausible samples.
+A learner corrupts simple one-dimensional samples with Gaussian noise, then
+uses the known data distribution to inspect how reverse denoising works.
 
 ## Problem Statement
 
-- **Inputs / data:** Samples from a one-dimensional target and a Gaussian noising schedule.
-- **Required result / objective:** Learn to reverse a gradual noise process and sample a simple distribution.
-- **Constraints / evaluation criteria:** Compare denoising loss, sample quality, variance schedule, and reverse-step count.
+- **Inputs / data:** One-dimensional Gaussian data parameters and an additive noise schedule.
+- **Required result / objective:** Denoise an observation or sample an exact reverse Gaussian chain.
+- **Constraints / evaluation criteria:** Use the known Gaussian prior; this is not a learned image model.
 
-## Understand
+This dependency-free exercise demonstrates additive Gaussian noise, denoising
+error, and an exact reverse chain when the 1D data distribution is known to be
+Gaussian. It is an analytic reference, not a trained neural diffusion model.
 
-- Unknown: Learn to reverse a gradual noise process and sample a simple distribution.
-- Given: Samples from a one-dimensional target and a Gaussian noising schedule.
-- Conditions: Compare denoising loss, sample quality, variance schedule, and reverse-step count.
-- Edge cases: zero variance, too-large step, incorrect noising/denoising direction, collapsed samples.
+## Helpers
 
-## Plan
+- `forward_noise(x, sigma, rng)` adds zero-mean Gaussian noise.
+- `linear_noise_schedule(steps, start, end)` returns an inclusive linear list;
+  zero or negative steps return an empty list.
+- `gaussian_parameters(samples)` returns population mean and standard deviation.
+- `gaussian_denoise(y, noise_std, data_mean, data_std)` returns the exact
+  Gaussian posterior mean. It shrinks a noisy observation toward the prior
+  mean according to the ratio of data variance to total variance.
+- `sample_reverse_gaussian(mean, std, schedule, rng)` starts from the analytic
+  noised marginal and samples conditional reverse steps. Its output follows
+  the target Gaussian in distribution (up to sampling variation).
+- `denoising_error` computes mean squared error and rejects length mismatch.
 
-- Simplest case: Gaussian target with known mean and variance.
-- Brute force: grid search over mean/variance estimates.
-- Key insight: Training a denoiser at many noise levels approximates the gradient of the data log-density.
+```python
+import random
+from solution import gaussian_denoise, sample_reverse_gaussian
+
+estimate = gaussian_denoise(2.0, noise_std=0.5, data_mean=0.0, data_std=1.0)
+sample = sample_reverse_gaussian(0.0, 1.0, [0.1, 0.3, 0.5], random.Random(4))
+```
+
+Run focused tests from the repository root with
+`pytest ai/diffusion-denoising-toy/test_solution.py`.
+
+## Scope and limitations
+
+The reverse process uses the known prior mean and variance; it does not learn
+noise predictions, use a neural network, or represent non-Gaussian/multimodal
+data. Noise entries are independent additive standard deviations. This makes
+the module useful for checking the direction and variance arithmetic, but not
+for claims about generated image quality.

@@ -29,3 +29,9 @@ A competition system receives a mathematical problem and must return an answer t
 - Baseline: sampling, answer extraction, and independent verification.
 - Stronger: external-tool planning, verifier-guided beam search, majority voting, and proof checking.
 - Key insight: final answer selection is a ranking problem only if an independent verifier exists.
+
+## Runnable educational baseline and data limits
+
+`baseline.py` contains an offline candidate-voting helper, confidence calculation, and a verifier callback that accepts the first candidate the caller can independently check. It does not generate solutions, prove them, or access an inference model; majority agreement is not evidence of mathematical correctness. Competition prompts, grader/verifier access, and model credentials are not supplied, so this is not a runnable solver or valid leaderboard submission. No accuracy or leaderboard score is claimed.
+
+Run the helper tests from the repository root with `pytest kaggle/kaggle-ai-math-olympiad/test_baseline.py`.

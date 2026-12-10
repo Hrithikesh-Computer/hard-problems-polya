@@ -6,11 +6,18 @@ from sklearn.model_selection import StratifiedKFold
 def train_test_auc(features_train, features_test, classifier) -> float:
     features_train = np.asarray(features_train)
     features_test = np.asarray(features_test)
+    if features_train.ndim != 2 or features_test.ndim != 2:
+        raise ValueError("train and test features must be two-dimensional")
+    if features_train.shape[1] != features_test.shape[1]:
+        raise ValueError("train and test must have the same feature columns")
+    if len(features_train) < 2 or len(features_test) < 2:
+        raise ValueError("train and test must each contain at least two rows")
     features = np.vstack((features_train, features_test))
     labels = np.concatenate((np.zeros(len(features_train)), np.ones(len(features_test))))
 
     probabilities = np.zeros(len(features))
-    for train_indices, test_indices in StratifiedKFold(n_splits=5, shuffle=True, random_state=0).split(
+    folds = min(5, len(features_train), len(features_test))
+    for train_indices, test_indices in StratifiedKFold(n_splits=folds, shuffle=True, random_state=0).split(
         features, labels
     ):
         model = classifier()

@@ -29,3 +29,9 @@ A campaign team can offer a discount to only some customers. They want to target
 - Baseline: T-learners and S-learners.
 - Validation: randomized held-out folds, uplift curve, Qini coefficient.
 - Key insight: Separate counterfactual branches and estimate the difference on out-of-fold predictions.
+
+## Runnable baseline and data limits
+
+`uplift.py` contains a T-learner helper that fits separate treatment/control estimators using a caller-supplied learner factory, plus a cumulative uplift curve for held-out predictions. Supply pre-treatment covariates, binary randomized treatment, and observed outcomes; do not include treatment assignment or post-treatment variables among the covariates. This is a reusable educational baseline, not a causal guarantee: identification depends on the study design and assumptions, and the curve is not an official competition metric. There is no competition data or fitted model in this repository; no causal performance or leaderboard score is claimed.
+
+Run the synthetic tests from the repository root with `pytest kaggle/causal-uplift-simulation/test_uplift.py`.

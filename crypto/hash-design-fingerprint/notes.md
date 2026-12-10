@@ -13,18 +13,24 @@ A storage service uses short fingerprints to quickly compare many records. Befor
 
 ## Problem Statement
 
-- **Inputs / data:** Universe size, expected number of objects, and output width.
-- **Required result / objective:** When a toy hash or fingerprint can separate a set of inputs with acceptable collision risk.
-- **Constraints / evaluation criteria:** Exact limits, assumptions, and evaluation criteria are not recorded in this note; verify them against the linked source before implementation.
+- **Inputs / data:** Object count and number of possible fingerprint values.
+- **Required result / objective:** An approximate collision probability under independent uniform outputs.
+- **Constraints / evaluation criteria:** This is a birthday approximation, not a hash function or adversarial collision guarantee.
 
 ## Understand
 
-- Unknown: When a toy hash or fingerprint can separate a set of inputs with acceptable collision risk.
-- Given: Universe size, expected number of objects, and output width.
+- Unknown: The approximate collision risk for the selected count and output size.
+- Given: Object count and output-space size.
 - Edge cases: adversarial collisions, repeated strings, modular bias.
 
 ## Plan
 
 - Simpler case: 32-bit modular hash on a small domain.
 - Brute force: enumerate small universes and count collisions.
-- Key insight: Randomized universal hashing bounds collision probability by 1/m, independent of adversarial input distribution.
+- Key insight: Under independent uniform outputs, the birthday approximation estimates collision risk from the number of items and output values; this is not a cryptographic security guarantee.
+
+## Verified behavior and limits
+
+- `collision_probability(n, output_values)` computes the birthday/Poisson approximation `1 - exp(-n*(n-1)/(2*output_values))`; it is not the exact finite occupancy probability and assumes independent uniform outputs. It does not model an adversary or evaluate a cryptographic hash.
+- `count_collisions` reduces integer inputs modulo a positive modulus and counts each item after the first in an already occupied bucket. This is excess colliding items, not the number of colliding pairs.
+- Negative item counts, nonpositive output-space sizes, and nonpositive moduli are rejected. Focused tests check small values, repeated buckets, and invalid arguments (`pytest crypto/hash-design-fingerprint/test_solution.py`).

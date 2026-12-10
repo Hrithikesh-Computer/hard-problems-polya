@@ -237,32 +237,32 @@ This is the answer to Pólya's question “Have you seen it before?”
 
 <!-- tracker-dashboard:start -->
 <!-- Generated from tracker.md by scripts/generate_dashboard.py. -->
-**Tracked:** 46 | **Attempted:** 11 | **Solved:** 11
+**Tracked:** 46 | **Attempted:** 46 | **Solved:** 38
 
 Attempted includes solved problems.
 
 | Platform | Tracked | Attempted | Solved | Completion |
 |---|---:|---:|---:|---:|
-| AI | 14 | 5 | 5 | 36% |
+| AI | 14 | 14 | 14 | 100% |
 | AtCoder | 1 | 1 | 1 | 100% |
 | Codeforces | 2 | 2 | 2 | 100% |
-| Control | 1 | 0 | 0 | 0% |
-| Crypto | 1 | 0 | 0 | 0% |
-| CSES | 2 | 1 | 1 | 50% |
-| Geometry | 3 | 0 | 0 | 0% |
-| Kaggle | 9 | 1 | 1 | 11% |
-| Kattis | 2 | 0 | 0 | 0% |
-| LeetCode | 3 | 1 | 1 | 33% |
-| Physics | 4 | 0 | 0 | 0% |
-| Probability | 1 | 0 | 0 | 0% |
-| Project Euler | 3 | 0 | 0 | 0% |
+| Control | 1 | 1 | 1 | 100% |
+| Crypto | 1 | 1 | 1 | 100% |
+| CSES | 2 | 2 | 2 | 100% |
+| Geometry | 3 | 3 | 3 | 100% |
+| Kaggle | 9 | 9 | 1 | 11% |
+| Kattis | 2 | 2 | 2 | 100% |
+| LeetCode | 3 | 3 | 3 | 100% |
+| Physics | 4 | 4 | 4 | 100% |
+| Probability | 1 | 1 | 1 | 100% |
+| Project Euler | 3 | 3 | 3 | 100% |
 <!-- tracker-dashboard:end -->
 
 This snapshot is generated from `tracker.md`; do not edit the counts by hand. Update the tracker and run `python scripts/generate_dashboard.py`. CI checks that the generated section is current.
 
 ## 12. Getting Started
 
-Use Python 3.12 or 3.13. From the repository root, create an isolated environment and install the lightweight test and development tools:
+Use Python 3.12, 3.13, or 3.14. Python 3.14 support is tested in addition to the existing 3.12 and 3.13 CI matrix. From the repository root, create an isolated environment and install the lightweight test and development tools:
 
 ```powershell
 python -m venv .venv
@@ -291,7 +291,7 @@ python -m pip check
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
 
-The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests. `fast` checks compilation, linting, formatting, and dashboard freshness; `tests` runs the full suite on Python 3.12 and 3.13; `heavy` runs mypy; and `dependencies` installs optional tracks, runs `pip check`, and checks the experiment benchmark. CodeQL runs separately through its own workflow.
+The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests. `fast` checks compilation, linting, formatting, and dashboard freshness; `tests` runs the full suite on Python 3.12, 3.13, and 3.14; `heavy` runs mypy; and `dependencies` installs optional tracks, runs `pip check`, and checks the experiment benchmark. CodeQL runs separately through its own workflow.
 
 Once setup is complete, start with the scaffolded LeetCode 4 solution: write the brute-force version, implement the optimized solution, and compare them with stress tests. Verify ratings before adding problems to `tracker.md`, and reserve a weekly review time.
 

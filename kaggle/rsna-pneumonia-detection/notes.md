@@ -29,3 +29,9 @@ A radiology team wants to prioritize chest images that may contain lung opacitie
 - Baseline: binary classification by subject before boxes.
 - Validation: patient-level/subject-level splits.
 - Key insight: leakage-free subject separation and class imbalance are more important initially than exotic architectures.
+
+## Runnable validation helper and data limits
+
+`baseline.py` includes `patient_group_splits(patient_ids, labels, folds=5)` to keep a patient's studies together and a small set-based `mean_dice` helper for mask overlap. Dice is not the challenge's localization mean-average-precision metric; these helpers do not train a detector or produce official bounding-box submissions. DICOM images, annotations, patient metadata, and the competition scoring code are absent, and no DICOM/image dependencies or model access are assumed. No detection performance or leaderboard score is claimed.
+
+Run the synthetic tests from the repository root with `pytest kaggle/rsna-pneumonia-detection/test_baseline.py`.

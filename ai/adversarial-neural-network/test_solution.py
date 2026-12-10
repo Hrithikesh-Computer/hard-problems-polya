@@ -1,3 +1,5 @@
+import random
+
 import pytest
 
 from test_support import load_module
@@ -58,7 +60,7 @@ def test_brute_force_finds_first_failed_candidate() -> None:
     result, is_correct = brute.box_brute_force([0.5, 0.5], 0.1, lambda candidate: candidate[0] <= 0.5)
 
     assert is_correct is False
-    assert result == [0.55, 0.5]
+    assert result == [0.6, 0.4]
 
 
 def test_brute_force_reports_all_candidates_safe() -> None:
@@ -114,3 +116,93 @@ def test_expected_calibration_error() -> None:
     ece = module.expected_calibration_error([1, 0, 1, 0], [0.9, 0.8, 0.7, 0.1])
 
     assert abs(ece - 0.325) < 1e-12
+
+
+def test_logistic_worst_case_preserves_zero_gradient_and_reports_clipped_norm() -> None:
+    norm, attacked = module.logistic_regression_worst_case([0.98, 0.5, 0.02], [1.0, 0.0, -1.0], 0.1)
+
+    assert attacked == [1.0, 0.5, 0.0]
+    assert norm == pytest.approx(0.02)
+
+
+def test_pgd_random_restarts_choose_highest_loss_result() -> None:
+    def loss(point: list[float]) -> float:
+        return point[0]
+
+    class FixedRng:
+        def uniform(self, low: float, high: float) -> float:
+            return low + 0.5 * (high - low)
+
+    result = module.pgd_random_restarts(
+        [0.5],
+        lambda point: [1.0],
+        epsilon=0.1,
+        alpha=0.1,
+        steps=1,
+        loss=loss,
+        restarts=3,
+        rng=FixedRng(),
+    )
+
+    assert result == [0.6]
+
+
+def test_brute_force_defaults_include_negative_offsets() -> None:
+    result, is_correct = brute.box_brute_force(
+        [0.5],
+        0.1,
+        lambda candidate: candidate[0] >= 0.5,
+    )
+
+    assert is_correct is False
+    assert result == [0.4]
+
+
+def test_expected_calibration_error_rejects_non_binary_labels() -> None:
+    with pytest.raises(ValueError):
+        module.expected_calibration_error([2], [0.5])
+
+
+def test_pgd_rejects_boolean_radius() -> None:
+    with pytest.raises(TypeError):
+        module.pgd([0.5], lambda point: [1.0], epsilon=True, alpha=0.1, steps=1)
+
+
+def test_attack_success_rejects_invalid_labels_and_predictions() -> None:
+    with pytest.raises(ValueError):
+        module.attack_success_rate([2], [0], [0])
+    with pytest.raises(ValueError):
+        module.attack_success_rate([1], [True], [1])
+
+
+def test_brute_force_rejects_empty_offsets_and_out_of_range_images() -> None:
+    with pytest.raises(ValueError):
+        brute.box_brute_force([0.5], 0.1, lambda candidate: True, ())
+    with pytest.raises(ValueError):
+        brute.box_brute_force([1.1], 0.1, lambda candidate: True)
+
+
+def test_reproducible_randomized_feasibility_stress() -> None:
+    rng = random.Random(20261210)
+
+    for _ in range(500):
+        size = rng.randint(1, 8)
+        image = [rng.random() for _ in range(size)]
+        gradient = [rng.choice([-1.0, 0.0, 1.0]) * rng.random() for _ in range(size)]
+        epsilon = rng.random()
+
+        attacked = module.fgsm(image, gradient, epsilon)
+        pgd_attacked = module.pgd(
+            image,
+            lambda point: gradient,
+            epsilon=epsilon,
+            alpha=rng.random() * epsilon,
+            steps=rng.randint(0, 20),
+        )
+
+        for original, pixel in zip(image, attacked):
+            assert abs(pixel - original) <= epsilon + 1e-12
+            assert 0.0 <= pixel <= 1.0
+        for original, pixel in zip(image, pgd_attacked):
+            assert abs(pixel - original) <= epsilon + 1e-12
+            assert 0.0 <= pixel <= 1.0

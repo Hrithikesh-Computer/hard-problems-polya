@@ -1,7 +1,7 @@
 # Count Number of Possible Root Nodes
 
 - Platform / link: LeetCode 2581 / https://leetcode.com/problems/count-number-of-possible-root-nodes/
-- Difficulty (site rating): Hard (verify)
+- Difficulty (site rating): Hard
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 

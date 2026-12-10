@@ -1,31 +1,55 @@
-# CNN from Scratch: Filters and Forward Propagation
-
-- Platform / link: Own AI mini-project
-- Difficulty: Advanced deep learning foundations
+# CNN Filters from Scratch
 
 ## Introduction
 
-The task is: Learn convolution, pooling, and receptive-field behavior without a neural framework.
+The project demonstrates how convolution-style filters and pooling transform
+small grayscale images without relying on a neural-network framework.
 
 ## Use-Case Story
 
-A learner wants to understand how an image model notices edges and shapes. They pass a small image through hand-built convolution filters and pooling steps, then inspect how those operations change its spatial representation.
+A learner can apply a hand-built edge filter, inspect the resulting feature
+map, and see how max pooling reduces its spatial dimensions.
 
 ## Problem Statement
 
-- **Inputs / data:** Small grayscale images and a set of convolution kernels.
-- **Required result / objective:** Learn convolution, pooling, and receptive-field behavior without a neural framework.
-- **Constraints / evaluation criteria:** Implement stride, padding, pooling, feature-map dimensions, and output interpretation.
+Given a small grayscale matrix and a filter kernel, compute a feature map with
+configurable stride and zero padding, then optionally apply valid max pooling.
+The implementation should make output dimensions and edge behavior explicit.
 
-## Understand
+- **Inputs / data:** Small grayscale image matrices and filter kernels.
+- **Required result / objective:** A feature map and optional pooled output.
+- **Constraints / evaluation criteria:** Correct stride, zero-padding dimensions, and valid pooling windows.
 
-- Unknown: Learn convolution, pooling, and receptive-field behavior without a neural framework.
-- Given: Small grayscale images and a set of convolution kernels.
-- Conditions: Implement stride, padding, pooling, feature-map dimensions, and output interpretation.
-- Edge cases: Odd/even dimensions, zero padding, stride too large, empty pooling, kernel overflow.
+This project applies a filter and max pooling to small grayscale matrices using
+plain Python lists. No image dataset or neural-network framework is required.
 
-## Plan
+## Operations
 
-- Simplest case: 3x3 Sobel edge detection on a 5x5 image.
-- Brute force: Fully enumerate every window and kernel sum.
-- Key insight: Convolution transforms local neighborhoods; pooling provides translation tolerance but also loses spatial detail.
+`convolve2d(image, kernel, stride=1, padding=0)` computes the CNN convention of
+**cross-correlation** (the kernel is not flipped). Padding adds zeros on all
+sides; output windows that do not fit at the bottom/right are discarded. The
+output size per axis is `floor((input + 2 * padding - kernel) / stride) + 1`.
+
+`max_pool(image, size=2, stride=2)` takes the maximum of each valid square
+window. Any incomplete window at the bottom or right is ignored. Both functions
+reject empty/ragged matrices, invalid parameters, and kernels/windows that do
+not fit.
+
+```python
+from solution import convolve2d, max_pool
+
+image = [[0.0, 1.0, 0.0], [0.0, 1.0, 0.0], [0.0, 1.0, 0.0]]
+vertical_edge = [[1.0, 0.0, -1.0]] * 3
+features = convolve2d(image, vertical_edge, padding=1)
+pooled = max_pool(features, size=2, stride=2)
+```
+
+Run focused tests from the repository root with
+`pytest ai/cnn-from-scratch-filters/test_solution.py`.
+
+## Scope and limitations
+
+These are single-channel, single-filter operations: there are no trainable
+weights, activation functions, batching, gradients, or automatic padding
+choices. The implementation is intended for inspectable toy matrices, not
+performance on full-sized images.

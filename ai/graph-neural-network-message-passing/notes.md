@@ -1,31 +1,51 @@
 # Graph Neural Network Message Passing
 
-- Platform / link: Own AI/graph mini-project
-- Difficulty: Advanced graph learning
-
 ## Introduction
 
-The task is: Learn node or graph-level predictions by propagating neighbor information.
+The project shows mean-based neighbor aggregation and a permutation-invariant
+readout for small graphs.
 
 ## Use-Case Story
 
-A network analyst wants to label a node using both its own attributes and its neighbors. Message passing lets information travel along links before the model makes a node- or graph-level prediction.
+A learner updates node features using local graph neighbors, then summarizes
+the node embeddings into one graph-level representation.
 
 ## Problem Statement
 
-- **Inputs / data:** Graph adjacency, node features, and optional labels.
-- **Required result / objective:** Learn node or graph-level predictions by propagating neighbor information.
-- **Constraints / evaluation criteria:** Preserve permutation equivariance and compare neighbor aggregation choices.
+- **Inputs / data:** Node feature vectors and directed adjacency lists.
+- **Required result / objective:** Updated node features and a graph-level mean readout.
+- **Constraints / evaluation criteria:** Preserve node permutation behavior and handle isolated nodes.
 
-## Understand
+The project shows one mean-aggregation update over a small graph and a
+permutation-invariant graph readout. Inputs are Python lists; no graph package
+or dataset is needed.
 
-- Unknown: Learn node or graph-level predictions by propagating neighbor information.
-- Given: Graph adjacency, node features, and optional labels.
-- Conditions: Preserve permutation equivariance and compare neighbor aggregation choices.
-- Edge cases: isolated nodes, directed edges, duplicate edges, disconnected components.
+## Semantics
 
-## Plan
+`graph_message_passing(features, adjacency, self_weight=0.5)` blends each
+feature vector with the mean of its listed neighbors:
+`self_weight * self + (1 - self_weight) * neighbor_mean`. Adjacency rows are
+directed as provided; the function does not symmetrize them. Repeated neighbors
+count repeatedly. An isolated node preserves its full feature vector.
 
-- Simplest case: Two-node path graph with constant features.
-- Brute force: Full graph feature flattening for small graphs.
-- Key insight: Repeated permutation-invariant neighbor aggregation gives GNNs a locality-based receptive field.
+`graph_readout(node_embeddings)` returns the component-wise mean and `[]` for
+an empty graph. Node vectors must have a consistent dimension and neighbor
+indices must be in range.
+
+```python
+from solution import graph_message_passing, graph_readout
+
+features = [[1.0, 0.0], [0.0, 1.0]]
+updated = graph_message_passing(features, [[1], [0]])
+graph_embedding = graph_readout(updated)
+```
+
+Run focused tests from the repository root with
+`pytest ai/graph-neural-network-message-passing/test_solution.py`.
+
+## Scope and limitations
+
+This is one fixed linear aggregation step, not a trainable GNN. It has no
+learned projection, activation, normalization, pooling hierarchy, labels, or
+training procedure. Repeated mean updates can smooth away distinctions, and a
+mean readout cannot preserve all graph structure.

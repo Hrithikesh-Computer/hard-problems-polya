@@ -1,4 +1,4 @@
-# Double Pendulum: RK4 vs Velocity Verlet
+# Double Pendulum RK4 Step
 
 - Platform / link: Own mini-project
 - Difficulty (site rating): Numerical dynamics
@@ -7,35 +7,35 @@
 
 ## Introduction
 
-Integrate a double-pendulum model and compare method accuracy.
+Compute one fourth-order Runge-Kutta step of a simplified double-pendulum model.
 
 ## Use-Case Story
 
-A physics student simulates a double pendulum for a long time and wants to distinguish real chaotic motion from numerical drift. Comparing RK4 and velocity Verlet reveals how each integrator handles trajectories and energy.
+A student uses a fixed-size state transition to explore the angular equations for a two-link pendulum with equal unit masses and lengths.
 
 ## Problem Statement
 
-- **Inputs / data:** Two point masses, rod lengths, gravity, initial angles and angular velocities.
-- **Required result / objective:** Angular trajectories and long-run energy error.
-- **Constraints / evaluation criteria:** Use a fixed time step first, then convergence-test it.
+- **Inputs / data:** Two angles and two angular velocities.
+- **Required result / objective:** One updated four-component state.
+- **Constraints / evaluation criteria:** The model uses equal unit masses and lengths, with fixed gravity.
 
 ## 1. Understand
 
-- **Unknown:** Angular trajectories and long-run energy error.
-- **Given / data:** Two point masses, rod lengths, gravity, initial angles and angular velocities.
-- **Condition / constraints:** Use a fixed time step first, then convergence-test it.
-- **In my own words:** Integrate a double-pendulum model and compare method accuracy.
+- **Unknown:** The updated angles and angular velocities.
+- **Given / data:** The current state and a time step.
+- **Condition / constraints:** The model uses equal unit masses and lengths.
+- **In my own words:** Apply one explicit RK4 step to the angular equations.
 - **Small example worked by hand:** Small-angle single-pendulum limiting case.
-- **Edge cases:** Zero initial motion, equal masses, vertical states, near-equal rods.
+- **Edge cases:** Zero initial motion and vertical-angle states; masses and lengths are fixed by the equations rather than supplied as inputs.
 
 ## 2. Plan
 
 - **Seen this or part of it before?**
 - **Related problem I already solved:**
 - **Simpler version I can solve first:** One pendulum, single-angle equations.
-- **Brute force + complexity:** Very small step RK4 reference; O(T/dt) per comparison.
+- **Reference check:** Use equilibrium and forward/backward step checks.
 - **Ideas tried that FAILED (and why):**
-- **Key insight:**
+- **Key insight:** Classical RK4 combines four derivative evaluations to produce a fourth-order one-step update.
 
 ## 2b. Geometry / Physics Setup
 
@@ -44,20 +44,26 @@ A physics student simulates a double pendulum for a long time and wants to disti
 - **Degenerate cases:** Coincident endpoints, zero length, zero mass.
 - **Integer or floating point?** Floating point; use eps in 1e-10 range for validation only.
 - **Limiting / special cases:** Small-angle pendulum; equal and rigid limiting models.
-- **Checks:** Conservation of energy and angular momentum where applicable; symmetry; halving dt convergence.
+- **Checks:** The all-zero equilibrium and a small forward/backward step round trip are tested. Energy conservation and time-step convergence are not implemented here.
 
 ## 3. Carry Out
 
-- **Algorithm steps:**
-- **Why it is correct (invariant / proof sketch):**
-- **Code:** `solution.py`; brute force: `brute.py`
+- **Algorithm steps:** Evaluate the four classical RK4 stages with the double-pendulum angular derivative, then combine them with weights 1, 2, 2, 1.
+- **Why it is correct (invariant / proof sketch):** RK4 is a fourth-order explicit Runge-Kutta method for smooth ODEs; this implementation returns a single state update and does not establish long-time conservation.
+- **Code:** `solution.py`
 
 ## 4. Look Back
 
-- **Stress test passed?**
-- **Time / space complexity:**
-- **Alternative solutions:**
-- **Key insight in ONE sentence:**
+- **Stress test passed?** Focused equilibrium and reversibility checks are in `test_solution.py`.
+- **Time / space complexity:** O(1) work and O(1) additional space per step for this fixed-size state.
+- **Alternative solutions:** A smaller time step or an implicit method can be considered for other accuracy or stability needs, but neither is implemented.
+- **Key insight in ONE sentence:** One RK4 call advances the hard-coded equal-mass, equal-length model by one time step.
 - **What blocked me:**
 - **Where else can this idea be used?** (link `patterns/ode-integration.md`)
 - **Re-solve dates:** +1 week / +1 month / +3 months
+
+## Verified behavior and limits
+
+- `equations` and `rk4_step` implement the standard planar double-pendulum angular equations only for equal unit point masses, equal unit rod lengths, and the supplied gravity constant (default 9.81). Angles are measured from the downward vertical; the all-zero state is a fixed point.
+- The code contains one classical RK4 step, not a velocity-Verlet implementation, trajectory driver, energy calculation, or convergence study. `dt` may be positive or negative; there is no claimed long-time energy guarantee.
+- Focused tests check the resting equilibrium and a small forward/backward step round trip (`pytest physics/double-pendulum-verlet/test_solution.py`).

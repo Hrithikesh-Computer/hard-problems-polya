@@ -1,0 +1,7 @@
+{
+  "default_seed": 20261210,
+  "benchmark_seeds": [0, 1, 2, 3, 4],
+  "adversarial_seed": 20261210,
+  "diffusion_seed": 20261210,
+  "gan_seed": 20261210
+}
