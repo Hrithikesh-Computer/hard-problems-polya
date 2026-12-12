@@ -17,7 +17,7 @@ An analytics service receives two already-sorted streams of measurements and nee
 
 - **Inputs / data:** Two individually sorted arrays, `nums1` and `nums2`.
 - **Required result / objective:** The median of the combined sorted values.
-- **Constraints / evaluation criteria:** Target `O(log(m+n))` time; check the current statement for empty-array and size limits.
+- **Constraints / evaluation criteria:** Both arrays are sorted and at least one is non-empty; target `O(log(m+n))` time.
 
 ## 1. Understand
 
@@ -26,7 +26,7 @@ An analytics service receives two already-sorted streams of measurements and nee
 - The unknown is the median of the combined sorted values.
 - The inputs are `nums1` and `nums2`, both sorted.
 - The target time is `O(log(m + n))`.
-- The answer must work with empty arrays, duplicates, and large differences.
+- Either input may be empty; duplicates and large differences are also possible.
 
 In plain language: **Find the middle position(s) of the merged order without
 actually merging the arrays.**
@@ -47,13 +47,14 @@ order.
 | 6 | `[1, 3, 5, 6, 7, 9]` | 5.5 |
 | 7 | `[1, 3, 5, 7, 7, 9]` | 6 |
 | 8 | `[1, 3, 5, 7, 8, 9]` | 6 |
-| 9 | `[1, 3, 5, 7, 9, 9]` | 6 |
-| 10 | `[1, 3, 5, 7, 9, 10]` | 6 |
+| 9 | `[1, 3, 5, 7, 9, 9]` | 8 |
+| 10 | `[1, 3, 5, 7, 9, 10]` | 8 |
 
 **Observed pattern**
 
 - The median comes from the middle pair for a combined size of `6`.
-- The pair is centered around `5` and `7` for most values of `x`.
+- For `x = 0` through `3`, the middle pair is `3` and `5`, so the median is
+  `4`. For `x = 9` or `10`, the middle pair is `7` and `9`, so it is `8`.
 - The median stays constant across ranges of `x`; it jumps only when `x`
   changes which of the middle positions it occupies.
 
@@ -97,7 +98,7 @@ The left partition size is fixed by the combined length:
 |---|---|---|---:|---|---:|
 | One number | `[]` | `[8]` | 1 | `i = 0, j = 1` | 8 |
 | Two length-1 arrays | `[1]` | `[1]` | 2 | `i = 0 or 1` | 1 |
-| One size-2 array | `[1, 3]` | `[2]` | 3 | `i = 1, j = 1` | 2 |
+| One size-2 array | `[2]` | `[1, 3]` | 3 | `i = 1, j = 1` | 2 |
 | Two size-2 arrays | `[1, 2]` | `[3, 4]` | 4 | `i = 1, j = 1` | 2.5 |
 | Sizes 2 and 5 | `[2, 8]` | `[1, 3, 5, 7, 9]` | 7 | `i = 1, j = 3` | 5 |
 
@@ -162,7 +163,23 @@ from `nums1`, so move `left = i + 1`.
 ## 3. Carry Out
 
 - **Algorithm steps:**
-- **Why it is correct (invariant / proof sketch):**
+  1. Swap the inputs if needed so `nums1` is the shorter array.
+  2. Binary-search a cut `i` from `0` to `len(nums1)`; calculate
+     `j = (m + n + 1) // 2 - i`.
+  3. Read the values next to each cut. Use negative/positive infinity when a
+     cut is at an array boundary.
+  4. If `left1 <= right2` and `left2 <= right1`, return the middle value for
+     odd length or the average of the two middle values for even length.
+  5. If `left1 > right2`, move the cut in `nums1` left. Otherwise, move it
+     right.
+- **Why it is correct (invariant / proof sketch):** The complementary cuts
+  always leave exactly half (rounded up) of the combined values on the left.
+  Since both arrays are sorted, the partition is correctly ordered exactly
+  when `left1 <= right2` and `left2 <= right1`. If `left1 > right2`, the cut
+  in `nums1` is too far right; otherwise a failed partition means the cut is
+  too far left. Binary search therefore finds a valid cut. The greatest value
+  on the left is the median for odd length; for even length, average it with
+  the least value on the right.
 - **Code:** `solution.py`; brute force: `brute.py`
 
 ## 4. Look Back
