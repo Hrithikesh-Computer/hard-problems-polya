@@ -93,14 +93,53 @@ So two arrays with the same parity of length produce an even total; different
 parities produce an odd total. The cut formula handles all four cases without
 special-casing the individual array lengths.
 
-### 3. Turn the examples into a rule
+### 3. From merging to binary search
 
-Instead of merging and counting, split the shorter array with a cut:
+Let `m = len(nums1)` and `n = len(nums2)`. Before searching, swap the arrays if
+needed so `m <= n`.
 
-1. Choose `i`, a possible cut in the shorter array.
-2. Compute `j = (m + n + 1) // 2 - i`, the complementary cut.
-3. Check that every left-side value is at most every right-side value.
-4. Move `i` left or right until both cross-boundary conditions hold.
+1. **Start with the direct method.** Merge both arrays, then take the middle
+   value (or average the two middle values). This is easy to understand, but
+   takes `O(m + n)` time.
+2. **Notice what the median asks for.** We do not need the whole merged order;
+   we only need to know which values are on each side of its middle.
+3. **Split both arrays at the same time.** If the left side needs
+   `L = (m + n + 1) // 2` values, choose `i` values from `nums1` and
+   `j = L - i` values from `nums2`. The left side now has exactly `L` values.
+4. **Check only the cut edges.** Since each input is sorted, the largest
+   values on the left are `left1` and `left2`; the smallest values on the right
+   are `right1` and `right2`. The split is valid precisely when:
+
+   ```text
+   left1 <= right2
+   left2 <= right1
+   ```
+
+5. **Use the direction of a bad split.**
+   - If `left1 > right2`, too many values came from `nums1`: move its cut left.
+   - If `left2 > right1`, too few values came from `nums1`: move its cut right.
+
+   As `i` moves right, `left1` can only increase while `right2` can only
+   decrease, so `left1 <= right2` changes from true to false at most once.
+   Meanwhile, `left2` can only decrease while `right1` can only increase, so
+   `left2 <= right1` changes from false to true at most once. Thus cuts that
+   are too far left come before valid cuts, and cuts that are too far right
+   come after them. Each comparison lets us discard half the remaining
+   positions.
+
+6. **Binary-search the cut, not the median value.** Search `i` from `0` to
+   `m`, after making `nums1` the shorter input. This both minimizes the number
+   of candidate cuts and keeps the complementary cut `j` within `nums2`.
+   The search takes `O(log(min(m, n)))` time.
+
+This reasoning turns the original “merge and pick” method into “find the
+correct split, then read the middle from its edges.”
+
+#### The cut rule
+
+For each candidate `i` in the shorter array, set
+`j = (m + n + 1) // 2 - i`. The cut is valid when
+`left1 <= right2` and `left2 <= right1`.
 
 The left partition size is fixed by the combined length:
 
