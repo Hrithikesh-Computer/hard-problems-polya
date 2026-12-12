@@ -76,6 +76,23 @@ Keep `A = [1, 3, 5, 7, 9]` fixed and grow the second sorted array.
 | Odd | Take the single value in the exact middle |
 | Even | Average the two values in the middle |
 
+**How the individual array sizes affect the total**
+
+The parity of each input length combines to determine the parity of the total.
+It is the **combined** length—not either array's length by itself—that decides
+whether the median is one value or the average of two.
+
+| `len(nums1)` | `len(nums2)` | Example arrays | Combined size | Median |
+|---|---|---|---|---:|
+| Odd (3) | Odd (3) | `[1, 5, 9]`, `[2, 6, 10]` | Even (6) | 5.5 |
+| Odd (3) | Even (2) | `[1, 5, 9]`, `[2, 6]` | Odd (5) | 5 |
+| Even (2) | Odd (3) | `[1, 5]`, `[2, 6, 9]` | Odd (5) | 5 |
+| Even (2) | Even (2) | `[1, 5]`, `[2, 6]` | Even (4) | 3.5 |
+
+So two arrays with the same parity of length produce an even total; different
+parities produce an odd total. The cut formula handles all four cases without
+special-casing the individual array lengths.
+
 ### 3. Turn the examples into a rule
 
 Instead of merging and counting, split the shorter array with a cut:
@@ -102,43 +119,56 @@ The left partition size is fixed by the combined length:
 | Two size-2 arrays | `[1, 2]` | `[3, 4]` | 4 | `i = 1, j = 1` | 2.5 |
 | Sizes 2 and 5 | `[2, 8]` | `[1, 3, 5, 7, 9]` | 7 | `i = 1, j = 3` | 5 |
 
-### 5. Binary-search walkthrough
+### 5. Binary search, frame by frame
 
-For `[2, 8]` and `[1, 3, 5, 7, 9]`:
-
-- The combined size is `7`, so the left partition has `4` values.
-- Search the shorter array.
-- Try `i = 1`; then `j = (7 + 1) // 2 - 1 = 3`.
+Find the median of:
 
 ```text
-nums1:  [2 | 8]
-nums2:  [1, 3, 5 | 7, 9]
-
-left1 = 2, right1 = 8
-left2 = 5, right2 = 7
+nums1 = [1, 2, 3, 10]
+nums2 = [4, 5, 6, 7, 8]
 ```
 
-The cut is valid because:
+There are `9` values, so the left partition must contain `5`. Search the
+shorter array, `nums1`. Each `|` marks a cut; `i` and `j` count how many values
+are to the left of the cuts.
 
-- `left1 <= right2`: `2 <= 7`
-- `left2 <= right1`: `5 <= 8`
-
-The merged left half is `[1, 2, 3, 5]`, so the median is `max(2, 5) = 5`.
-
-**If the cut is wrong**
-
-Try `i = 0` for the same arrays:
+**Frame 1 — try the middle cut**
 
 ```text
-nums1:  [] | [2, 8]
-nums2:  [1, 3, 5, 7 | 9]
+nums1: [1, 2 | 3, 10]       i = 2
+nums2: [4, 5, 6 | 7, 8]     j = 3
 ```
 
-- `left1 = -inf`, `right1 = 2`
-- `left2 = 7`, `right2 = 9`
+`j = 5 - i = 3`. The boundary values are:
 
-The condition `left2 <= right1` fails because `7 > 2`. Too few values came
-from `nums1`, so move `left = i + 1`.
+```text
+left1 = 2    right1 = 3
+left2 = 6    right2 = 7
+```
+
+`left2 <= right1` fails (`6 > 3`): too few values came from `nums1`.
+Move the cut in `nums1` right: `low = i + 1 = 3`.
+
+```text
+Frame 1  -- move i right -->  Frame 2
+```
+
+**Frame 2 — try the new cut**
+
+```text
+nums1: [1, 2, 3 | 10]       i = 3
+nums2: [4, 5 | 6, 7, 8]     j = 2
+```
+
+`left1 = 3`, `right1 = 10`, `left2 = 5`, and `right2 = 6`. Both checks hold:
+
+```text
+left1 <= right2    3 <= 6
+left2 <= right1    5 <= 10
+```
+
+The cut is correctly ordered. The greatest value on the left is `5`, so the
+median is `5`. No full merge is needed.
 
 ### 6. Boundary cases
 
