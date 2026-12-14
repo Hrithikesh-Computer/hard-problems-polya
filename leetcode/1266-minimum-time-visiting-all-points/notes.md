@@ -7,6 +7,12 @@
 
 Visit a sequence of 2D points as quickly as possible when each second permits a horizontal, vertical, or diagonal unit move.
 
+## Use-Case Story
+
+A robot must visit checkpoints in a specified order on a grid. Each second it
+can move one unit horizontally, vertically, or diagonally, and the goal is to
+find the shortest total time.
+
 ## Problem Statement
 
 - **Inputs / data:** An ordered list of integer points in a 2D plane.

@@ -7,6 +7,13 @@
 
 Assign robots on a line to factories with limited capacities while minimizing total travel distance.
 
+## Use-Case Story
+
+A warehouse has robots and factories positioned along one straight aisle.
+Every robot must be assigned to a factory, and each factory can handle only a
+limited number of robots. The assignment should minimize total travel along
+the aisle.
+
 ## Problem Statement
 
 - **Inputs / data:** Robot positions and factory positions with capacities.

@@ -7,6 +7,12 @@
 
 Choose root nodes for an undirected tree so that the resulting tree height is as small as possible.
 
+## Use-Case Story
+
+A team models its connected network as a tree and wants to choose a central
+node as its root. The root should minimize the greatest number of links from it
+to any other node.
+
 ## Problem Statement
 
 - **Inputs / data:** A tree with `n` nodes and its undirected edges.

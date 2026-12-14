@@ -7,6 +7,12 @@
 
 Order every cell in a rectangular grid by its Manhattan distance from a given centre cell.
 
+## Use-Case Story
+
+A grid search starts from a designated cell and wants to consider all other
+cells from nearest to farthest by horizontal and vertical steps. The order of
+cells at equal distance does not matter.
+
 ## Problem Statement
 
 - **Inputs / data:** Grid dimensions `rows`, `cols`, and a valid centre coordinate `(rCenter, cCenter)`.

@@ -7,6 +7,12 @@
 
 For every value in a sorted array, compute its total absolute distance to all other values.
 
+## Use-Case Story
+
+A data analyst has a sorted set of measurements and wants to know how far each
+measurement is, in total, from all the others. The output contains one distance
+sum for each input position.
+
 ## Problem Statement
 
 - **Inputs / data:** A nondecreasing integer array `nums`.

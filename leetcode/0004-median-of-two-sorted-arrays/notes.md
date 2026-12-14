@@ -5,16 +5,23 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
-## Overview
+## Introduction
 
-**Problem:** Find the middle value(s) of two sorted arrays without fully
-merging them.
+Find the middle value or values of two sorted arrays without fully merging them.
+This gives the median of all the values while avoiding the work of constructing
+the complete merged array.
 
-**Use case:** An analytics service needs the median of two sorted measurement
-streams without merging the full streams.
+## Use-Case Story
 
-**Inputs and constraints:** Sorted arrays `nums1` and `nums2`; at least one is
-non-empty. Target time: `O(log(m + n))`.
+An analytics service receives two already-sorted batches of measurements and
+needs their combined median for a report. It can use the order in each batch to
+find the middle measurement without storing a third, merged copy of all values.
+
+## Problem Statement
+
+- **Inputs / data:** Two sorted arrays `nums1` and `nums2`; at least one is non-empty.
+- **Required result / objective:** Return the median of all values in both arrays.
+- **Constraints / evaluation criteria:** The target time is `O(log(m + n))`; either input may be empty.
 
 ## 1. Understand
 

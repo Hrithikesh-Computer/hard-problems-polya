@@ -7,6 +7,12 @@
 
 Choose a meeting location for people represented by homes in a 2D grid, minimizing their total travel distance.
 
+## Use-Case Story
+
+A group is choosing a place to meet in a city laid out as a grid. Each home is
+one starting point, and the group wants a grid location that minimizes the sum
+of everyone's horizontal and vertical travel.
+
 ## Problem Statement
 
 - **Inputs / data:** A rectangular grid whose cells indicate empty locations or homes.

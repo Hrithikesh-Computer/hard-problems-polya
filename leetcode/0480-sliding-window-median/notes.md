@@ -7,6 +7,12 @@
 
 Report the median of every fixed-size window as it slides across an array.
 
+## Use-Case Story
+
+A monitoring dashboard examines recent measurements using a fixed-size
+window. As new measurements arrive and old ones leave the window, it reports
+the median of the current window.
+
 ## Problem Statement
 
 - **Inputs / data:** An integer array `nums` and a window size `k`.

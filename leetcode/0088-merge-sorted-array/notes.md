@@ -7,6 +7,12 @@
 
 Merge two sorted arrays into one sorted array, using the spare capacity already present in the destination array.
 
+## Use-Case Story
+
+A reporting tool has two sorted lists of records and a destination buffer large
+enough to hold both. It needs one sorted list in that buffer, without allocating
+a separate array for the merged result.
+
 ## Problem Statement
 
 - **Inputs / data:** Sorted values in the first `m` positions of `nums1`, plus a sorted array `nums2`.

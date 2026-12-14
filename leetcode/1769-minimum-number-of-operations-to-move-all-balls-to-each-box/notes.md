@@ -7,6 +7,12 @@
 
 For every box in a row, calculate the number of adjacent moves needed to bring all balls to it.
 
+## Use-Case Story
+
+A warehouse has a row of boxes, some containing a ball. For each box in turn,
+it wants to know the total number of one-box moves needed to bring every ball
+there.
+
 ## Problem Statement
 
 - **Inputs / data:** A binary string `boxes`, where `boxes[i] == '1'` indicates a ball.

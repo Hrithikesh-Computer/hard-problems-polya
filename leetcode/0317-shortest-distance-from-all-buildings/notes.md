@@ -7,6 +7,13 @@
 
 Choose empty land in a city grid that minimizes the total walking distance to all buildings, while walls and buildings constrain possible paths.
 
+## Use-Case Story
+
+A city planner is considering empty grid cells for a new facility. Residents
+are represented by buildings, and walking routes must avoid walls and passable
+buildings, so the planner compares actual grid-path distances from each
+candidate cell.
+
 ## Problem Statement
 
 - **Inputs / data:** A grid containing empty land, buildings, and obstacles.

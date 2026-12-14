@@ -7,6 +7,12 @@
 
 Maintain the median while numbers are inserted one at a time.
 
+## Use-Case Story
+
+A monitoring service receives measurements continuously and periodically
+reports their current median. It must update its maintained data as each
+measurement arrives rather than sort the entire history for every report.
+
 ## Problem Statement
 
 - **Inputs / data:** A stream of integer insertions.

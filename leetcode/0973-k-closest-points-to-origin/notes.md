@@ -7,6 +7,12 @@
 
 Select the points with the smallest straight-line distances to a fixed location, the origin.
 
+## Use-Case Story
+
+A mapping tool is given coordinates for several locations and a fixed reference
+at `(0, 0)`. It needs to display the `k` locations closest to that reference,
+without requiring a particular order among the selected points.
+
 ## Problem Statement
 
 - **Inputs / data:** 2D points and an integer `k`.

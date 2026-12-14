@@ -7,6 +7,12 @@
 
 Count the contiguous subarrays whose median is a specified value `k`.
 
+## Use-Case Story
+
+A sequence analyst wants to count every contiguous time interval whose middle
+value is a particular threshold `k`. Each interval is evaluated on its own,
+and only its median determines whether it is counted.
+
 ## Problem Statement
 
 - **Inputs / data:** A permutation `nums` of the integers from 1 through `n`, and a value `k` that occurs in `nums`.

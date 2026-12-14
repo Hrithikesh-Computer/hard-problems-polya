@@ -7,6 +7,12 @@
 
 Place a fixed number of mailboxes along a road so that the total distance from houses to their assigned mailbox is as small as possible.
 
+## Use-Case Story
+
+A postal service needs to place a limited number of mailboxes along a straight
+road where houses are located. Each house uses one mailbox, and the service
+wants to minimize the sum of the distances to the assigned mailboxes.
+
 ## Problem Statement
 
 - **Inputs / data:** Distinct integer house positions and an integer `k`.

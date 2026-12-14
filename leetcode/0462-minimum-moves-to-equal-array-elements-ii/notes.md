@@ -8,6 +8,12 @@
 Choose a common integer value for an array while minimizing the number of
 single-step increments and decrements.
 
+## Use-Case Story
+
+A calibration process has several integer readings and can adjust each reading
+one unit at a time. It needs a shared target requiring the fewest total
+adjustments across all readings.
+
 ## Problem Statement
 
 - **Inputs / data:** An unordered integer array `nums`.

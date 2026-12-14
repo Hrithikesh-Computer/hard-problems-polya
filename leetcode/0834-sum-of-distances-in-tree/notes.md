@@ -7,6 +7,12 @@
 
 For every node in a tree, calculate the sum of its graph distances to all other nodes.
 
+## Use-Case Story
+
+A network analyst wants to compare every node as a possible meeting or service
+hub. For each node, the analyst totals the number of links along the unique
+paths to all other nodes.
+
 ## Problem Statement
 
 - **Inputs / data:** An undirected tree with `n` nodes labeled from `0` to `n - 1`.

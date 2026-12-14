@@ -7,6 +7,12 @@
 
 Choose the nearest point to a reference location, but only among points sharing its x- or y-coordinate.
 
+## Use-Case Story
+
+A dispatcher has a reference location and a list of available service points.
+Only points on the same horizontal or vertical line are reachable for this
+request, so the dispatcher chooses the nearest eligible one.
+
 ## Problem Statement
 
 - **Inputs / data:** A reference point `(x, y)` and a list of candidate coordinates.

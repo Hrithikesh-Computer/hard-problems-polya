@@ -7,6 +7,12 @@
 
 Rearrange an array into an alternating low-high pattern, using its median to separate values.
 
+## Use-Case Story
+
+A visualization needs a sequence whose neighboring values alternate between
+lower and higher values, making local rises and dips easy to see. The input
+values must be rearranged in place into that pattern.
+
 ## Problem Statement
 
 - **Inputs / data:** An integer array `nums`.

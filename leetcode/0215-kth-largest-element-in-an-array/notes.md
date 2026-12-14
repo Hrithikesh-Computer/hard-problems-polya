@@ -7,6 +7,12 @@
 
 Find one requested rank in an unsorted array without necessarily sorting every value.
 
+## Use-Case Story
+
+A leaderboard receives a batch of scores and needs to report the score at rank
+`k` from the top. It only needs that ranked score, not a fully sorted copy of
+every score.
+
 ## Problem Statement
 
 - **Inputs / data:** An integer array `nums` and a valid rank `k`.

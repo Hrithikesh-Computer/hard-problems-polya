@@ -7,6 +7,13 @@
 
 Make every grid value equal using fixed-size increments or decrements, minimizing the number of operations.
 
+## Use-Case Story
+
+A calibration grid contains integer readings that can each move only in
+fixed-size increments. The operator wants all readings to match with as few
+single-cell adjustments as possible, or needs to know if matching is
+impossible.
+
 ## Problem Statement
 
 - **Inputs / data:** An integer grid and a positive step size `x`.

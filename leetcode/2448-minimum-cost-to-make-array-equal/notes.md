@@ -7,6 +7,12 @@
 
 Choose a common integer target for an array when changing each element has its own cost per unit.
 
+## Use-Case Story
+
+A service must bring several devices to one integer setting. Each device has a
+different cost for every unit of adjustment, so the best shared setting
+minimizes the total weighted adjustment cost.
+
 ## Problem Statement
 
 - **Inputs / data:** Equal-length integer arrays `nums` and positive `cost`.
