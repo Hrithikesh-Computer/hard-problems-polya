@@ -20,6 +20,14 @@ This project includes a minimal alternating GAN loop and distribution checks
 using only the Python standard library. The "image" scale is intentionally
 reduced to a scalar so the update rules can be inspected.
 
+## Visualized
+
+For an affine generator `x = scale * z + shift`, take `scale = 2`, `shift = 1`,
+and noise sample `z = -0.5`. The generated value is `x = 2(-0.5) + 1 = 0`.
+If real samples are `[-1, 1]`, both real and generated values are scalar data
+that the discriminator can score. A single such sample does not establish that
+the generator matches the real distribution.
+
 ## Training
 
 `train_toy_gan(real_samples, steps=500, learning_rate=0.01, batch_size=16,

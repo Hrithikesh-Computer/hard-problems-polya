@@ -19,6 +19,14 @@ Two runners travel along straight routes over the same time interval. A race ana
 - **Required result / objective:** Maximum distance between two runners at the same normalized time t in [0,1] while each travels along its given straight segment.
 - **Constraints / evaluation criteria:** Both runners start at t=0 and reach their respective endpoints at t=1; maximize synchronized separation, not the distance between arbitrary points on the segments.
 
+## Visualized
+
+Let runner A move from `(0,0)` to `(2,0)` and runner B from `(2,1)` to
+`(0,1)`. At normalized time `t`, their separation vector is
+`(4t - 2, -1)`. Its length is `sqrt((4t-2)^2 + 1)`, which is largest on
+`[0,1]` at either endpoint, with value `sqrt(5)`; at `t = 0.5` it is only `1`.
+The runners must be compared at the same time.
+
 ## 1. Understand
 
 - Unknown: Maximum synchronized distance between the runners.

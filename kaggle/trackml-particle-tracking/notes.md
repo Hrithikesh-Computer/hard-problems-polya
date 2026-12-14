@@ -19,6 +19,14 @@ A particle detector records many sensor hits after a collision. Physicists need 
 - **Required result / objective:** Assign detector hits to charged-particle tracks.
 - **Constraints / evaluation criteria:** Reproduce the competition metric and event-level submission format.
 
+## Visualized
+
+For three toy detector hits with coordinates `[[1, 0, 0], [2, 0, 0],
+[3, 0, 0]]`, a geometric candidate-edge rule may connect adjacent hits if
+their separation is below its chosen threshold. Those edges form a candidate
+path, not an assigned particle track: event context, detector geometry, and
+the competition scoring rule are still needed to resolve tracks.
+
 ## 1. Understand
 
 - Unknown: Assign detector hits to charged-particle tracks.

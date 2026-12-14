@@ -20,6 +20,14 @@ This dependency-free exercise implements planning and model-based Q-learning for
 small, finite Markov decision processes. It does not load a benchmark or claim
 real-world performance.
 
+## Visualized
+
+In the two-state model below, action `0` from `(0, 0)` reaches terminal `(0, 1)`
+with probability `1` and reward `1`. With discount `0.9` and terminal value
+`0`, one Bellman backup gives
+`Q((0,0),0) = 1 + 0.9 * 0 = 1`, so the state value is `1` and the policy picks
+that action. A longer nonterminal path would include discounted future value.
+
 ## Model contract
 
 - `states` is a non-empty list of unique hashable states (examples use `(row, column)`).

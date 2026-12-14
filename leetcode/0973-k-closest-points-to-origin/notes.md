@@ -19,6 +19,12 @@ without requiring a particular order among the selected points.
 - **Required result / objective:** Return the `k` points closest to `(0, 0)` by Euclidean distance.
 - **Constraints / evaluation criteria:** `1 <= k <= number of points`; points may be returned in any order.
 
+## Visualized
+
+For points `[[1, 3], [-2, 2]]`, their squared distances from the origin are
+`1² + 3² = 10` and `(-2)² + 2² = 8`. With `k = 1`, the closest point is
+`[-2, 2]`; comparing squared distances avoids computing square roots.
+
 ## 1. Understand
 
 - **Unknown:** The subset of `k` closest points.

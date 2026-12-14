@@ -19,6 +19,14 @@ A student uses a fixed-size state transition to explore the angular equations fo
 - **Required result / objective:** One updated four-component state.
 - **Constraints / evaluation criteria:** The model uses equal unit masses and lengths, with fixed gravity.
 
+## Visualized
+
+For state `(theta1, theta2, omega1, omega2) = (0, 0, 0, 0)`, both rods hang
+vertically at rest. The implemented equations give zero angular accelerations,
+so all four RK4 stage derivatives are zero and one step of any valid size
+returns the same state. This is the equilibrium check, not a claim about
+long-term energy conservation for moving states.
+
 ## 1. Understand
 
 - **Unknown:** The updated angles and angular velocities.

@@ -20,6 +20,14 @@ The module contains a scalar `tanh` recurrent step, a deterministic random
 forward pass, and a tiny next-token learner implemented with Python lists. No
 corpus or external model dependency is needed.
 
+## Visualized
+
+For the repeating token sequence `[0, 1]`, each token's next-token target is
+the following token, wrapping at the end: inputs `[0, 1]` have targets
+`[1, 0]`. The hidden state carries information from one input step to the next,
+and the training loss compares the model's softmax predictions with those
+targets. This tiny pattern does not demonstrate general language ability.
+
 ## Forward pass and training
 
 `rnn_step(token_vector, hidden, input_weights, recurrent_weights, bias)` computes

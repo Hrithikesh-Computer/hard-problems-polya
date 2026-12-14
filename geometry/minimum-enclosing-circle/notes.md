@@ -22,7 +22,7 @@ A radio operator needs one circular coverage area that contains every receiver l
 - Unknown: Smallest circle containing every point.
 - Given: A finite set of 2D points.
 - Constraint: Avoid O(n!); handle floating-point points and degeneracy.
-- Small example: Three points on a right triangle; answer has hypotenuse as diameter.
+- Small example: For `(0,0)`, `(4,0)`, `(0,3)`, the hypotenuse has length `5`, so the minimum circle is centered at its midpoint `(2, 1.5)` with radius `2.5`.
 - Edge cases: Collinear, duplicate, contained, one point.
 
 ## Plan

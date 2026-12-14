@@ -19,6 +19,14 @@ sum for each input position.
 - **Required result / objective:** Return `answer[i] = sum(|nums[i] - nums[j]|)` for every index `i`.
 - **Constraints / evaluation criteria:** The input is sorted, and a direct pairwise calculation is too slow for large arrays.
 
+## Visualized
+
+For `[2, 3, 5]`, the sums are:
+`answer[0] = |2-2| + |2-3| + |2-5| = 4`,
+`answer[1] = |3-2| + |3-3| + |3-5| = 3`, and
+`answer[2] = |5-2| + |5-3| + |5-5| = 5`.
+Thus the output is `[4, 3, 5]`.
+
 ## 1. Understand
 
 - **Unknown:** The sum of distances from each array element to all elements.

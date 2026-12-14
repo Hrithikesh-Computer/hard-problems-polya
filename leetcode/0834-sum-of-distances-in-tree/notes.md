@@ -19,6 +19,13 @@ paths to all other nodes.
 - **Required result / objective:** Return an array where each entry is the total distance from that node to all other nodes.
 - **Constraints / evaluation criteria:** The graph is connected and has `n - 1` edges; distances count edges on the unique path.
 
+## Visualized
+
+For edges `[[0,1], [0,2], [2,3]]`, node `0` has distances `1, 1, 2` to the
+other nodes, totaling `4`. Node `1` has distances `1, 2, 3`, totaling `6`;
+similarly, nodes `2` and `3` total `4` and `6`. The returned array is
+`[4, 6, 4, 6]`.
+
 ## 1. Understand
 
 - **Unknown:** The total distance cost for every possible tree-node location.

@@ -19,6 +19,13 @@ A mapping tool receives many boundary and interior landmarks and must draw the o
 - **Required result / objective:** The boundary vertices of the convex hull of all input points.
 - **Constraints / evaluation criteria:** Remove interior and duplicate points; preserve the required output format.
 
+## Visualized
+
+For points `(0,0), (2,0), (2,2), (0,2), (1,1)`, the boundary is the square
+`(0,0) → (2,0) → (2,2) → (0,2)`. The interior point `(1,1)` is not a hull
+vertex, and the duplicate of a corner, if present, would not add another
+boundary vertex.
+
 ## 1. Understand
 
 - **Unknown:** The boundary vertices of the convex hull of all input points.

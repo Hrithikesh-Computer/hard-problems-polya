@@ -19,6 +19,13 @@ a separate array for the merged result.
 - **Required result / objective:** Put all values into `nums1` in sorted order.
 - **Constraints / evaluation criteria:** `nums1` has capacity for `m + n` values; the merge must be done in-place.
 
+## Visualized
+
+Start with `nums1 = [1, 2, 3, 0, 0, 0]`, `m = 3`, and
+`nums2 = [2, 5, 6]`. Fill from the back: place `6`, then `5`, then compare
+`3` with `2` and place `3`; the remaining `2, 2, 1` fill the front. The final
+array is `[1, 2, 2, 3, 5, 6]`, with the initialized prefix preserved.
+
 ## 1. Understand
 
 - **Unknown:** The final merged array.

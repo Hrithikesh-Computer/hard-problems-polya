@@ -20,6 +20,12 @@ adjustments across all readings.
 - **Required result / objective:** Minimum moves to make every element equal; one move increments or decrements one element by 1.
 - **Constraints / evaluation criteria:** Values can be negative and may repeat; the chosen target is an integer.
 
+## Visualized
+
+For `[1, 2, 9]`, choose the median target `2`. The elements require
+`|1-2| = 1`, `|2-2| = 0`, and `|9-2| = 7` unit moves, for a total of `8`.
+Choosing a different target cannot reduce the sum of absolute deviations.
+
 ## 1. Understand
 
 - **Unknown:** The minimum number of moves.

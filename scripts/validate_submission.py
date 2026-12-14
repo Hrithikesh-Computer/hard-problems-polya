@@ -9,6 +9,8 @@ def validate_rows(path: str, expected_columns: list[str]) -> bool:
         if reader.fieldnames != expected_columns:
             raise ValueError(f"expected columns {expected_columns}, got {reader.fieldnames}")
         for row in reader:
+            if None in row:
+                raise ValueError("submission contains more values than columns")
             if any(value is None or value == "" for value in row.values()):
                 raise ValueError("submission contains an empty value")
     return True

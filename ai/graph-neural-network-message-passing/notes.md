@@ -20,6 +20,14 @@ The project shows one mean-aggregation update over a small graph and a
 permutation-invariant graph readout. Inputs are Python lists; no graph package
 or dataset is needed.
 
+## Visualized
+
+With features `[[1, 0], [0, 1]]`, directed neighbors `[[1], [0]]`, and the
+default self weight `0.5`, the two updated vectors are
+`0.5*[1, 0] + 0.5*[0, 1] = [0.5, 0.5]` and
+`0.5*[0, 1] + 0.5*[1, 0] = [0.5, 0.5]`. Their component-wise mean readout is
+`[0.5, 0.5]`. With no listed neighbors, a node keeps its original vector.
+
 ## Semantics
 
 `graph_message_passing(features, adjacency, self_weight=0.5)` blends each

@@ -19,6 +19,12 @@ there.
 - **Required result / objective:** Return the total movement cost for every possible destination box.
 - **Constraints / evaluation criteria:** Moving one ball by one box costs one operation; compute all destinations efficiently.
 
+## Visualized
+
+For `boxes = "110"`, there is one ball in box `0` and one in box `1`.
+Moving both to box `0` costs `0 + 1 = 1`; to box `1` costs `1 + 0 = 1`;
+to box `2` costs `2 + 1 = 3`. The result is `[1, 1, 3]`.
+
 ## 1. Understand
 
 - **Unknown:** The sum of distances from all ball positions to each box index.

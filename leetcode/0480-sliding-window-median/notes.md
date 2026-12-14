@@ -19,6 +19,12 @@ the median of the current window.
 - **Required result / objective:** Return the median for each contiguous window of length `k`.
 - **Constraints / evaluation criteria:** Each step inserts one value and removes another; duplicate values must be handled correctly.
 
+## Visualized
+
+For `nums = [1, 3, -1, -3, 5, 3, 6, 7]` and window size `3`, the windows are
+`[1,3,-1]`, `[3,-1,-3]`, `[-1,-3,5]`, `[-3,5,3]`, `[5,3,6]`, and `[3,6,7]`.
+Their medians are `[1, -1, -1, 3, 5, 6]`, respectively.
+
 ## 1. Understand
 
 - **Unknown:** The sequence of window medians.

@@ -17,6 +17,14 @@ An engineer must deploy a model on a device with a strict latency or compute bud
 - **Required result / objective:** Select an architecture under an accuracy/computation tradeoff.
 - **Constraints / evaluation criteria:** Penalize latency/parameters and avoid comparing architectures with different training budgets.
 
+## Visualized
+
+Suppose two candidates are trained for the same budget: A has validation
+accuracy `0.90` and latency `8 ms`; B has accuracy `0.92` and latency `15 ms`.
+Under a `10 ms` limit, A is feasible and B is not, despite B's higher accuracy.
+If the limit were `20 ms`, neither candidate dominates the other on accuracy
+and latency alone, so the tradeoff or explicit search score must decide.
+
 ## Understand
 
 - Unknown: Select an architecture under an accuracy/computation tradeoff.

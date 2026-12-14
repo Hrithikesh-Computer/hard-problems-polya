@@ -19,6 +19,14 @@ An engineer constructs the standard tridiagonal matrix for a one-dimensional Dir
 - **Required result / objective:** A fixed-count Jacobi iterate and its residual norm.
 - **Constraints / evaluation criteria:** The caller controls iteration count; the helper does not test convergence or include grid-spacing scaling.
 
+## Visualized
+
+For two unknowns, the unscaled Poisson matrix is `A = [[2, -1], [-1, 2]]`.
+With right-hand side `[1, 1]` and old iterate `[0, 0]`, one simultaneous
+Jacobi update gives `x₁ = (1 + 0)/2 = 0.5` and `x₂ = (1 + 0)/2 = 0.5`.
+The new vector is `[0.5, 0.5]`; its residual is
+`A*x - rhs = [-0.5, -0.5]`, with Euclidean norm `sqrt(0.5)`.
+
 ## 1. Understand
 
 - Unknown: A Jacobi iterate approximating the solution of a finite-difference Poisson system.

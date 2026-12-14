@@ -20,6 +20,14 @@ This project provides small, model-independent data checks. It does not train a
 classifier, discover arbitrary triggers, or establish that a dataset is
 poisoned.
 
+## Visualized
+
+Consider feature vectors `[[0, 0], [0.1, 0], [0, 0.1], [5, 5]]` with labels
+`[0, 1, 1, 0]`. The two nearby points around the origin share label `1`, making
+that small cluster a candidate for review under a repeated label-associated
+cluster heuristic. It is only an alert: legitimate examples can cluster too,
+and these values alone do not prove poisoning or identify a trigger.
+
 ## Helpers
 
 `suspicious_label_clusters(features, labels, epsilon=1e-9)` groups rows by

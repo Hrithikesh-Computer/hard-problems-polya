@@ -17,6 +17,14 @@ A research group wants to compare several neural architectures without changing 
 - **Required result / objective:** Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.
 - **Constraints / evaluation criteria:** The module tests local PyTorch tensor/model behavior only; model, dataset, optimizer, device, and benchmark targets are explicitly documented in the project scope.
 
+## Visualized
+
+For a batch of `8` grayscale `28 × 28` images, a flattened MLP input has shape
+`(8, 784)`, while a convolutional model receives `(8, 1, 28, 28)` in
+batch-channel-height-width order. Keeping the same batch and train/validation
+split while changing the model makes this a more controlled comparison; it
+does not imply either architecture will score better.
+
 ## Understand
 
 - Unknown: Train and compare MLP, CNN, RNN, and transformer components with one reproducible harness.

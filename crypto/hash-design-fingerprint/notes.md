@@ -17,6 +17,13 @@ A storage service uses short fingerprints to quickly compare many records. Befor
 - **Required result / objective:** An approximate collision probability under independent uniform outputs.
 - **Constraints / evaluation criteria:** This is a birthday approximation, not a hash function or adversarial collision guarantee.
 
+## Visualized
+
+With `n = 3` objects and `M = 10` possible fingerprints, the birthday
+approximation gives `1 - exp(-3*2/(2*10)) = 1 - exp(-0.3) ≈ 0.259`.
+This is an approximate chance of at least one collision under independent
+uniform outputs, not the exact probability or a security guarantee.
+
 ## Understand
 
 - Unknown: The approximate collision risk for the selected count and output size.

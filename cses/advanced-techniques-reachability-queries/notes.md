@@ -19,6 +19,13 @@ A build system stores directed dependencies between tasks. Before scheduling wor
 - **Required result / objective:** Whether node b is reachable from node a for each query.
 - **Constraints / evaluation criteria:** Answer all queries efficiently, including repeated reachability checks.
 
+## Visualized
+
+For directed edges `1 → 2` and `2 → 3`, query `(1,3)` returns yes because the
+path `1 → 2 → 3` exists. Query `(3,1)` returns no because the edges are
+directed, and query `(2,2)` is reachable by a zero-edge path. These are
+reachability checks, not shortest-path queries.
+
 ## 1. Understand
 
 - **Unknown:** Whether node b is reachable from node a for each query.

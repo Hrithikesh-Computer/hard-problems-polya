@@ -6,6 +6,14 @@ The helpers explain a scalar prediction for a short feature vector, using
 explicit perturbations and exact coalition enumeration. No model or dataset is
 bundled; pass a deterministic callable `predict(list[float]) -> float`.
 
+## Visualized
+
+For `predict([a, b]) = 2a + b`, sample `[3, 1]`, and baseline `[0, 0]`, the
+prediction changes from `0` to `7`. The exact Shapley attributions are `6` for
+the first feature and `1` for the second, summing to that difference. If a
+one-feature explanation keeps only the first feature, it omits attribution
+`1`; this local accounting does not make the feature causal.
+
 ## Use-Case Story
 
 A model reviewer wants to explain one model decision to a user with a short,

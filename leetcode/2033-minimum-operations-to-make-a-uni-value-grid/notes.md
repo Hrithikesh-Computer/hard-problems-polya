@@ -20,6 +20,13 @@ impossible.
 - **Required result / objective:** Minimum operations to make all values equal, or `-1` if impossible.
 - **Constraints / evaluation criteria:** One operation adds or subtracts exactly `x` from one cell.
 
+## Visualized
+
+For grid `[[2,4],[6,8]]` and step `x = 2`, every value has the same remainder
+modulo `2`, so a common target is possible. Choosing target `4` takes
+`1 + 0 + 1 + 2 = 4` operations. The two middle values are `4` and `6`, and
+either target gives the same minimum total of `4`.
+
 ## 1. Understand
 
 - **Unknown:** The minimum number of operations or impossibility.

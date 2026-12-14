@@ -6,8 +6,8 @@ def suspicious_label_clusters(
 ) -> list[tuple[tuple[float, ...], int]]:
     if len(features) != len(labels):
         raise ValueError("features and labels must have equal length")
-    if epsilon <= 0:
-        raise ValueError("epsilon must be positive")
+    if not math.isfinite(epsilon) or epsilon <= 0:
+        raise ValueError("epsilon must be finite and positive")
     if features and any(len(feature) != len(features[0]) for feature in features):
         raise ValueError("all feature rows must have the same dimension")
     if any(not math.isfinite(value) for feature in features for value in feature):
@@ -32,10 +32,14 @@ def remove_near_cluster(
 ) -> tuple[list[list[float]], list[int]]:
     if len(features) != len(labels):
         raise ValueError("features and labels must have equal length")
-    if radius < 0:
-        raise ValueError("radius must be non-negative")
+    if not math.isfinite(radius) or radius < 0:
+        raise ValueError("radius must be finite and non-negative")
     if any(len(feature) != len(centre) for feature in features):
         raise ValueError("centre and feature dimensions must match")
+    if any(not math.isfinite(value) for feature in features for value in feature) or any(
+        not math.isfinite(value) for value in centre
+    ):
+        raise ValueError("features and centre must contain only finite values")
     kept_features = []
     kept_labels = []
     for feature, label in zip(features, labels):

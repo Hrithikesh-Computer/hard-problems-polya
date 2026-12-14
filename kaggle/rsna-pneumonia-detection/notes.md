@@ -17,6 +17,15 @@ A radiology team wants to prioritize chest images that may contain lung opacitie
 - **Required result / objective:** Detect lung-opacities and output localization boxes in chest radiographs.
 - **Constraints / evaluation criteria:** Relevant model or validation rule: patient-level/subject-level splits. Confirm exact source limits and evaluation criteria before implementation.
 
+## Visualized
+
+Imagine two radiograph studies from patient `P1` and one from patient `P2`.
+Assigning `P1`'s studies to the training fold means neither should appear in
+validation; otherwise the model could benefit from patient-specific similarity.
+For a hypothetical predicted box, localization is a separate check from the
+patient-level split. This illustrates validation grouping, not a medical
+finding or model result.
+
 ## Understand
 
 - Unknown: Detect lung-opacities and output localization boxes in chest radiographs.

@@ -25,7 +25,7 @@ A survey team has scattered points marking equipment around a site and wants the
 - **Given / data:** A set of integer planar points.
 - **Condition / constraints:** Handle duplicates and collinear boundary points according to the target problem.
 - **In my own words:** Build lower and upper hull chains using exact orientations.
-- **Small example worked by hand:**
+- **Small example worked by hand:** For `(0,0), (2,0), (2,2), (0,2), (1,1)`, the hull is the four square corners in counterclockwise order; `(1,1)` is interior and is omitted.
 - **Edge cases:** Coincident points, collinear points, one/two points.
 
 ## 2. Plan

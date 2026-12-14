@@ -19,6 +19,13 @@ minimizes the total weighted adjustment cost.
 - **Required result / objective:** Minimize `sum(cost[i] * |nums[i] - target|)` over integer targets.
 - **Constraints / evaluation criteria:** Each element has a different positive weight; values can be large, so use a sufficiently wide sum type.
 
+## Visualized
+
+For `nums = [1,3,5]` and `cost = [1,2,1]`, target `3` costs
+`1*|1-3| + 2*|3-3| + 1*|5-3| = 2 + 0 + 2 = 4`. The cumulative weight on each
+side of `3` is at most half the total weight, so `3` is a weighted median and
+minimizes the cost.
+
 ## 1. Understand
 
 - **Unknown:** The target value with minimum total weighted adjustment cost.

@@ -17,6 +17,14 @@ A campaign team can offer a discount to only some customers. They want to target
 - **Required result / objective:** Predict individual treatment effect, not raw outcome.
 - **Constraints / evaluation criteria:** Relevant model or validation rule: Never expose treatment assignment or post-treatment variables to a naively trained outcome model. Confirm exact source limits and evaluation criteria before implementation.
 
+## Visualized
+
+In a randomized toy sample, suppose the treated group's mean outcome is `0.6`
+and the control group's is `0.4`. The difference in these group averages is
+`0.2`, an estimate of the average treatment effect under the design; it does
+not reveal any one person's counterfactual effect. A targeting model must use
+pre-treatment covariates and be evaluated on held-out randomized data.
+
 ## Understand
 
 - Target: Predict individual treatment effect, not raw outcome.

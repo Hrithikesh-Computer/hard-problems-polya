@@ -19,6 +19,18 @@ cells at equal distance does not matter.
 - **Required result / objective:** Return all cell coordinates in nondecreasing Manhattan-distance order.
 - **Constraints / evaluation criteria:** Every grid cell must appear once; cells tied in distance may appear in any order.
 
+## Visualized
+
+For a `2 × 3` grid centered at `(0,1)`, Manhattan distances are:
+
+```text
+1 0 1
+2 1 2
+```
+
+One valid order is `[(0,1), (0,0), (0,2), (1,1), (1,0), (1,2)]`; the cells
+appear once, with distances `0, 1, 1, 1, 2, 2`.
+
 ## 1. Understand
 
 - **Unknown:** An ordering of all grid coordinates.

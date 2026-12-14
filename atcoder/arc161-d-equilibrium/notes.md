@@ -19,6 +19,13 @@ A network designer wants a graph whose overall edge density does not hide an une
 - **Required result / objective:** Whether a simple graph with `N` vertices and `D*N` edges can satisfy strict density bounds for every nonempty proper vertex subset.
 - **Constraints / evaluation criteria:** For every induced subset `X`, `E(X)/|X| < D`; whole density is exactly `D`.
 
+## Visualized
+
+For `N = 3`, `D = 1`, use the triangle on vertices `{0,1,2}`. It has
+`D*N = 3` edges, so its whole density is `3/3 = 1`. Any proper two-vertex
+subset contains at most one edge, giving density at most `1/2 < 1`; a
+one-vertex subset has density `0`. This illustrates the strict subset bound.
+
 ## 1. Understand
 
 - **Unknown:** Whether a simple graph with `N` vertices and `D*N` edges can satisfy strict density bounds for every nonempty proper vertex subset.

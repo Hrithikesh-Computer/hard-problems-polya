@@ -19,6 +19,14 @@ A retailer must plan inventory for thousands of products across stores before th
 - **Required result / objective:** Hierarchical retail sales forecasts for the required horizon.
 - **Constraints / evaluation criteria:** Metric, public/private split, submission format, and leakage rules must match the competition.
 
+## Visualized
+
+For one hypothetical daily series with recent sales `[4, 7, 5, 6, 8, 3, 9]`,
+a weekly seasonal-naive forecast repeats that last seven-day pattern for the
+next week: `[4, 7, 5, 6, 8, 3, 9]`. This supplies a simple baseline for one
+series; a full competition solution must also handle all required series,
+hierarchy, calendar split, metric, and submission format.
+
 ## 1. Understand
 
 - **Unknown:** Hierarchical retail sales forecasts for the required horizon.

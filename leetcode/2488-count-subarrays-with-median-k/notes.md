@@ -19,6 +19,13 @@ and only its median determines whether it is counted.
 - **Required result / objective:** Count subarrays whose median is `k`.
 - **Constraints / evaluation criteria:** Values are distinct; the subarray must contain `k` for `k` to be its median.
 
+## Visualized
+
+For permutation `[3,2,1,4,5]` with `k = 4`, the subarrays `[4]` and
+`[1,4,5]` have median `4`. Extending left to include `2` gives `[2,1,4,5]`,
+whose two middle values are `2` and `4` and whose median is `3`, not `4`.
+Thus the count for this input is `2`.
+
 ## 1. Understand
 
 - **Unknown:** The number of valid subarrays.

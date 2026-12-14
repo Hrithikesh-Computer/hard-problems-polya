@@ -20,6 +20,13 @@ the aisle.
 - **Required result / objective:** Assign every robot to a factory and minimize the sum of absolute travel distances.
 - **Constraints / evaluation criteria:** Each factory serves at most its capacity; total capacity is sufficient for all robots.
 
+## Visualized
+
+Let robots be at `[0,4]` and factories be `[[1,1],[5,1]]`, where each pair is
+`[position, capacity]`. Assign robot `0` to factory `1` and robot `4` to
+factory `5`; each travels distance `1`, for total distance `2`, within both
+capacities.
+
 ## 1. Understand
 
 - **Unknown:** The minimum total assignment distance.

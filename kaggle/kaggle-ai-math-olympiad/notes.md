@@ -17,6 +17,14 @@ A competition system receives a mathematical problem and must return an answer t
 - **Required result / objective:** Generate correct mathematical proofs or final answers under strict response verification.
 - **Constraints / evaluation criteria:** distinguish plausible generated text from formally or numerically verified answers.
 
+## Visualized
+
+For the toy equation `2x + 3 = 11`, a candidate answer `x = 4` can be checked
+by substitution: `2(4) + 3 = 11`, so it satisfies the equation. A fluent
+explanation without a valid substitution or proof would not pass this check;
+the example illustrates answer verification, not the competition's full
+problem-solving task.
+
 ## Understand
 
 - Unknown: Generate correct mathematical proofs or final answers under strict response verification.

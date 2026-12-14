@@ -19,6 +19,13 @@ request, so the dispatcher chooses the nearest eligible one.
 - **Required result / objective:** Return the index of the closest eligible point, or `-1` if none exists.
 - **Constraints / evaluation criteria:** A point is eligible when its x-coordinate or y-coordinate matches the reference; distance is Manhattan distance.
 
+## Visualized
+
+For reference `(3,4)` and candidates `[[1,2], [3,1], [2,4], [2,3]]`,
+`[1,2]` is ineligible, `[3,1]` is eligible at distance `3`, `[2,4]` is
+eligible at distance `1`, and `[2,3]` is ineligible. The nearest eligible
+candidate is at index `2`.
+
 ## 1. Understand
 
 - **Unknown:** The index of the nearest eligible point.

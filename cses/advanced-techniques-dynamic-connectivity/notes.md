@@ -19,6 +19,13 @@ A communications network gains and loses links over time, and an operator asks w
 - **Required result / objective:** Answer whether two vertices are connected after every edge update.
 - **Constraints / evaluation criteria:** Process updates and queries in one timeline.
 
+## Visualized
+
+Start with vertices `{1,2,3}` and edge `{1,2}`. A query asking whether `1`
+and `2` are connected returns yes. After deleting `{1,2}`, the same query
+returns no; vertex `3` remains isolated throughout. The answer depends on the
+graph state at each point in the update timeline.
+
 ## 1. Understand
 
 - Unknown: Answer whether two vertices are connected after every edge update.

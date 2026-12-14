@@ -19,6 +19,13 @@ find the shortest total time.
 - **Required result / objective:** Minimum time to visit the points in order.
 - **Constraints / evaluation criteria:** In one second, each coordinate can change by at most one unit.
 
+## Visualized
+
+From `(1,1)` to `(3,4)`, both coordinates can move together for `2` seconds,
+then the remaining vertical distance takes `1` second; the segment costs
+`max(|3-1|, |4-1|) = 3`. From `(3,4)` to `(-1,0)` costs
+`max(4,4) = 4`, so the ordered route takes `7` seconds total.
+
 ## 1. Understand
 
 - **Unknown:** The total number of seconds.

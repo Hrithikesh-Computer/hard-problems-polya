@@ -25,7 +25,7 @@ An online shop periodically lowers prices across a range of products. Customers 
 - Given / data: $n$ initial prices, $q$ updates or purchase operations.
 - Conditions / constraints: Range updates use minimum; purchase queries consume money left-to-right.
 - In my own words: Maintain prices with lazy range changes and greedily buy products while enough money remains.
-- Small example: `[10, 9, 8]`, update all to `7`, then buy with `30` -> `3`.
+- Small example: `[10, 9, 8]`, apply `chmin(7)` to all three prices to get `[7,7,7]`; a purchase starting at the first item with budget `30` buys all three for `21`, leaving `9`.
 - Edge cases: Empty input, no money, all equal prices, updates that do not reduce a range.
 
 ## 2. Plan

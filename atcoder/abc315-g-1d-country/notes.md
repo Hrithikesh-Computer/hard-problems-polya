@@ -19,6 +19,13 @@ A planner has three bounded integer choices, each contributing a fixed multiple 
 - **Required result / objective:** Number of integer triples `(i,j,k)` with `1 <= i,j,k <= N` satisfying `A*i+B*j+C*k=X`.
 - **Constraints / evaluation criteria:** `N <= 1e6`, coefficients up to `1e9`, `X <= 3e15`; direct triples do not fit.
 
+## Visualized
+
+Take `N = 3`, `(A,B,C) = (1,2,3)`, and `X = 6`. Since each index is at least
+`1`, the smallest possible sum is `1 + 2 + 3 = 6`, attained by exactly
+`(i,j,k) = (1,1,1)`. Thus this instance has one valid triple; any index above
+`1` makes the sum larger.
+
 ## 1. Understand
 
 - **Unknown:** Number of integer triples `(i,j,k)` with `1 <= i,j,k <= N` satisfying `A*i+B*j+C*k=X`.

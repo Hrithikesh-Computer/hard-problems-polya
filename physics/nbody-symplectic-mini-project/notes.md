@@ -17,6 +17,13 @@ A learner advances point masses under softened pairwise gravity and checks actio
 - **Required result / objective:** Update positions and velocities in place by one time step.
 - **Constraints / evaluation criteria:** Two-dimensional point masses; softening modifies the force at short distances; collisions are not events.
 
+## Visualized
+
+With one mass at `(0, 0)`, velocity `(1, 0)`, and `dt = 0.5`, there are no
+pairwise forces, so acceleration is zero. Velocity Verlet therefore leaves
+velocity `(1, 0)` unchanged and drifts the position to `(0.5, 0)`. This isolated
+case checks the update convention without invoking softening or collisions.
+
 ## Understand
 
 - Unknown: Updated positions and velocities after a single step.

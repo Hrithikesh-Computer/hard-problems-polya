@@ -12,17 +12,14 @@ def hitting_probability(left: int, right: int, start: int, p_right: float) -> fl
         return 1.0
     if p_right == 1:
         return 0.0
-    if abs(p_right - 0.5) < 1e-12:
-        return (start - left) / (right - left)
-    r = (1.0 - p_right) / p_right
-    if r == 1.0:
-        return (start - left) / (right - left)
     n = right - left
     s = start - left
-    log_r = math.log(r) if math.isfinite(r) else math.inf
-    if r > 1.0:
-        return (1.0 - math.exp((s - n) * log_r)) / (1.0 - math.exp(-n * log_r))
-    return (math.exp(s * log_r) - math.exp(n * log_r)) / (1.0 - math.exp(n * log_r))
+    log_r = math.log1p(-p_right) - math.log(p_right)
+    if abs(log_r) * n < 1e-8:
+        return (start - left) / (right - left)
+    if log_r > 0.0:
+        return -math.expm1((s - n) * log_r) / -math.expm1(-n * log_r)
+    return math.exp(s * log_r) * -math.expm1((n - s) * log_r) / -math.expm1(n * log_r)
 
 
 def hitting_time(left: int, right: int, start: int, p_right: float) -> float:
@@ -36,15 +33,14 @@ def hitting_time(left: int, right: int, start: int, p_right: float) -> float:
         return float(right - start)
     n = right - left
     s = start - left
-    if abs(p_right - 0.5) < 1e-12:
+    log_r = math.log1p(-p_right) - math.log(p_right)
+    if abs(log_r) * n < 1e-8:
         return float(s * (n - s))
 
-    r = (1 - p_right) / p_right
-    log_r = math.log(r) if math.isfinite(r) else math.inf
-    if r > 1.0:
-        ratio = (math.exp(-n * log_r) - math.exp((s - n) * log_r)) / (math.exp(-n * log_r) - 1.0)
+    if log_r > 0.0:
+        ratio = math.exp((s - n) * log_r) * -math.expm1(-s * log_r) / -math.expm1(-n * log_r)
     else:
-        ratio = (1.0 - math.exp(s * log_r)) / (1.0 - math.exp(n * log_r))
+        ratio = math.expm1(s * log_r) / math.expm1(n * log_r)
     return (s - n * ratio) / (1.0 - 2.0 * p_right)
 
 
@@ -53,5 +49,5 @@ def _validate_walk(left: int, right: int, start: int, p_right: float) -> None:
         raise ValueError("left boundary must be less than right boundary")
     if not left <= start <= right:
         raise ValueError("start must lie between the absorbing boundaries")
-    if not 0 <= p_right <= 1:
-        raise ValueError("p_right must be between 0 and 1")
+    if not math.isfinite(p_right) or not 0 <= p_right <= 1:
+        raise ValueError("p_right must be finite and between 0 and 1")

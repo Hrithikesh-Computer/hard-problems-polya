@@ -17,6 +17,14 @@ A small controller must activate when exactly one of two binary sensors is on, b
 - **Required result / objective:** Learn a nonlinear decision boundary using only NumPy-style operations.
 - **Constraints / evaluation criteria:** Derive forward, loss, backpropagation, and gradient descent by hand.
 
+## Visualized
+
+The four XOR samples are `(0,0)→0`, `(0,1)→1`, `(1,0)→1`, and `(1,1)→0`.
+The positive examples lie on opposite corners, so one straight-line boundary
+cannot separate them from both negative corners. A hidden layer can form
+intermediate features (for example, detecting the two mixed-input cases) that
+the output layer combines into the XOR label.
+
 ## Understand
 
 - Unknown: Learn a nonlinear decision boundary using only NumPy-style operations.

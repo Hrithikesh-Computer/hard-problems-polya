@@ -20,6 +20,14 @@ This dependency-free exercise demonstrates additive Gaussian noise, denoising
 error, and an exact reverse chain when the 1D data distribution is known to be
 Gaussian. It is an analytic reference, not a trained neural diffusion model.
 
+## Visualized
+
+Let the data prior be `x ~ N(0, 1)` and the added noise standard deviation be
+`0.5`. For observation `y = 2`, the posterior-mean estimate is
+`(1 / (1 + 0.25)) * 2 = 1.6`: the noisy observation is shrunk toward the prior
+mean. This is a deterministic denoising estimate; it is not a learned model
+prediction.
+
 ## Helpers
 
 - `forward_noise(x, sigma, rng)` adds zero-mean Gaussian noise.

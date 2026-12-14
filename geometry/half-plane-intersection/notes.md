@@ -19,6 +19,13 @@ A robot must remain inside several directional safety boundaries, each described
 - **Required result / objective:** The convex polygon formed by intersecting directed half-planes.
 - **Constraints / evaluation criteria:** Preserve exactness or state a robust epsilon policy.
 
+## Visualized
+
+The four inequalities `-x <= 0`, `x <= 2`, `-y <= 0`, and `y <= 1` describe
+the rectangle `0 <= x <= 2`, `0 <= y <= 1`. Intersections of adjacent
+boundaries give vertices `(0,0)`, `(2,0)`, `(2,1)`, and `(0,1)`, all satisfying
+all four inequalities. Their convex hull is the feasible polygon.
+
 ## 1. Understand
 
 - Unknown: The convex polygon formed by intersecting directed half-planes.

@@ -1,6 +1,11 @@
 import math
 
 
+def _validate_binary(values: list[int], name: str) -> None:
+    if any(value not in (0, 1) for value in values):
+        raise ValueError(f"{name} must be binary")
+
+
 def calibration_error(labels: list[int], probabilities: list[float], bins: int = 10) -> float:
     if bins <= 0:
         raise ValueError("bins must be positive")
@@ -30,6 +35,8 @@ def calibration_error(labels: list[int], probabilities: list[float], bins: int =
 def true_positive_rate(labels: list[int], predictions: list[int]) -> float:
     if len(labels) != len(predictions):
         raise ValueError("labels and predictions must have equal length")
+    _validate_binary(labels, "labels")
+    _validate_binary(predictions, "predictions")
     positives = sum(label == 1 for label in labels)
     if positives == 0:
         return 0.0
@@ -39,6 +46,8 @@ def true_positive_rate(labels: list[int], predictions: list[int]) -> float:
 def demographic_parity(labels: list[int], predictions: list[int], groups: list[int]) -> dict[int, float]:
     if len(labels) != len(predictions) or len(labels) != len(groups):
         raise ValueError("labels, predictions, and groups must have equal length")
+    _validate_binary(labels, "labels")
+    _validate_binary(predictions, "predictions")
     unique = sorted(set(groups))
     return {
         group: sum(predictions[i] == 1 for i in range(len(groups)) if groups[i] == group)
@@ -50,6 +59,8 @@ def demographic_parity(labels: list[int], predictions: list[int], groups: list[i
 def equalized_opportunity(labels: list[int], predictions: list[int], groups: list[int]) -> dict[int, float]:
     if len(labels) != len(predictions) or len(labels) != len(groups):
         raise ValueError("labels, predictions, and groups must have equal length")
+    _validate_binary(labels, "labels")
+    _validate_binary(predictions, "predictions")
     unique = sorted(set(groups))
     result = {}
     for group in unique:

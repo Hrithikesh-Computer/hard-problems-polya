@@ -19,6 +19,12 @@ wants to minimize the sum of the distances to the assigned mailboxes.
 - **Required result / objective:** Minimum total distance from each house to one of `k` mailboxes.
 - **Constraints / evaluation criteria:** House positions may be unordered; `1 <= k <= number of houses`.
 
+## Visualized
+
+For houses `[1, 4, 8, 10, 20]` and `k = 3`, place mailboxes at `2`, `9`, and
+`20`, serving groups `[1,4]`, `[8,10]`, and `[20]`. Their total distance is
+`(|1-2|+|4-2|) + (|8-9|+|10-9|) + 0 = 3 + 2 + 0 = 5`.
+
 ## 1. Understand
 
 - **Unknown:** The minimum total distance.

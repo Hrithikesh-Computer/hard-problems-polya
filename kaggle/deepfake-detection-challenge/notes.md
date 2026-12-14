@@ -17,6 +17,14 @@ A media review team receives a video and needs a signal for whether it may have 
 - **Required result / objective:** Classify whether a video is real or synthetically manipulated.
 - **Constraints / evaluation criteria:** subject-level/grouped validation, temporal consistency, frame sampling, and compression robustness.
 
+## Visualized
+
+Suppose one video has sampled-frame manipulation scores `[0.2, 0.8, 0.6]`.
+Their mean is `0.533…`, one possible video-level aggregation for this toy
+example. The labels and evaluation are video-level, so frame predictions must
+be aggregated consistently; the mean alone neither proves manipulation nor
+addresses subject leakage.
+
 ## Understand
 
 - Unknown: Classify whether a video is real or synthetically manipulated.

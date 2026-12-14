@@ -19,6 +19,14 @@ Given a scattered set of generated points, a geometer looks for the largest conv
 - **Required result / objective:** Largest-area convex polygon with vertices from the point set and no other supplied points in its interior; other points may lie on the perimeter.
 - **Constraints / evaluation criteria:** Return the area to one decimal place. Use exact integer orientation and area predicates.
 
+## Visualized
+
+For the toy points `(0,0), (2,0), (2,2), (0,2), (1,1)`, the square has area
+`4` but is not empty because `(1,1)` is strictly inside it. The triangle with
+vertices `(0,0), (2,0), (0,2)` has area `2`; `(1,1)` lies on its boundary, which
+is allowed. This is a valid candidate, not necessarily the largest hole for
+arbitrary point sets.
+
 ## 1. Understand
 
 - Unknown: Maximum area of an empty convex polygon selected from 500 generated integer points.

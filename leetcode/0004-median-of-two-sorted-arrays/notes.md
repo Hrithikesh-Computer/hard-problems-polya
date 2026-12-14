@@ -23,6 +23,14 @@ find the middle measurement without storing a third, merged copy of all values.
 - **Required result / objective:** Return the median of all values in both arrays.
 - **Constraints / evaluation criteria:** The target time is `O(log(m + n))`; either input may be empty.
 
+## Visualized
+
+For `nums1 = [1, 3]` and `nums2 = [2]`, the merged order would be
+`[1, 2, 3]`, whose middle value is `2`. A binary-partition solution can put
+`1` on the left from the first array and `2` on the left from the second;
+the largest left value is `2` and the smallest right value is `3`. Since the
+combined length is odd, the median is the largest left value, `2`.
+
 ## 1. Understand
 
 ### What do we know?

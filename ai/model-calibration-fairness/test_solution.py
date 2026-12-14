@@ -26,3 +26,17 @@ def test_fairness_metrics_reject_malformed_inputs() -> None:
         module.true_positive_rate([0, 1], [1])
     with pytest.raises(ValueError):
         module.demographic_parity([0], [1, 0], [0])
+
+
+@pytest.mark.parametrize(
+    "metric",
+    [
+        lambda: module.true_positive_rate([2], [1]),
+        lambda: module.true_positive_rate([1], [2]),
+        lambda: module.demographic_parity([0], [2], [0]),
+        lambda: module.equalized_opportunity([2], [1], [0]),
+    ],
+)
+def test_fairness_metrics_reject_non_binary_values(metric) -> None:
+    with pytest.raises(ValueError):
+        metric()

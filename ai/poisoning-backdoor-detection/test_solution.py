@@ -30,3 +30,18 @@ def test_detector_validates_dimensions_and_radius() -> None:
             pass
         else:
             raise AssertionError("invalid input was accepted")
+
+
+def test_detector_rejects_non_finite_scale_and_geometry() -> None:
+    for operation in (
+        lambda: module.suspicious_label_clusters([[1.0], [1.0]], [0, 0], epsilon=float("inf")),
+        lambda: module.remove_near_cluster([[1.0]], [0], (float("nan"),), 0.1),
+        lambda: module.remove_near_cluster([[float("inf")]], [0], (1.0,), 0.1),
+        lambda: module.remove_near_cluster([[1.0]], [0], (1.0,), float("nan")),
+    ):
+        try:
+            operation()
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("non-finite input was accepted")

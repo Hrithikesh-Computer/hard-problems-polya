@@ -17,6 +17,14 @@ A sequence model is given a short list of token IDs and must reproduce it exactl
 - **Required result / objective:** Learn a neural sequence-to-sequence model that copies discrete tokens without access to a direct lookup table.
 - **Constraints / evaluation criteria:** Characterize length generalization, attention behavior, gradient stability, and overfitting.
 
+## Visualized
+
+For input token sequence `[2, 0, 3]`, the supervised copy target is also
+`[2, 0, 3]`. A sequence-to-sequence model succeeds on this example only if its
+predicted token at each output position matches the corresponding input token.
+Testing a longer sequence than those used in training is a separate
+length-generalization check, not implied by copying this short sample.
+
 ## 1. Understand
 
 - Unknown: Learn a neural sequence-to-sequence model that copies discrete tokens without access to a direct lookup table.

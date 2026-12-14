@@ -25,7 +25,7 @@ A number theorist compares Pell equations for nonsquare values of $D$ up to 1000
 - **Given / data:** D is a positive integer <= 1000 and is not a perfect square.
 - **Condition / constraints:** Find minimal positive solution in x for each D, then maximize x.
 - **In my own words:** Search Pell-equation solutions efficiently and compare their minimal x values.
-- **Small example worked by hand:** D = 2 gives x = 3, y = 2.
+- **Small example worked by hand:** For `D = 2`, `3² - 2·2² = 1`, so `(x,y) = (3,2)` is a solution; the continued-fraction convergents establish it as the minimal positive one.
 - **Edge cases:** Perfect square D has no positive Pell solution; y = 0 excluded.
 
 ## 2. Plan

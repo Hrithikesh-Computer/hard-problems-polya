@@ -23,6 +23,23 @@ The implementation should make output dimensions and edge behavior explicit.
 This project applies a filter and max pooling to small grayscale matrices using
 plain Python lists. No image dataset or neural-network framework is required.
 
+## Visualized
+
+For cross-correlation with kernel `[[1, 0], [0, -1]]` and no padding, the image
+`[[1, 2, 0], [3, 4, 1], [0, 2, 5]]` produces:
+
+```text
+top-left:  1*1 + 2*0 + 3*0 + 4*(-1) = -3
+top-right: 2*1 + 0*0 + 4*0 + 1*(-1) =  1
+bottom-left: 3*1 + 4*0 + 0*0 + 2*(-1) = 1
+bottom-right: 4*1 + 1*0 + 2*0 + 5*(-1) = -1
+
+feature map = [[-3, 1], [1, -1]]
+```
+
+With `max_pool(size=2, stride=2)`, that single valid window returns `1`.
+The kernel is used as written; it is not flipped.
+
 ## Operations
 
 `convolve2d(image, kernel, stride=1, padding=0)` computes the CNN convention of

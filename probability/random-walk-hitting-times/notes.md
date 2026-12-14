@@ -17,6 +17,13 @@ A particle moves randomly along a line until it reaches one of two absorbing bou
 - **Required result / objective:** Expected hitting time and probability of absorbing at each boundary.
 - **Constraints / evaluation criteria:** Integer boundaries with `left < right`, an inclusive starting state, and a fixed right-step probability in `[0,1]`.
 
+## Visualized
+
+For a fair walk between absorbing states `0` and `3`, starting at `1`, the
+probability of hitting `0` first is `(3-1)/3 = 2/3`. The expected time to hit
+either boundary is `1*(3-1) = 2` steps. These values include absorption at
+either endpoint; starting at an endpoint instead gives time zero.
+
 ## Understand
 
 - Unknown: Expected hitting time and probability of absorbing at each boundary.

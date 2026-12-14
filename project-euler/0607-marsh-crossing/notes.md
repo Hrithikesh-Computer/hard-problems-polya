@@ -19,6 +19,15 @@ A traveler must cross several strips of marsh, where walking speed changes from 
 - **Required result / objective:** Minimum travel time from A to B across five parallel marsh strips and the surrounding normal terrain; report ten decimal places.
 - **Constraints / evaluation criteria:** Speeds are 10, 9, 8, 7, 6, 5, and 10 leagues/day. The total endpoint displacement is 100 leagues due east and the marsh boundaries are diagonal.
 
+## Visualized
+
+For a tiny two-strip version with widths `w₁ = w₂ = 1`, speeds `v₁ = 1` and
+`v₂ = 2`, and total tangential displacement `S = 0`, the constraint forces
+`z₁ + z₂ = 0`. Symmetry of the widths and the strictly convex travel-time
+objective gives the optimum `z₁ = z₂ = 0`; travel time is
+`1/1 + 1/2 = 1.5` days. Different widths or speeds can make nonzero tangential
+segments faster, which is why the full problem optimizes the crossing points.
+
 ## 1. Understand
 
 - Unknown: Optimal crossing time through concentric parallel speed regions.

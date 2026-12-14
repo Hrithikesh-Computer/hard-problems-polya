@@ -19,6 +19,13 @@ A learner checks the Lorenz equations at equilibrium and advances a state with a
 - **Required result / objective:** The derivative at a state and one updated state.
 - **Constraints / evaluation criteria:** The caller supplies parameters and time step; this module does not choose accuracy tolerances.
 
+## Visualized
+
+At the origin `(x, y, z) = (0, 0, 0)`, the Lorenz derivatives are
+`sigma*(0-0) = 0`, `0*(rho-0)-0 = 0`, and `0*0-beta*0 = 0`.
+Thus the vector field is zero there, and an RK4 step leaves the state at the
+origin for any supplied parameters and step size.
+
 ## 1. Understand
 
 - Unknown: The vector field and one-step RK4 result.

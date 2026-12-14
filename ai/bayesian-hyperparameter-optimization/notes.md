@@ -17,6 +17,15 @@ A researcher has a limited compute budget and each model training run takes a lo
 - **Required result / objective:** Find hyperparameters with fewer evaluations than grid/random search.
 - **Constraints / evaluation criteria:** Balance exploration and exploitation; handle noisy and integer/categorical values.
 
+## Visualized
+
+Suppose the bounded search space is `x ∈ [-2, 2]`, and one evaluation is
+`f(x) = (x - 1)^2`. Evaluating `x = -1` gives loss `4`; evaluating `x = 0.5`
+gives `0.25`. A surrogate fit to these observations can favor a new trial near
+`x = 1`, while still using its acquisition rule to balance uncertainty against
+the current best loss. The example illustrates trial selection, not a guarantee
+that a noisy search finds the exact optimum.
+
 ## Understand
 
 - Unknown: Find hyperparameters with fewer evaluations than grid/random search.

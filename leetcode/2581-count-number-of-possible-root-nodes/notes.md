@@ -19,6 +19,13 @@ An investigator has a set of guesses about which way each tree edge points from 
 - **Required result / objective:** Number of nodes that can be the root while satisfying at least k guessed directed edges.
 - **Constraints / evaluation criteria:** Re-root the tree and update the guessed-edge count efficiently.
 
+## Visualized
+
+For edges `[[0,1],[1,2]]`, guesses `[[1,0],[1,2]]`, and threshold `k = 1`,
+rooting at `0` makes only `1 → 2` correct; rooting at `1` makes both guesses
+correct; rooting at `2` makes only `1 → 0` correct. All three roots meet the
+threshold, so the count is `3`.
+
 ## 1. Understand
 
 - Unknown: Number of nodes that can be the root while satisfying at least k guessed directed edges.

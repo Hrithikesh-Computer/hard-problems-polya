@@ -17,6 +17,14 @@ A moderation queue receives a large volume of comments and needs to flag several
 - **Required result / objective:** Predict multiple toxic-language labels for comments.
 - **Constraints / evaluation criteria:** Competition data, label schema, split, submission format, and metric are not bundled; inspect the official competition statement before any real submission.
 
+## Visualized
+
+For one hypothetical comment with three labels, the target could be
+`[1, 0, 1]`: the first and third labels apply simultaneously. A model might
+output scores `[0.8, 0.2, 0.6]`; each score is a separate label probability,
+not a single mutually exclusive class choice. Thresholding and evaluation
+must follow the actual label schema and competition rules.
+
 ## Understand
 
 - Unknown: Predict multiple toxic-language labels for comments.

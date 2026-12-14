@@ -17,6 +17,14 @@ Before trusting cross-validation, a competition participant trains a classifier 
 - **Required result / objective:** Which distribution shift features separate train from test.
 - **Constraints / evaluation criteria:** This is a synthetic distribution-shift exercise. It has no official metric or competition dataset until a concrete source is supplied.
 
+## Visualized
+
+Suppose a single covariate is `0` for every train row and `1` for every test
+row. A train-vs-test classifier using this covariate can separate the two sets
+perfectly, signaling a strong shift in this toy example. If both sets instead
+contain a similar mix of `0` and `1`, this feature alone may not separate them;
+neither result establishes whether a real validation split is representative.
+
 ## Understand
 
 - Unknown: Which distribution shift features separate train from test.

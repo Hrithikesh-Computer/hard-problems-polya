@@ -16,12 +16,18 @@ A delivery service is choosing one depot for customers at known map coordinates.
 ## Problem Statement
 
 - **Inputs / data:** Integer 2D customer positions.
-- **Required result / objective:** A point minimizing the sum of Euclidean distances to weighted customer coordinates.
+- **Required result / objective:** A point minimizing the sum of Euclidean distances to all customer positions.
 - **Constraints / evaluation criteria:** Return a centre within the required numerical tolerance.
+
+## Visualized
+
+With two customer locations `(0,0)` and `(2,0)`, the point `(1,0)` has total
+Euclidean distance `1 + 1 = 2`. Every point on the segment between them has
+the same total distance, so `(1,0)` is one of several optimal positions.
 
 ## 1. Understand
 
-- Unknown: A point minimizing the sum of Euclidean distances to weighted customer coordinates.
+- Unknown: A point minimizing the sum of Euclidean distances to all customer positions.
 - Given / data: Integer 2D customer positions.
 - Condition / constraints: Return a centre within the required numerical tolerance.
 - In my own words: Find a geometric median of a point set.
@@ -63,25 +69,6 @@ Optional detour after LeetCode 462: [LeetCode 1478: Allocate Mailboxes](https://
 
 The key transition is from LeetCode 296 through 973 to 1515: move from Manhattan distance, to Euclidean distance from a fixed point, to choosing the Euclidean centre itself. LeetCode 317 is a follow-up metric variant, not a step in the same algorithmic solution.
 
-### Additional Related Problems
-
-| Problem | New constraint or idea |
-|---|---|
-| [LeetCode 1685: Sum of Absolute Differences in a Sorted Array](https://leetcode.com/problems/sum-of-absolute-differences-in-a-sorted-array/) | Compute the sum of absolute distances at every sorted candidate using prefix sums. |
-| [LeetCode 2033: Minimum Operations to Make a Uni-Value Grid](https://leetcode.com/problems/minimum-operations-to-make-a-uni-value-grid/) | A step-size constraint restricts which targets are reachable; after checking feasibility, use a median of transformed values. |
-| [LeetCode 2448: Minimum Cost to Make Array Equal](https://leetcode.com/problems/minimum-cost-to-make-array-equal/) | Per-position costs act as weights, changing the ordinary median to a weighted median. |
-| [LeetCode 295: Find Median from Data Stream](https://leetcode.com/problems/find-median-from-data-stream/) | Maintain a median as values are inserted, typically with two heaps. |
-| [LeetCode 480: Sliding Window Median](https://leetcode.com/problems/sliding-window-median/) | Maintain a median while values both enter and leave a fixed-size window. |
-| [LeetCode 2488: Count Subarrays With Median K](https://leetcode.com/problems/count-subarrays-with-median-k/) | Count subarrays whose order statistic is a specified value, using transformed balances. |
-| [LeetCode 1030: Matrix Cells in Distance Order](https://leetcode.com/problems/matrix-cells-in-distance-order/) | Rank grid locations by Manhattan distance from a fixed centre. |
-| [LeetCode 1266: Minimum Time Visiting All Points](https://leetcode.com/problems/minimum-time-visiting-all-points/) | Compare geometric metrics; one move can change both coordinates, giving Chebyshev distance. |
-| [LeetCode 1779: Find Nearest Point That Has Same X or Y Coordinate](https://leetcode.com/problems/find-nearest-point-that-has-same-x-or-y-coordinate/) | Minimize Manhattan distance subject to a coordinate-matching eligibility rule. |
-| [LeetCode 1769: Minimum Number of Operations to Move All Balls to Each Box](https://leetcode.com/problems/minimum-number-of-operations-to-move-all-balls-to-each-box/) | Compute 1D distance sums for every destination using prefix counts. |
-| [LeetCode 2463: Minimum Total Distance Traveled](https://leetcode.com/problems/minimum-total-distance-traveled/) | Assign robots to capacity-limited factories while minimizing total 1D distance. |
-| [LeetCode 324: Wiggle Sort II](https://leetcode.com/problems/wiggle-sort-ii/) | Use median selection and partitioning to rearrange values around an order statistic. |
-| [LeetCode 834: Sum of Distances in Tree](https://leetcode.com/problems/sum-of-distances-in-tree/) | Use tree distance instead of geometric distance and compute costs for every possible centre by rerooting. |
-| [LeetCode 310: Minimum Height Trees](https://leetcode.com/problems/minimum-height-trees/) | Contrast minimizing the sum of distances with minimizing the maximum distance to a node. |
-
 ### Related Problems
 
 - [LeetCode 4: Median of Two Sorted Arrays](../0004-median-of-two-sorted-arrays/notes.md) — the order-statistic foundation for finding a 1D median.
@@ -118,7 +105,7 @@ The key transition is from LeetCode 296 through 973 to 1515: move from Manhattan
 ## 2b. Geometry / Physics Setup
 
 - Coordinate system: 2D Cartesian in problem units.
-- Model: Customers are fixed weighted (or unit-weight) points; centre is unconstrained.
+- Model: Customer locations are fixed, equally weighted points; the centre is unconstrained.
 - Degenerate cases: Coincident locations, collinear layouts.
 - Integer or floating point? Floating point; use 1e-7 tolerance and avoid ties at precision limits.
 - Checks: Translation/rotation invariance, symmetry, known small cases, convergence as step halves.

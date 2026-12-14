@@ -1,3 +1,5 @@
+import math
+
 import pytest
 
 from test_support import load_module
@@ -31,3 +33,18 @@ def test_absorbing_start_and_invalid_walks() -> None:
         solution.hitting_time(0, 4, 5, 0.5)
     with pytest.raises(ValueError):
         solution.hitting_probability(0, 4, 2, 1.1)
+    with pytest.raises(ValueError):
+        solution.hitting_time(0, 4, 2, float("nan"))
+
+
+def test_nearly_symmetric_walk_scales_with_boundary_distance() -> None:
+    right = 10**14
+    start = right // 2
+    probability_right = 0.5000000000001
+    log_ratio = math.log1p(-probability_right) - math.log(probability_right)
+
+    expected_left_probability = math.exp(start * log_ratio) / (1 + math.exp(start * log_ratio))
+    assert solution.hitting_probability(0, right, start, probability_right) == pytest.approx(
+        expected_left_probability, rel=1e-7
+    )
+    assert solution.hitting_time(0, right, start, probability_right) == pytest.approx(2.4992e26, rel=1e-4)

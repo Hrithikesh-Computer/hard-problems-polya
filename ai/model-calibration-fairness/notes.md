@@ -17,6 +17,16 @@ A team uses risk scores to decide which cases deserve human review. They need a 
 - **Required result / objective:** Detect miscalibration and disparate error across groups.
 - **Constraints / evaluation criteria:** Report calibration, equalized opportunity, demographic parity, and uncertainty; avoid claiming fairness from one metric alone.
 
+## Visualized
+
+Suppose four people each receive score `0.8`, and three have label `1`. For this
+small score group, the observed positive fraction is `3/4 = 0.75`, close to
+but not exactly the predicted probability. If group A has 2 true positives
+among 4 actual positives, its true-positive rate is `0.5`; group B's rate must
+be calculated from its own positive-label denominator. Calibration and these
+group error rates answer different questions, and this tiny sample is too small
+to support a fairness conclusion.
+
 ## Understand
 
 - Unknown: Detect miscalibration and disparate error across groups.

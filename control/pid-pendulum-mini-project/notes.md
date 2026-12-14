@@ -17,6 +17,13 @@ A learner checks PID force saturation and the response of a toy scalar angle mod
 - **Required result / objective:** A list of simulated angle, angular velocity, and clamped force values.
 - **Constraints / evaluation criteria:** The implemented model uses acceleration `force - theta`, not cart/pendulum rigid-body dynamics.
 
+## Visualized
+
+Start at `theta = 0`, angular velocity `0`, with any finite controller gains
+and positive time step. The error is zero, so the PID output is zero and
+clamping leaves the force at zero. The modeled acceleration `force - theta` is
+also zero, so the simulated state remains at rest for this step.
+
 ## Understand
 
 - Unknown: The simulated sequence of angle, angular velocity, and controller force.

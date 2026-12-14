@@ -19,6 +19,12 @@ measurement arrives rather than sort the entire history for every report.
 - **Required result / objective:** Support adding a number and querying the current median.
 - **Constraints / evaluation criteria:** The values arrive online; queries must not require sorting the full stream each time.
 
+## Visualized
+
+Insert `1`: the stream is `[1]`, so the median is `1`. Insert `2`: the middle
+two values are `1` and `2`, so the median is `1.5`. Insert `3`: the middle
+value is `2`. The query is based on the values seen so far, not future inputs.
+
 ## 1. Understand
 
 - **Unknown:** The middle value, or average of the two middle values, after each insertion.

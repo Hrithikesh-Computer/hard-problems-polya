@@ -19,6 +19,12 @@ every score.
 - **Required result / objective:** Return the `k`th largest value.
 - **Constraints / evaluation criteria:** The array is unsorted; `k` is between 1 and the array length.
 
+## Visualized
+
+For `nums = [3, 2, 1, 5, 6, 4]` and `k = 2`, sorting in descending order gives
+`[6, 5, 4, 3, 2, 1]`; the second entry is `5`. A selection algorithm can find
+that partition value without fully sorting the array.
+
 ## 1. Understand
 
 - **Unknown:** The value at rank `k` in descending order.
