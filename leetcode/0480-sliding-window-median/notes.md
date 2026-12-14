@@ -19,6 +19,59 @@ the median of the current window.
 - **Required result / objective:** Return the median for each contiguous window of length `k`.
 - **Constraints / evaluation criteria:** Each step inserts one value and removes another; duplicate values must be handled correctly.
 
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 3, -1, -3, 5, 3, 6, 7], k = 3
+Output: [1, -1, -1, 3, 5, 6]
+```
+
+The median of each odd-sized window is its middle sorted value:
+
+```text
+[1, 3, -1]  -> [-1, 1, 3]  -> 1
+[3, -1, -3] -> [-3, -1, 3] -> -1
+[-1, -3, 5] -> [-3, -1, 5] -> -1
+[-3, 5, 3]  -> [-3, 3, 5]  -> 3
+[5, 3, 6]   -> [3, 5, 6]   -> 5
+[3, 6, 7]   -> [3, 6, 7]   -> 6
+```
+
+### Example 2
+
+```text
+Input:  nums = [1, 2, 3, 4], k = 4
+Output: [2.5]
+```
+
+This is the only window, and its sorted values are `[1, 2, 3, 4]`. The median
+is the average of the two middle values:
+
+```text
+(2 + 3) / 2 = 2.5
+```
+
+For an even-sized window, only the two middle values matter.
+
+### Example 3
+
+```text
+Input:  nums = [1, 2, 2, 3], k = 3
+Output: [2, 2]
+```
+
+The two windows are:
+
+```text
+[1, 2, 2] -> [1, 2, 2] -> median 2
+[2, 2, 3] -> [2, 2, 3] -> median 2
+```
+
+Duplicate values are separate window entries. They must not be removed in pairs
+during heap maintenance merely because their values are equal.
+
 ## Visualized
 
 For `nums = [1, 3, -1, -3, 5, 3, 6, 7]` and window size `3`, the windows are

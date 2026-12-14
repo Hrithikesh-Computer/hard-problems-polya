@@ -19,6 +19,72 @@ without requiring a particular order among the selected points.
 - **Required result / objective:** Return the `k` points closest to `(0, 0)` by Euclidean distance.
 - **Constraints / evaluation criteria:** `1 <= k <= number of points`; points may be returned in any order.
 
+## Examples
+
+### Example 1
+
+```text
+Input:  points = [[1,3],[3,3],[5,-1],[-2,4]], k = 3
+Output: [[1,3],[3,3],[-2,4]]
+```
+
+The squared distances are:
+
+```text
+[1,3]  -> 1 + 9 = 10
+[3,3]  -> 9 + 9 = 18
+[5,-1] -> 25 + 1 = 26
+[-2,4] -> 4 + 16 = 20
+```
+
+The three smallest are `10`, `18`, and `20`, corresponding to
+`[1,3]`, `[-2,4]`, and `[3,3]` in any order.
+
+### Example 2
+
+```text
+Input:  points = [[1,3],[-2,2],[2,-2]], k = 2
+Output: [[-2,2],[2,-2]]
+```
+
+The squared distances are `10`, `8`, and `8`. The first point is farthest,
+while `[-2,2]` and `[2,-2]` tie for the closest:
+
+```text
+10 -> [1,3]
+8  -> [-2,2]
+8  -> [2,-2]
+```
+
+Either order of the tied points is valid.
+
+### Example 3
+
+```text
+Input:  points = [[0,0],[1,-1],[2,2],[0,3]], k = 1
+Output: [[0,0]]
+```
+
+The squared distances are `0`, `2`, `8`, and `9`. The point at the origin has
+distance zero and must be the closest point.
+
+### Example 4
+
+```text
+Input:  points = [[3,1],[-1,3]], k = 2
+Output: [[3,1],[-1,3]]
+```
+
+Both squared distances are `10`:
+
+```text
+[3,1]  -> 9 + 1 = 10
+[-1,3] -> 1 + 9 = 10
+```
+
+Because `k` equals the number of points, both points are returned. Their tie
+may be reported in either order.
+
 ## Visualized
 
 For points `[[1, 3], [-2, 2]]`, their squared distances from the origin are

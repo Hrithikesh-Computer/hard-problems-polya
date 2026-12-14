@@ -20,6 +20,50 @@ adjustments across all readings.
 - **Required result / objective:** Minimum moves to make every element equal; one move increments or decrements one element by 1.
 - **Constraints / evaluation criteria:** Values can be negative and may repeat; the chosen target is an integer.
 
+## Examples
+
+### Example 1
+
+```text
+Input:  nums = [1, 2, 3]
+Output: 2
+```
+
+Sorting gives `[1, 2, 3]`. Choose `2`, the median:
+
+```text
+|1 - 2| + |2 - 2| + |3 - 2| = 1 + 0 + 1 = 2
+```
+
+No other target has a smaller total, so the minimum is `2`.
+
+### Example 2
+
+```text
+Input:  nums = [1, 10, 2, 9]
+Output: 16
+```
+
+Sorting gives `[1, 2, 9, 10]`. With an even number of elements, both `2` and
+`9` are medians and either produces the minimum cost:
+
+```text
+|1 - 2| + |2 - 2| + |9 - 2| + |10 - 2| = 16
+|1 - 9| + |2 - 9| + |9 - 9| + |10 - 9| = 16
+```
+
+Every integer target between `2` and `9`, inclusive, has the same minimum cost
+of `16`.
+
+### Example 3
+
+```text
+Input:  nums = [4, 4, 4, 4]
+Output: 0
+```
+
+All values are already equal, so no increments or decrements are needed.
+
 ## Visualized
 
 For `[1, 2, 9]`, choose the median target `2`. The elements require
