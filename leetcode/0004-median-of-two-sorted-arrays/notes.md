@@ -5,19 +5,16 @@
 - Date started: | Date solved: | Total time:
 - Hint ladder level reached (0–4):
 
-## Introduction
+## Overview
 
-Find the middle value(s) of the merged order without fully merging the arrays.
+**Problem:** Find the middle value(s) of two sorted arrays without fully
+merging them.
 
-## Use-Case Story
+**Use case:** An analytics service needs the median of two sorted measurement
+streams without merging the full streams.
 
-An analytics service receives two already-sorted streams of measurements and needs their combined median for a dashboard. The streams are too large to merge just to find the middle value.
-
-## Problem Statement
-
-- **Inputs / data:** Two individually sorted arrays, `nums1` and `nums2`.
-- **Required result / objective:** The median of the combined sorted values.
-- **Constraints / evaluation criteria:** Both arrays are sorted and at least one is non-empty; target `O(log(m+n))` time.
+**Inputs and constraints:** Sorted arrays `nums1` and `nums2`; at least one is
+non-empty. Target time: `O(log(m + n))`.
 
 ## 1. Understand
 
@@ -31,7 +28,7 @@ An analytics service receives two already-sorted streams of measurements and nee
 In plain language: **Find the middle position(s) of the merged order without
 actually merging the arrays.**
 
-### 1. One sorted array + one number
+### Exploration 1: one sorted array + one number
 
 Fix `A = [1, 3, 5, 7, 9]`. Each row inserts one number `x` into the merged
 order.
@@ -55,10 +52,11 @@ order.
 - The median comes from the middle pair for a combined size of `6`.
 - For `x = 0` through `3`, the middle pair is `3` and `5`, so the median is
   `4`. For `x = 9` or `10`, the middle pair is `7` and `9`, so it is `8`.
+- For `x = 7` or `8`, the middle pair is `5` and `7`, so the median is `6`.
 - The median stays constant across ranges of `x`; it jumps only when `x`
   changes which of the middle positions it occupies.
 
-### 2. One sorted array + an array of size 2, 3, 4, ...
+### Exploration 2: one sorted array + a second array of size 2, 3, 4, ...
 
 Keep `A = [1, 3, 5, 7, 9]` fixed and grow the second sorted array.
 
@@ -95,58 +93,69 @@ special-casing the individual array lengths.
 
 ### 3. From merging to binary search
 
-Let `m = len(nums1)` and `n = len(nums2)`. Before searching, swap the arrays if
-needed so `m <= n`.
+Swap the inputs if needed so `nums1` is shorter, then let
+`m = len(nums1)` and `n = len(nums2)` (`m <= n`).
 
-1. **Start with the direct method.** Merge both arrays, then take the middle
-   value (or average the two middle values). This is easy to understand, but
-   takes `O(m + n)` time.
-2. **Notice what the median asks for.** We do not need the whole merged order;
-   we only need to know which values are on each side of its middle.
-3. **Split both arrays at the same time.** If the left side needs
-   `L = (m + n + 1) // 2` values, choose `i` values from `nums1` and
-   `j = L - i` values from `nums2`. The left side now has exactly `L` values.
-4. **Check only the cut edges.** Since each input is sorted, the largest
-   values on the left are `left1` and `left2`; the smallest values on the right
-   are `right1` and `right2`. The split is valid precisely when:
+**Start simple:** merge the arrays and take the middle value(s), which costs
+`O(m + n)`. To do better, notice that we do not need the whole merged order.
+We only need a cut that puts the correct number of values on the left.
 
-   ```text
-   left1 <= right2
-   left2 <= right1
-   ```
+The left side needs `L` values. Choose `i` from `nums1`; then `j` is forced:
 
-5. **Use the direction of a bad split.**
-   - If `left1 > right2`, too many values came from `nums1`: move its cut left.
-   - If `left2 > right1`, too few values came from `nums1`: move its cut right.
+```text
+L = (m + n + 1) // 2
+j = L - i
+```
 
-   As `i` moves right, `left1` can only increase while `right2` can only
-   decrease, so `left1 <= right2` changes from true to false at most once.
-   Meanwhile, `left2` can only decrease while `right1` can only increase, so
-   `left2 <= right1` changes from false to true at most once. Thus cuts that
-   are too far left come before valid cuts, and cuts that are too far right
-   come after them. Each comparison lets us discard half the remaining
-   positions.
+The search variable is the **count `i`**, not the median value. Fixing `L`
+forces `j`, turning two cut positions into one search.
 
-6. **Binary-search the cut, not the median value.** Search `i` from `0` to
-   `m`, after making `nums1` the shorter input. This both minimizes the number
-   of candidate cuts and keeps the complementary cut `j` within `nums2`.
-   The search takes `O(log(min(m, n)))` time.
+Because both inputs are sorted, only the four values beside the cuts matter.
+The cut boundaries look like this:
 
-This reasoning turns the original “merge and pick” method into “find the
-correct split, then read the middle from its edges.”
+```text
+nums1: [... left1 | right1 ...]
+nums2: [... left2 | right2 ...]
+```
 
-#### The cut rule
+The split is valid when both cross-boundary checks hold:
 
-For each candidate `i` in the shorter array, set
-`j = (m + n + 1) // 2 - i`. The cut is valid when
-`left1 <= right2` and `left2 <= right1`.
+```text
+left1 <= right2
+left2 <= right1
+```
 
-The left partition size is fixed by the combined length:
+These local checks certify the whole split; ordering within each array already
+holds. Once the cut is valid, the median comes from its edges:
 
-| Combined size | Left partition size | Odd or even result |
+| Combined size | Left partition size | Median |
 |---:|---:|---|
 | `2k + 1` | `k + 1` | `max(left1, left2)` |
 | `2k` | `k` | `(max(left1, left2) + min(right1, right2)) / 2` |
+
+#### Core idea: binary-search the cut, not the median
+
+##### Why binary search fits
+
+Binary search needs more than a yes/no check: a failed check must tell us which
+direction can still contain a valid answer. Here, sortedness gives that
+direction:
+
+| Cut position | What fails | Meaning | Move |
+|---|---|---|---|
+| Too far left | `left2 > right1` | Too few values from `nums1` are on the left | Move `i` right |
+| Valid | `left1 <= right2` and `left2 <= right1` | Both sides are correctly ordered | Stop |
+| Too far right | `left1 > right2` | Too many values from `nums1` are on the left | Move `i` left |
+
+As `i` increases, `left1` rises and `right2` falls. Once a cut is too far
+right, every larger cut is too far right too. Likewise, once a cut is too far
+left, every smaller cut is too far left. So the cuts are ordered:
+**too far left → valid (possibly a range) → too far right**. That is the
+monotonic pattern that lets us test the midpoint and discard half the options.
+
+Search `i` from `0` to `m`, giving `O(log(min(m, n)))` time. Keeping `nums1`
+shorter ensures `j` stays within `nums2`. At an array edge, use `-inf` or
+`+inf` for the missing boundary value; the same checks still work.
 
 ### 4. Small cases as a checklist
 
@@ -258,7 +267,24 @@ median is `5`. No full merge is needed.
 - **Boundary sentinels:** Use infinities for missing partition values rather than fixed-magnitude integers, so valid inputs are not mistaken for sentinels.
 - **Why it is correct:** A valid partition puts the left half of the combined sorted order on the left of both cut points. Binary search moves the cut in the shorter array until the two cross-boundary inequalities hold; the median is the greatest left value, or the average of that and the least right value.
 - **Alternative solutions:**
-- **Key insight in ONE sentence:**
+- **Key insight in ONE sentence:** Binary-search the partition index in the
+  shorter array: sortedness tells us which way a bad cut must move, and the
+  median comes from the values at the cut edges.
 - **What blocked me:**
-- **Where else can this idea be used?** (link `patterns/`)
+- **Where else can this idea be used?** Partition-based selection, such as
+  finding the `k`th value across two sorted arrays; more broadly, binary
+  search over a parameter with a monotonic feasibility check, such as capacity
+  or threshold problems.
 - **Re-solve dates:** +1 week / +1 month / +3 months
+
+## Related Problems
+
+- [LeetCode 88: Merge Sorted Array](../0088-merge-sorted-array/notes.md) — a linear-time merge provides the direct baseline before avoiding the full merge.
+- [LeetCode 215: Kth Largest Element in an Array](../0215-kth-largest-element-in-an-array/notes.md) — general order-statistic selection; the median is a special rank.
+- [LeetCode 295: Find Median from Data Stream](../0295-find-median-from-data-stream/notes.md) — maintains the middle order statistic as values arrive.
+- [LeetCode 480: Sliding Window Median](../0480-sliding-window-median/notes.md) — maintains medians while values enter and leave a window.
+- [LeetCode 2488: Count Subarrays With Median K](../2488-count-subarrays-with-median-k/notes.md) — counts subarrays satisfying a median condition.
+- [LeetCode 462: Minimum Moves to Equal Array Elements II](../0462-minimum-moves-to-equal-array-elements-ii/notes.md) — a median minimizes total absolute distance in 1D.
+- [LeetCode 296: Best Meeting Point](../0296-best-meeting-point/notes.md) — extends the 1D median idea to 2D Manhattan distance.
+- [LeetCode 1478: Allocate Mailboxes](../1478-allocate-mailboxes/notes.md) — uses median-based costs for multiple 1D service centres.
+- [LeetCode 1515: Best Position for a Service Centre](../1515-best-position-for-a-service-centre/notes.md) — contrasts the ordinary median with the 2D Euclidean geometric median.

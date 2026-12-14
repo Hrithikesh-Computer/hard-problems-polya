@@ -1,0 +1,40 @@
+# K Closest Points to Origin
+
+- Platform / link: [LeetCode 973](https://leetcode.com/problems/k-closest-points-to-origin/)
+- Difficulty (site rating): Medium
+
+## Introduction
+
+Select the points with the smallest straight-line distances to a fixed location, the origin.
+
+## Problem Statement
+
+- **Inputs / data:** 2D points and an integer `k`.
+- **Required result / objective:** Return the `k` points closest to `(0, 0)` by Euclidean distance.
+- **Constraints / evaluation criteria:** `1 <= k <= number of points`; points may be returned in any order.
+
+## 1. Understand
+
+- **Unknown:** The subset of `k` closest points.
+- **Given / data:** Coordinates of points and a fixed reference point.
+- **Condition / constraints:** Compare squared distances `x*x + y*y`; square roots are unnecessary for ranking.
+- **In my own words:** Rank points by distance to a centre whose location is already fixed.
+- **Edge cases:** `k = 1`, `k` equals the point count, ties in distance, points at the origin.
+
+## 2. Plan
+
+- **Brute force:** Compute distances, sort all points, and take the first `k`.
+- **Key insight:** This is a fixed-centre selection problem, unlike finding a centre that minimizes total distance.
+
+## 3. Carry Out
+
+- Use sorting as a baseline, or use a heap/quickselect when only the closest `k` are needed.
+- Compare this fixed-origin objective with the unknown-centre objective in LeetCode 1515.
+
+## Related Problems
+
+- [LeetCode 296: Best Meeting Point](../0296-best-meeting-point/notes.md) — minimizes Manhattan distances to a chosen meeting location.
+- [LeetCode 1030: Matrix Cells in Distance Order](../1030-matrix-cells-in-distance-order/notes.md) — ranks points by Manhattan distance to a fixed centre.
+- [LeetCode 1266: Minimum Time Visiting All Points](../1266-minimum-time-visiting-all-points/notes.md) — uses Chebyshev rather than Euclidean distance.
+- [LeetCode 1515: Best Position for a Service Centre](../1515-best-position-for-a-service-centre/notes.md) — the centre itself is unknown and minimizes a sum of Euclidean distances.
+- [LeetCode 317: Shortest Distance from All Buildings](../0317-shortest-distance-from-all-buildings/notes.md) — uses shortest-path distance in a grid rather than straight-line distance.

@@ -1,0 +1,38 @@
+# Minimum Time Visiting All Points
+
+- Platform / link: [LeetCode 1266](https://leetcode.com/problems/minimum-time-visiting-all-points/)
+- Difficulty (site rating): Easy
+
+## Introduction
+
+Visit a sequence of 2D points as quickly as possible when each second permits a horizontal, vertical, or diagonal unit move.
+
+## Problem Statement
+
+- **Inputs / data:** An ordered list of integer points in a 2D plane.
+- **Required result / objective:** Minimum time to visit the points in order.
+- **Constraints / evaluation criteria:** In one second, each coordinate can change by at most one unit.
+
+## 1. Understand
+
+- **Unknown:** The total number of seconds.
+- **Given / data:** Consecutive target points and allowed eight-direction movement.
+- **Condition / constraints:** A diagonal move changes both coordinates at once.
+- **In my own words:** Sum the minimum travel time between consecutive points.
+- **Edge cases:** Identical consecutive points, horizontal/vertical segments, equal coordinate differences.
+
+## 2. Plan
+
+- **Brute force:** Simulate moves between each pair of points.
+- **Key insight:** Between two points, the minimum time is `max(|dx|, |dy|)`, the Chebyshev distance.
+
+## 3. Carry Out
+
+- For each consecutive pair, compute the maximum of the absolute x and y differences.
+- Sum these times.
+
+## Related Problems
+
+- [LeetCode 296: Best Meeting Point](../0296-best-meeting-point/notes.md) — uses Manhattan distance for one meeting location.
+- [LeetCode 973: K Closest Points to Origin](../0973-k-closest-points-to-origin/notes.md) — ranks points by Euclidean distance.
+- [LeetCode 1515: Best Position for a Service Centre](../1515-best-position-for-a-service-centre/notes.md) — minimizes a sum of Euclidean distances.
