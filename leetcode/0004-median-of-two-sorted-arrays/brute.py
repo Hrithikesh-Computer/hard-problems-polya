@@ -1,5 +1,11 @@
 def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:
     """Return the median using a straightforward merge for stress testing."""
+    if not nums1 and not nums2:
+        raise ValueError("the median of two empty arrays is undefined")
+    if any(nums1[index] > nums1[index + 1] for index in range(len(nums1) - 1)):
+        raise ValueError("nums1 must be sorted in non-decreasing order")
+    if any(nums2[index] > nums2[index + 1] for index in range(len(nums2) - 1)):
+        raise ValueError("nums2 must be sorted in non-decreasing order")
     merged: list[int] = []
     i = j = 0
     while i < len(nums1) and j < len(nums2):
@@ -14,4 +20,4 @@ def find_median_sorted_arrays(nums1: list[int], nums2: list[int]) -> float:
     n = len(merged)
     if n % 2:
         return float(merged[n // 2])
-    return (merged[n // 2 - 1] + merged[n // 2]) / 2.0
+    return merged[n // 2 - 1] / 2.0 + merged[n // 2] / 2.0

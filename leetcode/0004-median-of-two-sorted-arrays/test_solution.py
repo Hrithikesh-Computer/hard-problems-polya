@@ -39,3 +39,25 @@ def test_median_matches_merge_reference_on_seeded_sorted_arrays() -> None:
             right.append(0)
 
         assert solution.find_median_sorted_arrays(left, right) == brute.find_median_sorted_arrays(left, right)
+
+
+def test_median_rejects_invalid_contracts() -> None:
+    with pytest.raises(ValueError, match="empty arrays"):
+        solution.find_median_sorted_arrays([], [])
+    with pytest.raises(ValueError, match="sorted"):
+        solution.find_median_sorted_arrays([2, 1], [3])
+    with pytest.raises(ValueError, match="empty arrays"):
+        brute.find_median_sorted_arrays([], [])
+    with pytest.raises(ValueError, match="sorted"):
+        brute.find_median_sorted_arrays([1, 3], [4, 2])
+
+
+def test_partition_trace_reports_the_valid_cut_and_direction() -> None:
+    trace = solution.trace_median_sorted_arrays([1, 2, 3, 10], [4, 5, 6, 7, 8])
+
+    assert trace[0]["i"] == 2
+    assert trace[0]["j"] == 3
+    assert trace[0]["valid"] is False
+    assert trace[0]["direction"] == "right"
+    assert trace[-1]["valid"] is True
+    assert trace[-1]["direction"] == "stop"

@@ -303,3 +303,16 @@ median is `5`. No full merge is needed.
 - [LeetCode 296: Best Meeting Point](../0296-best-meeting-point/notes.md) — extends the 1D median idea to 2D Manhattan distance.
 - [LeetCode 1478: Allocate Mailboxes](../1478-allocate-mailboxes/notes.md) — uses median-based costs for multiple 1D service centres.
 - [LeetCode 1515: Best Position for a Service Centre](../1515-best-position-for-a-service-centre/notes.md) — contrasts the ordinary median with the 2D Euclidean geometric median.
+
+## Variant Companion
+
+The detailed variant studies live in the standalone Pólya-style project
+[Median Variants Through Pólya's Method](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya).
+
+This page keeps the main problem framework and canonical solution. The companion
+repository provides `trace_median_sorted_arrays(nums1, nums2)` for inspecting
+partition decisions, plus partition, merge, rank, access-model, data-quality,
+weighted, dynamic, and approximation variants. Both implementations share the
+same public contracts: at least one array must be non-empty, both arrays must
+be non-decreasing, duplicates count separately, and even medians use the
+overflow-safe arithmetic mean of the two central values.
