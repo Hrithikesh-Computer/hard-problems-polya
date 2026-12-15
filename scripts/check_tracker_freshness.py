@@ -1,4 +1,4 @@
-import re
+import csv
 from datetime import date, timedelta
 from pathlib import Path
 from typing import TypedDict
@@ -12,36 +12,43 @@ class ReviewItem(TypedDict):
 
 
 def check_tracker(path: str, today: date) -> list[str]:
-    """Return implemented tracker rows whose re-solve date is already past."""
+    """Return attempted or completed tracker rows whose review date has passed."""
     text = Path(path).read_text(encoding="utf-8")
     stale: list[str] = []
 
     for line in text.splitlines():
-        if "| Implemented |" not in line:
+        if not line.strip().startswith("|"):
             continue
-        match = re.search(r"\| (\d{4}-\d{2}-\d{2}) \| Implemented \|", line)
-        if match:
-            review_date = date.fromisoformat(match.group(1))
-            if review_date < today:
-                stale.append(line)
+        values = [cell.strip() for cell in next(csv.reader([line.strip().strip("|")], delimiter="|"))]
+        if len(values) != 10 or values[0] == "#":
+            continue
+        review_value, status = values[8], values[9].casefold()
+        if status not in {"attempted", "solved", "re-solved"} or not review_value:
+            continue
+        review_date = date.fromisoformat(review_value)
+        if review_date < today:
+            stale.append(line)
 
     return stale
 
 
 def review_queue(path: str, today: date, within_days: int = 7) -> list[ReviewItem]:
-    """Return implemented tracker rows due in the next bounded date window."""
+    """Return attempted or completed tracker rows due in a bounded date window."""
     if isinstance(within_days, bool) or not isinstance(within_days, int) or within_days < 0:
         raise ValueError("within_days must be a non-negative integer")
 
     deadline = today + timedelta(days=within_days)
     queue: list[ReviewItem] = []
     for line in Path(path).read_text(encoding="utf-8").splitlines():
-        if "| Implemented |" not in line:
+        if not line.strip().startswith("|"):
             continue
-        match = re.search(r"\| (\d{4}-\d{2}-\d{2}) \| Implemented \|", line)
-        if not match:
+        values = [cell.strip() for cell in next(csv.reader([line.strip().strip("|")], delimiter="|"))]
+        if len(values) != 10 or values[0] == "#":
             continue
-        review_date = date.fromisoformat(match.group(1))
+        review_value, status = values[8], values[9].casefold()
+        if status not in {"attempted", "solved", "re-solved"} or not review_value:
+            continue
+        review_date = date.fromisoformat(review_value)
         if today <= review_date <= deadline:
             queue.append({"review_date": review_date, "row": line})
     return sorted(queue, key=lambda item: item["review_date"])
@@ -52,7 +59,7 @@ if __name__ == "__main__":
     stale_rows = check_tracker("tracker.md", today)
     upcoming = review_queue("tracker.md", today)
     if stale_rows:
-        print("Stale implemented rows:")
+        print("Overdue problem reviews:")
         print("\n".join(stale_rows))
     if upcoming:
         print("Reviews due within 7 days:")

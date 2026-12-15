@@ -5,10 +5,11 @@ import pytest
 from scripts.check_tracker_freshness import check_tracker, review_queue
 
 
-def test_check_tracker_reports_past_implemented_reviews(tmp_path) -> None:
+def test_check_tracker_reports_past_attempted_reviews(tmp_path) -> None:
     tracker = tmp_path / "tracker.md"
     tracker.write_text(
-        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Implemented |\n"
+        "| # | Platform | Problem | Rating | Tags | Started | Last worked | Hint level | Next review | Status |\n"
+        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Attempted |\n"
         "| 2 | LeetCode | B | Hard | dp | 2026-01-01 |  | 0 |  | Planned |\n",
         encoding="utf-8",
     )
@@ -22,7 +23,8 @@ def test_check_tracker_reports_past_implemented_reviews(tmp_path) -> None:
 def test_check_tracker_accepts_future_review_dates(tmp_path) -> None:
     tracker = tmp_path / "tracker.md"
     tracker.write_text(
-        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-11 | Implemented |\n",
+        "| # | Platform | Problem | Rating | Tags | Started | Last worked | Hint level | Next review | Status |\n"
+        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-11 | Attempted |\n",
         encoding="utf-8",
     )
 
@@ -32,9 +34,10 @@ def test_check_tracker_accepts_future_review_dates(tmp_path) -> None:
 def test_review_queue_includes_only_reviews_in_window(tmp_path) -> None:
     tracker = tmp_path / "tracker.md"
     tracker.write_text(
-        "| 1 | LeetCode | Due soon | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-12 | Implemented |\n"
-        "| 2 | LeetCode | Too late | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-20 | Implemented |\n"
-        "| 3 | LeetCode | Past due | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Implemented |\n",
+        "| # | Platform | Problem | Rating | Tags | Started | Last worked | Hint level | Next review | Status |\n"
+        "| 1 | LeetCode | Due soon | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-12 | Attempted |\n"
+        "| 2 | LeetCode | Too late | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-20 | Solved |\n"
+        "| 3 | LeetCode | Past due | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Re-solved |\n",
         encoding="utf-8",
     )
 

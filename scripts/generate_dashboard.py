@@ -13,11 +13,13 @@ COLUMNS = (
     "Rating",
     "Tags",
     "Started",
-    "Solved",
+    "Last worked",
     "Hint level",
     "Next review",
     "Status",
 )
+CORE_PLATFORMS = {"atcoder", "codeforces", "cses", "kattis", "leetcode", "project euler"}
+STATUS_VALUES = {"attempted", "solved", "re-solved"}
 
 
 def parse_tracker(tracker_text: str) -> list[dict[str, str]]:
@@ -32,46 +34,60 @@ def parse_tracker(tracker_text: str) -> list[dict[str, str]]:
             continue
         if len(values) != len(COLUMNS):
             raise ValueError(f"Tracker row has {len(values)} cells; expected {len(COLUMNS)}: {line}")
-        rows.append(dict(zip(COLUMNS, values, strict=True)))
+        row = dict(zip(COLUMNS, values, strict=True))
+        if row["Status"].casefold() not in STATUS_VALUES:
+            raise ValueError(f"Unknown tracker status {row['Status']!r}: {line}")
+        rows.append(row)
     return rows
 
 
 def render_dashboard(tracker_text: str) -> str:
-    """Render the README progress dashboard for tracker rows."""
+    """Render separate core algorithm and side-project progress tables."""
     rows = parse_tracker(tracker_text)
-    platforms: dict[str, list[dict[str, str]]] = defaultdict(list)
+    core_platforms: dict[str, list[dict[str, str]]] = defaultdict(list)
+    side_platforms: dict[str, list[dict[str, str]]] = defaultdict(list)
     for row in rows:
-        platforms[row["Platform"]].append(row)
+        destination = core_platforms if row["Platform"].casefold() in CORE_PLATFORMS else side_platforms
+        destination[row["Platform"]].append(row)
 
     def attempted(row: dict[str, str]) -> bool:
-        status = row["Status"].casefold()
-        return bool(row["Solved"] and row["Solved"] not in {"—", "-"}) or status in {
-            "attempted",
-            "implemented",
-            "solved",
-        }
+        return row["Status"].casefold() in {"attempted", "solved", "re-solved"}
 
     def solved(row: dict[str, str]) -> bool:
-        return row["Status"].casefold() in {"verified", "verified solved", "solved"}
+        return row["Status"].casefold() in {"solved", "re-solved"}
 
-    attempted_total = sum(attempted(row) for row in rows)
-    solved_total = sum(solved(row) for row in rows)
+    def re_solved(row: dict[str, str]) -> bool:
+        return row["Status"].casefold() == "re-solved"
+
+    def render_table(platforms: dict[str, list[dict[str, str]]]) -> list[str]:
+        output = ["| Platform | Tracked | Attempted | Solved | Re-solved |", "|---|---:|---:|---:|---:|"]
+        for platform, platform_rows in sorted(platforms.items(), key=lambda item: item[0].casefold()):
+            output.append(
+                f"| {platform} | {len(platform_rows)} | "
+                f"{sum(attempted(row) for row in platform_rows)} | "
+                f"{sum(solved(row) for row in platform_rows)} | "
+                f"{sum(re_solved(row) for row in platform_rows)} |"
+            )
+        return output
+
+    core_rows = [row for platform_rows in core_platforms.values() for row in platform_rows]
     output = [
         "<!-- Generated from tracker.md by scripts/generate_dashboard.py. -->",
-        f"**Tracked:** {len(rows)} | **Attempted:** {attempted_total} | **Verified solved:** {solved_total}",
+        f"**Algorithmic problems — tracked:** {len(core_rows)} | "
+        f"**Attempted:** {sum(attempted(row) for row in core_rows)} | "
+        f"**Solved:** {sum(solved(row) for row in core_rows)} | "
+        f"**Re-solved:** {sum(re_solved(row) for row in core_rows)}",
         "",
-        "Attempted includes solved problems.",
+        "Only LeetCode, Codeforces, AtCoder, CSES, Kattis, and Project Euler are included above.",
         "",
-        "| Platform | Tracked | Attempted | Solved | Completion |",
-        "|---|---:|---:|---:|---:|",
+        *render_table(core_platforms),
+        "",
+        "### Side projects",
+        "",
+        "These tracks are tracked separately and excluded from algorithmic-problem totals.",
+        "",
+        *render_table(side_platforms),
     ]
-    for platform, platform_rows in sorted(platforms.items(), key=lambda item: item[0].casefold()):
-        platform_attempted = sum(attempted(row) for row in platform_rows)
-        platform_solved = sum(solved(row) for row in platform_rows)
-        completion = round(100 * platform_solved / len(platform_rows)) if platform_rows else 0
-        output.append(
-            f"| {platform} | {len(platform_rows)} | {platform_attempted} | {platform_solved} | {completion}% |"
-        )
     return "\n".join(output)
 
 

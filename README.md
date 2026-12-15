@@ -16,17 +16,20 @@ A practice repository applying George Pólya's *How to Solve It* to difficult al
 
 ## Definition of solved
 
-A problem is `Verified` only after all of the following:
+Mark a problem `Solved` only when all four conditions hold:
 
-1. The core solution is implemented independently, with no copied editorial or untested pasted code.
-2. The public contract is documented, including input bounds and output convention.
-3. Deterministic edge cases and randomized differential or stress tests pass where applicable.
-4. A one-week independent re-solve succeeds without reading the solution or notes.
-5. The work is recorded in `tracker.md` and reviewed with a key insight and missed assumption.
+1. `notes.md` is complete through Phase 4 and records the key insight in one sentence.
+2. `brute.py` exists and a randomized stress test against it passes.
+3. The notes contain a correctness argument.
+4. The solution is independently re-solved without notes at least one week later.
 
-`Implemented` is not a solved claim. It means code exists and the verification backlog remains open.
+Use `Attempted` until all four conditions are evidenced. Use `Re-solved` after
+the one-week solve has been followed by a later scheduled independent re-solve.
+The tracker records evidence; code existing by itself is not a solved claim.
 
-> Ratings change over time and differ by site. Check the current rating before adding a problem to `tracker.md`. Problem numbers below are starting points to verify, not guarantees.
+> Ratings change over time and differ by site. Verify the current platform
+> rating before adding a problem to `tracker.md`; candidate lists are historical,
+> not guarantees.
 
 ## 1. What Counts as Difficult
 
@@ -38,9 +41,9 @@ A problem is `Verified` only after all of the following:
 | Codeforces | Problem rating **1900+** |
 | AtCoder | ABC problems F/G, ARC B and above |
 | CSES | Advanced Techniques and later sections |
-| Kaggle | Featured / Research competitions with large leaderboards; not Getting Started |
-| Geometry / physics | Requires exact predicates, sweep lines, or numerical methods with error analysis (see section 6.7). |
 
+AI, control, crypto, Kaggle, geometry, physics, and probability are auxiliary
+tracks and are not included in the hard-algorithm criteria or headline totals.
 ## 2. Pólya's Four Phases
 
 | Phase | Question | Write down |
@@ -81,6 +84,9 @@ hard-problems-polya/
 ├── README.md
 ├── TEMPLATE.md
 ├── tracker.md
+├── problem-lists.md
+├── retrospective.md
+├── tests/
 ├── patterns/
 │   ├── binary-search-on-answer.md
 │   ├── dp-intervals.md
@@ -123,105 +129,21 @@ Name problem folders `<number>-<slug>`.
 
 Copy [`TEMPLATE.md`](TEMPLATE.md) into a problem folder as `notes.md`. Every note should include a plain-language introduction, a concrete use-case story, and a problem statement listing inputs, the required result, and verified constraints or evaluation criteria. For geometry and physics problems, include the setup block from that template between Phase 2 and Phase 3.
 
-## 6. Curated Problem Lists
+## 6. Candidate lists and queue
 
-Work through each list in order. Verify current ratings and record status in `tracker.md`.
-
-### 6.1 LeetCode (Hard)
-
-**Arrays, strings, hashing, windows:** 41 First Missing Positive; 42 Trapping Rain Water; 76 Minimum Window Substring; 239 Sliding Window Maximum; 149 Max Points on a Line.
-
-**Binary search and divide and conquer:** 4 Median of Two Sorted Arrays; 410 Split Array Largest Sum; 315 Count of Smaller Numbers After Self; 493 Reverse Pairs; 327 Count of Range Sum.
-
-**Stacks, heaps, design:** 84 Largest Rectangle in Histogram; 85 Maximal Rectangle; 218 The Skyline Problem; 295 Find Median from Data Stream; 23 Merge k Sorted Lists; 25 Reverse Nodes in k-Group; 460 LFU Cache.
-
-**Dynamic programming:** 10 Regular Expression Matching; 44 Wildcard Matching; 32 Longest Valid Parentheses; 132 Palindrome Partitioning II; 174 Dungeon Game; 188 Best Time to Buy and Sell Stock IV; 312 Burst Balloons; 887 Super Egg Drop; 1235 Maximum Profit in Job Scheduling.
-
-**Backtracking and search:** 37 Sudoku Solver; 51 N-Queens; 140 Word Break II; 301 Remove Invalid Parentheses; 212 Word Search II.
-
-**Graphs and trees:** 124 Binary Tree Maximum Path Sum; 126 Word Ladder II; 297 Serialize and Deserialize Binary Tree; 329 Longest Increasing Path in a Matrix; 332 Reconstruct Itinerary; 685 Redundant Connection II.
-
-Also attempt every weekly contest Q4 you can, after the contest ends.
-
-### 6.2 Project Euler (rating 40%+)
-
-Choose archive problems by difficulty and topic. Early problems (roughly up to #300) can have inflated ratings; judge by your own experience too.
-
-- Pell / Diophantine equations: #66, #100, #108, #110.
-- Combinatorial counting and DP: #114, #115, #116, #117.
-- Number theory: choose problems tagged with totient, multiplicative functions, or sieves.
-- Probability and expected value: choose problems with “expected” in the title.
-- Geometry / lattice points: e.g. #233.
-
-Do not publish solutions or derive-and-code write-ups beyond Problem #100. Project Euler's rules prohibit posting solutions beyond the first hundred problems. Repository tracking may list a problem privately or defer it, but public folders, notes, source code, tests, and generated dashboards must not expose an implementation for a problem above #100.
-
-### 6.3 Kattis (difficulty 7.0+)
-
-Filter the problem list by difficulty and sort descending. Target one topic per week: max flow / matching, convex hull and geometry, suffix structures, heavy DP, number theory, or segment trees. Solve in your contest language and mind strict time limits and stdin/stdout format.
-
-### 6.4 Codeforces (rating 1900+)
-
-Start with ratings 1900–2200, then 2200–2500. Prefer Div. 1 C/D and Div. 2 E/F. After solving, read the editorial even if you solved it and compare approaches (Phase 4).
-
-### 6.5 AtCoder and CSES
-
-- AtCoder: ABC F/G problems, then ARC B/C.
-- CSES: Advanced Techniques, hard Sorting and Searching cases, Range Queries, Graph Algorithms (flows), and Mathematics.
-
-### 6.6 Kaggle (hard)
-
-Choose Featured or Research competitions (past ones are fine). Examples: M5 Forecasting, Jane Street Market Prediction, Google Landmark Recognition, AI Mathematical Olympiad.
-
-Pólya mapping:
-1. **Understand:** target, metric, data dictionary, leakage risks, train/test split logic.
-2. **Plan:** simple baseline first; review top public notebooks and similar past competitions.
-3. **Carry out:** reliable cross-validation that matches the test split, then iterate.
-4. **Look back:** error analysis, read top solution write-ups, document what mattered.
-
-### 6.7 Geometry and Physics Computation Track
-
-Two halves, with different skills: computational geometry (exact reasoning with points, lines, polygons, circles) and physics computation (model a physical system, then solve it numerically).
-
-#### A. Geometry: learn in this order
-
-1. Primitives: dot product, cross product, orientation test, signed area, point-segment distance.
-2. Segment intersection, point in polygon, polygon area, Pick's theorem.
-3. Convex hull (monotone chain), rotating calipers.
-4. Sweep line (events sorted by x, balanced structure for the active set).
-5. Closest pair of points, half-plane intersection, minimum enclosing circle.
-6. Circle problems: intersections, tangents, union area.
-
-LeetCode geometry-heavy problems: 587 Erect the Fence; 1924 Erect the Fence II; 850 Rectangle Area II; 391 Perfect Rectangle; 218 The Skyline Problem; 149 Max Points on a Line; 1610 Maximum Number of Visible Points; 1453 Maximum Number of Darts Inside of a Circular Dartboard; 1515 Best Position for a Service Centre; 335 Self Crossing.
-
-CSES Geometry: Point Location Test, Line Segment Intersection, Polygon Area, Point in Polygon, Polygon Lattice Points, Minimum Euclidean Distance, Convex Hull, Maximum Manhattan Distances, Intersection Points.
-
-Kattis: filter by geometry; target convex hull, closest pair, polygon area, point in polygon, then 7.0+ geometry problems. Codeforces / AtCoder: filter by geometry tag and rating 1900+.
-
-Project Euler examples above #100 are not to be implemented or published in this repository. For geometry practice before that boundary, use non-Euler sources or problems whose solutions may be published publicly.
-
-#### B. Physics computation: learn in this order
-
-1. Event-based simulation: elastic collisions, bouncing balls, billiards (compute next collision time, jump to it, repeat).
-2. ODE integration: Euler vs RK4 vs symplectic (velocity Verlet); projectile with drag, pendulum, spring-mass.
-3. N-body and orbits: gravitational simulation, energy drift, step-size choice.
-4. PDEs by finite differences: 1D heat equation, 1D wave equation, 2D Poisson/Laplace.
-5. Monte Carlo: random walks, estimating areas and integrals, Ising model.
-6. Optics and ray problems: reflection, refraction (Snell's law), ray-circle and ray-segment intersection.
-7. Fields and forces: Coulomb/gravity superposition, Lorentz force on a charged particle.
-
-Physics reference problems: LeetCode 735 Asteroid Collision, 2751 Robot Collisions, 1503 Last Moment Before All Ants Fall Out of a Plank (ghost-ants trick), 407 Trapping Rain Water II; Kaggle Google Brain Ventilator Pressure Prediction, Higgs Boson ML Challenge, TrackML Particle Tracking, LANL Earthquake Prediction, Predicting Molecular Properties; simulation competitions such as Lux AI, Halite, Kore.
-
-Own mini-projects (each in `physics/<name>/` with a short report): bouncing balls with exact collision times; double pendulum comparing Euler, RK4, and Verlet with energy-error plots; solar-system N-body with a symplectic integrator; 1D heat equation comparing explicit and implicit schemes and stability limit; 2D Ising model with Metropolis Monte Carlo; ray tracer for circles and mirrors with Snell's law.
-
-**Precision rules:** Prefer integers and exact predicates (cross-product sign) over angles and slopes whenever input is integer. If floating point is necessary, use `eps` consistently (e.g. `1e-9`), compare with `abs(a-b) < eps`, and never test floats with `==`. Avoid `acos` / `atan2` near limits and subtracting nearly equal numbers. Test collinear, duplicate, one-point, zero-area, and touching-but-not-crossing cases. For physics, halve the step size when a result looks wrong; a large answer change indicates numerical error, not necessarily a modelling error.
-
-Concrete checks: dimensional analysis; conservation of energy, momentum, angular momentum, area, or probability; symmetry under rotate/reflect/translate/scale; limiting cases; convergence when halving time step or mesh size; comparison with an analytic solution or exact brute force.
+The full historical candidate lists are in [`problem-lists.md`](problem-lists.md).
+They are not a current queue: platform pages were unavailable for rating checks,
+so no "next 10" is published until ratings can be verified.
+Project Euler implementations and derive-and-code write-ups are limited to
+Problems #1–100.
 
 ## 7. Weekly Routine
 
 **Four-week tooling freeze:** do not add new infrastructure, workflows, trackers, benchmarks, or badges during the next month. The only tooling work allowed is correcting a failing existing check or measuring independent solves.
 
-The primary target is one main problem completed deeply per week; a second problem is optional only if the first has passed the verification definition.
+The target is one main algorithm problem per week. A second is optional only
+after the first meets the solved definition; do not plan for 2–4 hard problems
+when each one takes 2–4 hours across several sessions.
 
 | Day | Activity |
 |---|---|
@@ -236,18 +158,17 @@ The primary target is one main problem completed deeply per week; a second probl
 
 Re-solve each hard problem without notes after 1 week, 1 month, and 3 months. If a re-solve fails, reset the schedule and review the pattern file.
 
-Tracker columns: `#`, `Platform`, `Problem`, `Rating`, `Tags`, `Started`, `Solved`, `Hint level`, `Next review`, `Status`.
+Tracker columns are `#`, `Platform`, `Problem`, `Rating`, `Tags`, `Started`,
+`Last worked`, `Hint level`, `Next review`, and `Status`. Status values are
+`Attempted`, `Solved`, and `Re-solved`. The dashboard counts only core
+algorithm platforms; auxiliary work is shown separately.
 
 ## 9. Weekly Review
 
 Create `reviews/YYYY-Www.md` with: verified solves / attempted problems; highest hint level used and why; which Pólya step was skipped or rushed; missing prerequisite technique; new patterns; repeated mistakes; evidence of any solve-time change; and next week's plan.
 
-Also include an honest Pólya retrospective after each month:
-
-- where the four phases changed the actual process;
-- where Pólya was slower or less useful than pattern recall;
-- before/after or compare-week solve times and hint levels;
-- the smallest result that would disprove the claim that Pólya improved outcomes.
+See [`retrospective.md`](retrospective.md) for the running Pólya review. Record
+measured times and hint levels; leave judgments open until there is evidence.
 
 ## 10. Pattern Notebook
 
@@ -264,72 +185,44 @@ This is the answer to Pólya's question “Have you seen it before?”
 
 <!-- tracker-dashboard:start -->
 <!-- Generated from tracker.md by scripts/generate_dashboard.py. -->
-**Tracked:** 44 | **Attempted:** 44 | **Verified solved:** 0
+**Algorithmic problems — tracked:** 11 | **Attempted:** 11 | **Solved:** 0 | **Re-solved:** 0
 
-Attempted includes solved problems.
+Only LeetCode, Codeforces, AtCoder, CSES, Kattis, and Project Euler are included above.
 
-| Platform | Tracked | Attempted | Solved | Completion |
+| Platform | Tracked | Attempted | Solved | Re-solved |
 |---|---:|---:|---:|---:|
-| AI | 14 | 14 | 0 | 0% |
-| AtCoder | 1 | 1 | 0 | 0% |
-| Codeforces | 2 | 2 | 0 | 0% |
-| Control | 1 | 1 | 0 | 0% |
-| Crypto | 1 | 1 | 0 | 0% |
-| CSES | 2 | 2 | 0 | 0% |
-| Geometry | 3 | 3 | 0 | 0% |
-| Kaggle | 9 | 9 | 0 | 0% |
-| Kattis | 2 | 2 | 0 | 0% |
-| LeetCode | 3 | 3 | 0 | 0% |
-| Physics | 4 | 4 | 0 | 0% |
-| Probability | 1 | 1 | 0 | 0% |
-| Project Euler | 1 | 1 | 0 | 0% |
+| AtCoder | 1 | 1 | 0 | 0 |
+| Codeforces | 2 | 2 | 0 | 0 |
+| CSES | 2 | 2 | 0 | 0 |
+| Kattis | 2 | 2 | 0 | 0 |
+| LeetCode | 3 | 3 | 0 | 0 |
+| Project Euler | 1 | 1 | 0 | 0 |
+
+### Side projects
+
+These tracks are tracked separately and excluded from algorithmic-problem totals.
+
+| Platform | Tracked | Attempted | Solved | Re-solved |
+|---|---:|---:|---:|---:|
+| AI | 14 | 14 | 0 | 0 |
+| Control | 1 | 1 | 0 | 0 |
+| Crypto | 1 | 1 | 0 | 0 |
+| Geometry | 3 | 3 | 0 | 0 |
+| Kaggle | 9 | 9 | 0 | 0 |
+| Physics | 4 | 4 | 0 | 0 |
+| Probability | 1 | 1 | 0 | 0 |
 <!-- tracker-dashboard:end -->
 
 This snapshot is generated from `tracker.md`; do not edit the counts by hand. Update the tracker and run `python scripts/generate_dashboard.py`. CI checks that the generated section is current.
 
 ## 12. Getting Started
 
-Use Python 3.12, 3.13, or 3.14. Python 3.14 support is tested in addition to the existing 3.12 and 3.13 CI matrix. From the repository root, create an isolated environment and install the lightweight test and development tools:
-
-```powershell
-python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-```
-
-On macOS or Linux, activate the environment with `. .venv/bin/activate` instead. Algorithm-only work does not need the AI or Kaggle libraries. To run the full repository suite or work in those tracks, install their optional dependencies:
-
-```powershell
-python -m pip install -e ".[ai,kaggle]"
-```
-
-Run the same core checks locally before opening a pull request:
-
-```powershell
-python -m compileall -q .
-python -m ruff check .
-python -m ruff format --check .
-python scripts/generate_dashboard.py --check
-python scripts/check_tracker_freshness.py
-python scripts/check_euler_policy.py
-python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py leetcode/2581-count-number-of-possible-root-nodes/test_solution.py
-python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/generate_dashboard.py scripts/new_problem.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py scripts/test_check_repo.py scripts/test_check_tracker_freshness.py scripts/test_generate_dashboard.py scripts/test_new_problem.py
-python -m pip check
-python -m pytest --cov=. --cov-report=term-missing -q
-```
-
-The [`Python Tests` workflow](.github/workflows/python-tests.yml) runs on pushes and pull requests. `fast` checks compilation, linting, formatting, and dashboard freshness; `tests` runs the full suite on Python 3.12, 3.13, and 3.14; `heavy` runs mypy; and `dependencies` installs optional tracks, runs `pip check`, and checks the experiment benchmark. CodeQL runs separately through its own workflow.
-
-Once setup is complete, start with the scaffolded LeetCode 4 solution: write the brute-force version, implement the optimized solution, and compare them with stress tests. Verify ratings before adding problems to `tracker.md`, and reserve a weekly review time.
-
-Create a notes file for a new problem with:
-
-```powershell
-python scripts/new_problem.py leetcode 0042 trapping-rain-water --difficulty hard --tags "two pointers" stack --source https://leetcode.com/problems/trapping-rain-water/
-```
-
-The command refuses to overwrite an existing folder and fills the metadata fields in `TEMPLATE.md`. For algorithm problems, add `solution.py`, an independent `brute.py`, and `test_solution.py` as the solution interface becomes clear. Update `tracker.md`, then regenerate the dashboard.
+Use Python 3.12–3.14. For OS-neutral setup, optional dependencies, and
+validation commands, see [`CONTRIBUTING.md`](CONTRIBUTING.md). Start with the
+LeetCode 4 folder: read the problem, implement brute force, then compare the
+optimized solution against randomized tests. The canonical LeetCode 4 solution
+and notes are maintained in this repository; the companion repository is for
+variant studies.
 
 ## References
 
