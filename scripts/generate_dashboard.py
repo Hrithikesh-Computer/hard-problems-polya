@@ -52,16 +52,13 @@ def render_dashboard(tracker_text: str) -> str:
         }
 
     def solved(row: dict[str, str]) -> bool:
-        return bool(row["Solved"] and row["Solved"] not in {"—", "-"}) or row["Status"].casefold() in {
-            "implemented",
-            "solved",
-        }
+        return row["Status"].casefold() in {"verified", "verified solved", "solved"}
 
     attempted_total = sum(attempted(row) for row in rows)
     solved_total = sum(solved(row) for row in rows)
     output = [
         "<!-- Generated from tracker.md by scripts/generate_dashboard.py. -->",
-        f"**Tracked:** {len(rows)} | **Attempted:** {attempted_total} | **Solved:** {solved_total}",
+        f"**Tracked:** {len(rows)} | **Attempted:** {attempted_total} | **Verified solved:** {solved_total}",
         "",
         "Attempted includes solved problems.",
         "",

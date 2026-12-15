@@ -6,11 +6,14 @@ tags: {{tags}}
 constraints: {{constraints}}
 hint_level: {{hint_level}}
 review_date: {{review_date}}
+verification_status: implemented-verification-pending
+independent_resolve_date:
 ---
 
 # <Problem title>
 
-- Date started: | Date solved: | Total time:
+- Date started: | Date solved: | Independent re-solve date: | Total time:
+- Verification: Implemented—verification pending until the one-week re-solve and tests pass.
 
 ## Introduction
 

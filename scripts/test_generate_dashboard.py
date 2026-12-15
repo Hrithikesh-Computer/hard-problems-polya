@@ -6,7 +6,7 @@ from scripts.generate_dashboard import parse_tracker, render_dashboard, update_d
 
 TRACKER = """| # | Platform | Problem | Rating | Tags | Started | Solved | Hint level | Next review | Status |
 |---|----------|---------|--------|------|---------|--------|-----------|-------------|--------|
-| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Implemented |
+| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Verified |
 | 2 | LeetCode | B | Hard | graph | 2026-01-01 |  | 2 |  | Planned |
 | 3 | CSES | C | Advanced | scc | 2026-01-01 |  | 1 |  | Attempted |
 """
@@ -23,7 +23,7 @@ def test_parse_tracker_extracts_table_rows() -> None:
 def test_render_dashboard_counts_platform_progress() -> None:
     dashboard = render_dashboard(TRACKER)
 
-    assert "**Tracked:** 3 | **Attempted:** 2 | **Solved:** 1" in dashboard
+    assert "**Tracked:** 3 | **Attempted:** 2 | **Verified solved:** 1" in dashboard
     assert "| CSES | 1 | 1 | 0 | 0% |" in dashboard
     assert "| LeetCode | 2 | 1 | 1 | 50% |" in dashboard
 

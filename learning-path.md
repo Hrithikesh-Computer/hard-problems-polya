@@ -21,8 +21,8 @@ Work in this order; do not move to the next stage until you can explain the inva
 1. Pell equations: Project Euler 66.
 2. Convex quadratic path geometry: Kattis Joint Jog Jam.
 3. Geometric median: LeetCode 1515.
-4. Empty convex polygons: Project Euler 252.
-5. Physics-constrained optimization: Project Euler 607.
+4. Empty convex polygons: practice on a problem whose solution is allowed to be public.
+5. Physics-constrained optimization: use a public algorithm problem or a private local mini-project.
 
 ## 4. Numerical computing
 

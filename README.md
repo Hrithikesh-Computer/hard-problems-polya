@@ -4,9 +4,27 @@
 [![CodeQL](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/codeql.yml/badge.svg)](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-A practice repo applying George Pólya's *How to Solve It* to **difficult problems only** from LeetCode, Project Euler, Kattis, Kaggle, Codeforces, AtCoder, and CSES, with a dedicated track for **computational geometry and physics computation**.
+A practice repository applying George Pólya's *How to Solve It* to difficult algorithm problems. Competitive programming and algorithm implementation are the primary focus. AI, control, crypto, Kaggle, geometry, and physics work live here as clearly labeled auxiliary laboratories; it is not counted as ordinary algorithm mastery.
 
 **Goal:** build deep problem-solving ability. Few problems, studied thoroughly, beat many problems solved shallowly.
+
+## Repository scope
+
+- **Core track:** LeetCode Hards, contest problems, CSES, Kattis, and similarly demanding algorithm questions.
+- **Auxiliary tracks:** AI, control, crypto, geometry, physics, Kaggle, and experiments. They develop transferable skills, but their output does not use the same difficulty or verification standard as a competitive-programming solution.
+- **Future split:** if an auxiliary track develops a full project or independent community, move it to a separate repository rather than using it to inflate the core dashboard.
+
+## Definition of solved
+
+A problem is `Verified` only after all of the following:
+
+1. The core solution is implemented independently, with no copied editorial or untested pasted code.
+2. The public contract is documented, including input bounds and output convention.
+3. Deterministic edge cases and randomized differential or stress tests pass where applicable.
+4. A one-week independent re-solve succeeds without reading the solution or notes.
+5. The work is recorded in `tracker.md` and reviewed with a key insight and missed assumption.
+
+`Implemented` is not a solved claim. It means code exists and the verification backlog remains open.
 
 > Ratings change over time and differ by site. Check the current rating before adding a problem to `tracker.md`. Problem numbers below are starting points to verify, not guarantees.
 
@@ -135,7 +153,7 @@ Choose archive problems by difficulty and topic. Early problems (roughly up to #
 - Probability and expected value: choose problems with “expected” in the title.
 - Geometry / lattice points: e.g. #233.
 
-Do not look up solutions beyond the first hundred problems; the site's code of conduct prohibits sharing them. Use the hint ladder for your own thinking, not published answers.
+Do not publish solutions or derive-and-code write-ups beyond Problem #100. Project Euler's rules prohibit posting solutions beyond the first hundred problems. Repository tracking may list a problem privately or defer it, but public folders, notes, source code, tests, and generated dashboards must not expose an implementation for a problem above #100.
 
 ### 6.3 Kattis (difficulty 7.0+)
 
@@ -179,7 +197,7 @@ CSES Geometry: Point Location Test, Line Segment Intersection, Polygon Area, Poi
 
 Kattis: filter by geometry; target convex hull, closest pair, polygon area, point in polygon, then 7.0+ geometry problems. Codeforces / AtCoder: filter by geometry tag and rating 1900+.
 
-Project Euler examples (verify ratings): #165 Intersections, #177 Integer angled quadrilaterals, #195 Inscribed circles of triangles with one angle of 60 degrees, #233 Lattice points on a circle, #252 Convex holes, #504 Square on the inside, #587 Concave triangle.
+Project Euler examples above #100 are not to be implemented or published in this repository. For geometry practice before that boundary, use non-Euler sources or problems whose solutions may be published publicly.
 
 #### B. Physics computation: learn in this order
 
@@ -191,7 +209,7 @@ Project Euler examples (verify ratings): #165 Intersections, #177 Integer angled
 6. Optics and ray problems: reflection, refraction (Snell's law), ray-circle and ray-segment intersection.
 7. Fields and forces: Coulomb/gravity superposition, Lorentz force on a charged particle.
 
-Problems and mini-projects: Project Euler #144 (laser beam in an ellipse), #607 (Marsh crossing), #449 (volume of a coated ellipsoid); LeetCode 735 Asteroid Collision, 2751 Robot Collisions, 1503 Last Moment Before All Ants Fall Out of a Plank (ghost-ants trick), 407 Trapping Rain Water II; Kaggle Google Brain Ventilator Pressure Prediction, Higgs Boson ML Challenge, TrackML Particle Tracking, LANL Earthquake Prediction, Predicting Molecular Properties; simulation competitions such as Lux AI, Halite, Kore.
+Physics reference problems: LeetCode 735 Asteroid Collision, 2751 Robot Collisions, 1503 Last Moment Before All Ants Fall Out of a Plank (ghost-ants trick), 407 Trapping Rain Water II; Kaggle Google Brain Ventilator Pressure Prediction, Higgs Boson ML Challenge, TrackML Particle Tracking, LANL Earthquake Prediction, Predicting Molecular Properties; simulation competitions such as Lux AI, Halite, Kore.
 
 Own mini-projects (each in `physics/<name>/` with a short report): bouncing balls with exact collision times; double pendulum comparing Euler, RK4, and Verlet with energy-error plots; solar-system N-body with a symplectic integrator; 1D heat equation comparing explicit and implicit schemes and stability limit; 2D Ising model with Metropolis Monte Carlo; ray tracer for circles and mirrors with Snell's law.
 
@@ -201,16 +219,18 @@ Concrete checks: dimensional analysis; conservation of energy, momentum, angular
 
 ## 7. Weekly Routine
 
+**Four-week tooling freeze:** do not add new infrastructure, workflows, trackers, benchmarks, or badges during the next month. The only tooling work allowed is correcting a failing existing check or measuring independent solves.
+
+The primary target is one main problem completed deeply per week; a second problem is optional only if the first has passed the verification definition.
+
 | Day | Activity |
 |---|---|
-| Mon | Phase 1–2 of the week's main problem (paper only, no code) |
+| Mon | Phase 1–2 of the main problem (paper only, no code) |
 | Tue–Wed | Phase 3: brute force, then fast solution |
-| Thu | Phase 4, notes, and pattern entry |
-| Fri | Geometry / physics track: one problem or mini-project step (alternate weekly) |
-| Sat | Kaggle work or a timed contest, plus a Kattis or Euler problem if time allows |
-| Sun | Weekly review and re-solve one old hard problem from scratch |
-
-Target: 2–4 hard problems per week, plus one Kaggle milestone.
+| Thu | Phase 4, notes, and stress tests |
+| Fri | Optional auxiliary-track work only after the main problem is complete |
+| Sat | Timed contest or independent re-solve practice |
+| Sun | Weekly review, one old re-solve, and evidence capture |
 
 ## 8. Spaced Repetition
 
@@ -220,7 +240,14 @@ Tracker columns: `#`, `Platform`, `Problem`, `Rating`, `Tags`, `Started`, `Solve
 
 ## 9. Weekly Review
 
-Create `reviews/YYYY-Www.md` with: hard problems solved / attempted; highest hint level used and why; which Pólya step was skipped or rushed; missing prerequisite technique; new patterns; repeated mistakes; next week's plan.
+Create `reviews/YYYY-Www.md` with: verified solves / attempted problems; highest hint level used and why; which Pólya step was skipped or rushed; missing prerequisite technique; new patterns; repeated mistakes; evidence of any solve-time change; and next week's plan.
+
+Also include an honest Pólya retrospective after each month:
+
+- where the four phases changed the actual process;
+- where Pólya was slower or less useful than pattern recall;
+- before/after or compare-week solve times and hint levels;
+- the smallest result that would disprove the claim that Pólya improved outcomes.
 
 ## 10. Pattern Notebook
 
@@ -237,25 +264,25 @@ This is the answer to Pólya's question “Have you seen it before?”
 
 <!-- tracker-dashboard:start -->
 <!-- Generated from tracker.md by scripts/generate_dashboard.py. -->
-**Tracked:** 46 | **Attempted:** 46 | **Solved:** 38
+**Tracked:** 44 | **Attempted:** 44 | **Verified solved:** 0
 
 Attempted includes solved problems.
 
 | Platform | Tracked | Attempted | Solved | Completion |
 |---|---:|---:|---:|---:|
-| AI | 14 | 14 | 14 | 100% |
-| AtCoder | 1 | 1 | 1 | 100% |
-| Codeforces | 2 | 2 | 2 | 100% |
-| Control | 1 | 1 | 1 | 100% |
-| Crypto | 1 | 1 | 1 | 100% |
-| CSES | 2 | 2 | 2 | 100% |
-| Geometry | 3 | 3 | 3 | 100% |
-| Kaggle | 9 | 9 | 1 | 11% |
-| Kattis | 2 | 2 | 2 | 100% |
-| LeetCode | 3 | 3 | 3 | 100% |
-| Physics | 4 | 4 | 4 | 100% |
-| Probability | 1 | 1 | 1 | 100% |
-| Project Euler | 3 | 3 | 3 | 100% |
+| AI | 14 | 14 | 0 | 0% |
+| AtCoder | 1 | 1 | 0 | 0% |
+| Codeforces | 2 | 2 | 0 | 0% |
+| Control | 1 | 1 | 0 | 0% |
+| Crypto | 1 | 1 | 0 | 0% |
+| CSES | 2 | 2 | 0 | 0% |
+| Geometry | 3 | 3 | 0 | 0% |
+| Kaggle | 9 | 9 | 0 | 0% |
+| Kattis | 2 | 2 | 0 | 0% |
+| LeetCode | 3 | 3 | 0 | 0% |
+| Physics | 4 | 4 | 0 | 0% |
+| Probability | 1 | 1 | 0 | 0% |
+| Project Euler | 1 | 1 | 0 | 0% |
 <!-- tracker-dashboard:end -->
 
 This snapshot is generated from `tracker.md`; do not edit the counts by hand. Update the tracker and run `python scripts/generate_dashboard.py`. CI checks that the generated section is current.
@@ -285,6 +312,7 @@ python -m ruff check .
 python -m ruff format --check .
 python scripts/generate_dashboard.py --check
 python scripts/check_tracker_freshness.py
+python scripts/check_euler_policy.py
 python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py leetcode/2581-count-number-of-possible-root-nodes/test_solution.py
 python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/generate_dashboard.py scripts/new_problem.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py scripts/test_check_repo.py scripts/test_check_tracker_freshness.py scripts/test_generate_dashboard.py scripts/test_new_problem.py
 python -m pip check

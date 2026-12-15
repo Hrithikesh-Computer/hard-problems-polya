@@ -7,6 +7,7 @@ COMMANDS = (
     ("format", [sys.executable, "-m", "ruff", "format", "--check", "."]),
     ("dashboard", [sys.executable, "scripts/generate_dashboard.py", "--check"]),
     ("tracker freshness", [sys.executable, "scripts/check_tracker_freshness.py"]),
+    ("Euler policy", [sys.executable, "scripts/check_euler_policy.py"]),
     ("public docs", [sys.executable, "scripts/check_public_docs.py", "scripts"]),
     ("pytest", [sys.executable, "-m", "pytest", "--cov=.", "--cov-report=term-missing", "-q"]),
 )

@@ -20,6 +20,7 @@ jobs:
       - run: python -m ruff format --check .
       - run: python scripts/generate_dashboard.py --check
       - run: python scripts/check_tracker_freshness.py
+      - run: python scripts/check_euler_policy.py
 
   tests:
     runs-on: ubuntu-latest
@@ -73,7 +74,7 @@ jobs:
       - run: python -m pip install --upgrade pip==25.3
       - run: python -m pip install -r requirements.txt
       - run: python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py leetcode/2581-count-number-of-possible-root-nodes/test_solution.py
-      - run: python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/generate_dashboard.py scripts/new_problem.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py scripts/test_check_repo.py scripts/test_check_tracker_freshness.py scripts/test_generate_dashboard.py scripts/test_new_problem.py
+      - run: python -m mypy scripts/benchmark_sweep.py scripts/check_benchmarks.py scripts/check_euler_policy.py scripts/check_repo.py scripts/check_tracker_freshness.py scripts/generate_dashboard.py scripts/new_problem.py scripts/test_benchmark_sweep.py scripts/test_check_benchmarks.py scripts/test_check_euler_policy.py scripts/test_check_repo.py scripts/test_check_tracker_freshness.py scripts/test_generate_dashboard.py scripts/test_new_problem.py
 
   dependencies:
     runs-on: ubuntu-latest
