@@ -9,21 +9,49 @@ Use Pólya's four phases for every nontrivial problem:
 3. Implement the brute force and optimized solution, then prove correctness.
 4. Stress-test, document the key insight, and schedule spaced re-solving.
 
-## Validation
+## Setup
+
+Use Python 3.12–3.14. From the repository root, create an isolated environment.
+
+### Bash (macOS / Linux)
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+### PowerShell (Windows)
 
 ```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+Algorithm-only work does not need AI or Kaggle libraries. Install
+`.[ai,kaggle]` for the full repository suite, or `.[ai,vision]` for the
+adversarial benchmark's MNIST/CIFAR-10 loaders.
+
+## Validation
+
+```bash
 python scripts/check_repo.py
 python -m compileall -q .
 python -m ruff check .
 python -m ruff format --check .
 python scripts/generate_dashboard.py --check
-python -m mypy test_support.py test_rerooting.py codeforces/1439c-greedy-shopping/solution.py
+python scripts/check_tracker_freshness.py
+python scripts/check_euler_policy.py
+python -m mypy
+python -m pip check
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
 
-Run `python -m ruff format .` to apply formatting before committing. The full test suite imports optional AI and Kaggle dependencies; install them
-with `python -m pip install -e ".[ai,kaggle]"` when running all tests. Install
-`.[ai,vision]` to use the adversarial benchmark's MNIST/CIFAR-10 loaders.
+Run `python -m ruff format .` to apply formatting before committing. The mypy
+file set and options live in `[tool.mypy]` in `pyproject.toml`.
 
 The CI benchmark command runs the PyTorch XOR experiment and reports measured
 classification error (`mean`) and accuracy on the full XOR truth table (the
@@ -33,19 +61,18 @@ runtime, Python, and hardware metadata. The regression checker fails on missing
 or invalid results and enforces the maximum error regression relative to the
 recorded baseline plus the minimum accuracy in `benchmarks/benchmark-baseline.json`.
 
-### Completion checklist
+### Solved checklist
 
-Before marking a problem implemented:
+Before changing a tracker status to `Solved`:
 
-- [ ] Inputs, unknown, constraints, and a worked example are documented.
-- [ ] A small independent brute-force oracle exists when the problem is algorithmic.
-- [ ] Edge cases and invalid inputs have focused tests.
-- [ ] Randomized stress tests are seeded and reproducible.
-- [ ] The implementation includes a short correctness argument.
-- [ ] Time and space complexity match the implementation.
-- [ ] The notes state empirical versus proven results.
-- [ ] ML, physics, Kaggle, and numerical claims identify held-out data, seeds, hardware, and limits.
-- [ ] A spaced re-solve date is present in `tracker.md`.
+- [ ] `notes.md` is complete through Phase 4 and records a one-sentence key insight.
+- [ ] `brute.py` exists and a randomized stress test against it passes.
+- [ ] The notes contain a correctness argument.
+- [ ] The solution was independently re-solved without notes at least one week later.
+
+Use `Re-solved` only after a later scheduled independent re-solve also passes.
+Side projects should use track-appropriate validation and remain separate from
+the algorithmic solved totals.
 
 ## Problem metadata and structure
 
