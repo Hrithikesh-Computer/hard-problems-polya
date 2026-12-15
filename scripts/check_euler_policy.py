@@ -6,6 +6,7 @@ PUBLIC_EXTENSIONS = {".py", ".md", ".txt", ".rst"}
 
 
 def find_public_euler_content(root: Path) -> list[Path]:
+    """Return public text files for Project Euler problems numbered above 100."""
     euler_root = root / "project-euler"
     violations: list[Path] = []
     if not euler_root.exists():
@@ -26,6 +27,7 @@ def find_public_euler_content(root: Path) -> list[Path]:
 
 
 def main(argv: list[str] | None = None) -> int:
+    """Check the selected repository root for publishable Euler content above #100."""
     parser = argparse.ArgumentParser(description="Check public Project Euler compliance.")
     parser.add_argument("--root", type=Path, default=ROOT)
     arguments = parser.parse_args(argv)
