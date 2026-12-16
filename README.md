@@ -358,7 +358,7 @@ See [Engineering Principles](docs/engineering-principles.md) and
 
 - [median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) applies the same contract-first reasoning to median and order-statistic variants.
 - [llm-api-resilience](https://github.com/Hrithikesh-Computer/llm-api-resilience) is a separate public proof of concept for explicit contracts at an LLM API boundary.
-- [production-agentic-ai](https://github.com/Hrithikesh-Computer/production-agentic-ai) consumes the portfolio's reasoning and contract habits for bounded agent-system reliability evidence.
+- [agentic-ai-reliability-handbook](https://github.com/Hrithikesh-Computer/agentic-ai-reliability-handbook) consumes the portfolio's reasoning and contract habits for bounded agent-system reliability evidence.
 
 ## References
 
