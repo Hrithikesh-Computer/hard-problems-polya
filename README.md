@@ -122,8 +122,8 @@ See the [evidence ledger](docs/EVIDENCE.md) for claim-to-evidence links and the 
 |---|---|---|
 | Malformed tracker rows or status values | Reject invalid records rather than generate a misleading dashboard. | Covered by [`scripts/test_generate_dashboard.py`](scripts/test_generate_dashboard.py); local tests are part of the repository suite. |
 | Prompt injection or tool-argument tampering | Not applicable: this repository has no model or tool runtime. | No LLM-specific defense is claimed. |
-| Secret-like values in repository history | Scan commits in CI with Gitleaks. | Workflow configured; remote execution has not yet been verified. |
-| Vulnerable locked dependencies | Audit the hash-pinned development requirements in CI. | Pass locally: `pip-audit` reported no known vulnerabilities in the current lock. Remote workflow execution is unverified. |
+| Secret-like values in repository history | Scan commits in CI with Gitleaks. | Workflow configured; see the linked [Security run history](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/security.yml) for remote status. |
+| Vulnerable locked dependencies | Audit the hash-pinned development requirements in CI. | Local audit status is recorded in the evidence ledger; see the linked [Security run history](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/security.yml) for remote status. |
 
 ## Definition of solved
 
