@@ -2,6 +2,7 @@
 
 [![Python Tests](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/python-tests.yml/badge.svg)](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/python-tests.yml)
 [![CodeQL](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/codeql.yml/badge.svg)](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/codeql.yml)
+[![Security](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/security.yml/badge.svg)](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/security.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A practice repository applying George Pólya's *How to Solve It* to difficult algorithm problems. Competitive programming and algorithm implementation are the primary focus. AI, control, crypto, Kaggle, geometry, and physics work live here as clearly labeled auxiliary laboratories; it is not counted as ordinary algorithm mastery.
@@ -18,25 +19,28 @@ A practice repository applying George Pólya's *How to Solve It* to difficult al
 
 This repository is an evidence loop for independent problem solving, not a single application. External statements enter problem notes; candidate solutions are checked against simpler references and tests; only documented evidence advances tracker status. CI checks the local tests and generated-tracker artifacts.
 
+Copied statements, constraints, and ratings are untrusted until checked against
+their source. The core workflow does not call a model, tool, or third-party API.
+
 Source: [`docs/architecture.mmd`](docs/architecture.mmd).
 
 ```mermaid
 flowchart LR
-    subgraph external["External problem sources"]
-        statements["Problem statements and constraints"]
+    subgraph untrusted["UNTRUSTED INPUTS"]
+        statements["Copied problem statements,<br/>constraints, ratings"]
     end
     subgraph repo["Repository working tree"]
         tracker["tracker.md: evidence-backed status"]
         notes["Problem folder: notes.md"]
         brute["brute.py or simple reference"]
-        candidate["Candidate solution"]
+        candidate["Candidate solution<br/>(unverified until checked)"]
         tests["Unit and randomized stress tests"]
         proof["Correctness argument"]
         resolve["Independent re-solve"]
         status["Attempted, Solved, or Re-solved"]
         dashboard["generate_dashboard.py"]
         readme["README progress dashboard"]
-        statements --> notes
+        statements -->|"verify and record"| notes
         tracker --> notes
         notes --> brute
         notes --> candidate
@@ -50,13 +54,39 @@ flowchart LR
         tracker --> dashboard
         dashboard --> readme
     end
-    subgraph ci["GitHub Actions validation boundary"]
+    subgraph ci["GitHub Actions boundary"]
         checks["Tests, lint, and tracker/dashboard freshness checks"]
     end
     tests --> checks
     tracker --> checks
     dashboard --> checks
 ```
+
+### Deliberately Not Built
+
+- **A universal correctness oracle:** brute-force references and randomized
+  comparisons are useful for bounded inputs, but they do not prove every case.
+  Correctness arguments and independent re-solves remain part of the process.
+- **A progress or skill score:** solve totals record the tracker contract, not
+  external acceptance, speed improvement, or general algorithm mastery.
+- **Automatic ingestion of problem statements or ratings:** platform content
+  changes; copied constraints must be checked and recorded rather than trusted.
+
+### How This Fails
+
+| Failure mode | Detection | What happens next |
+|---|---|---|
+| A copied statement, constraint, or rating is stale or misread. | Re-check the original source during Phase 1; the repository does not validate external pages automatically. | Correct the note and tracker evidence before implementation; leave the problem attempted if constraints remain uncertain. |
+| The candidate solution violates an invariant or edge case. | Randomized comparison with the simpler reference and focused tests expose a mismatch when covered. | Minimize the failing case, revisit the plan and proof, then rerun the tests; do not advance status on a failure. |
+| The brute-force reference shares the candidate's mistaken assumption. | Manually verify small cases and compare the reasoning with the written contract; this is a human review, not an independent oracle. | Repair or replace the reference and add a discriminating regression case before trusting the differential result. |
+| Tracker or generated dashboard content drifts. | CI checks tracker and dashboard freshness; generated output can be regenerated from the tracker. | Regenerate and review the diff; a freshness check does not attest that manual tracker evidence is true. |
+| A later independent re-solve cannot reproduce the solution. | The scheduled one-week, one-month, or three-month re-solve exposes the gap. | Return the status to `Attempted`, revisit the pattern, and restart the review schedule. |
+
+### Decision Records
+
+- [ADR-001: Separate core and auxiliary tracks](docs/adr/ADR-001-core-and-auxiliary-tracks.md)
+- [ADR-002: Require evidence for solved status](docs/adr/ADR-002-evidence-based-solved-status.md)
+- [ADR-003: Keep progress claims descriptive, not predictive](docs/adr/ADR-003-no-skill-score.md)
 
 ## Limitations and Non-Goals
 
@@ -68,6 +98,16 @@ flowchart LR
 ## Security
 
 See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [the threat model](docs/threat-model.md) for repository-specific risks and current controls.
+See the [evidence ledger](docs/EVIDENCE.md) for claim-to-evidence links and the latest local verification status.
+
+### Security Checks
+
+| Attack or probe | Expected defense | Result |
+|---|---|---|
+| Malformed tracker rows or status values | Reject invalid records rather than generate a misleading dashboard. | Covered by [`scripts/test_generate_dashboard.py`](scripts/test_generate_dashboard.py); local tests are part of the repository suite. |
+| Prompt injection or tool-argument tampering | Not applicable: this repository has no model or tool runtime. | No LLM-specific defense is claimed. |
+| Secret-like values in repository history | Scan commits in CI with Gitleaks. | Workflow configured; remote execution has not yet been verified. |
+| Vulnerable locked dependencies | Audit the hash-pinned development requirements in CI. | Pass locally: `pip-audit` reported no known vulnerabilities in the current lock. Remote workflow execution is unverified. |
 
 ## Definition of solved
 
@@ -192,7 +232,7 @@ Problems #1–100.
 
 ## 7. Weekly Routine
 
-**Four-week tooling freeze:** do not add new infrastructure, workflows, trackers, benchmarks, or badges during the next month. The only tooling work allowed is correcting a failing existing check or measuring independent solves.
+**Four-week tooling freeze:** do not add new infrastructure, workflows, trackers, benchmarks, or badges during the next month. The evidence-ledger generator and its scheduled status refresh are the one scoped exception; otherwise, tooling work remains limited to correcting a failing existing check or measuring independent solves.
 
 The target is one main algorithm problem per week. A second is optional only
 after the first meets the solved definition; do not plan for 2–4 hard problems
@@ -278,26 +318,31 @@ the problem, implement brute force, then compare the optimized solution
 against randomized tests. The canonical LeetCode 4 solution and notes are
 maintained in this repository; the companion repository is for variant
 studies.
+For an offline deterministic demonstration, run `make demo`.
 
 ## Lessons Learned / Trade-offs
 
+- I initially deferred issue and pull-request templates during a tooling freeze.
+  When the freeze ended, I restored them rather than letting contribution
+  guidance remain weaker than the code evidence it reviews.
 - A solution is a learning claim, not just code: proof, a simpler reference,
   stress tests, and an independent later re-solve are deliberately required.
 - A narrow, well-understood queue costs less than a large collection of
   shallow attempts; auxiliary projects are kept out of the algorithm totals.
 - The tooling freeze favors improving existing checks and solving problems
-  over adding process. GitHub issue/PR templates are deferred until that
-  freeze ends.
+  over adding process. Issue and pull-request templates now provide a small
+  evidence and risk checklist rather than expanding review process.
 
-See [Engineering Principles](docs/engineering-principles.md) for the review
-and release standards, [ROADMAP.md](ROADMAP.md) for milestones, and
+See [Engineering Principles](docs/engineering-principles.md) and
+[Principles](docs/PRINCIPLES.md) for the review and release standards,
+[ROADMAP.md](ROADMAP.md) for milestones, and
 [CHANGELOG.md](CHANGELOG.md) for unreleased changes.
 
 ## Related Projects
 
 - [median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) applies the same contract-first reasoning to median and order-statistic variants.
-- **llm-api-resilience** is a local, unpublished proof of concept exploring explicit contracts at an LLM API boundary; a public link is pending repository publication.
-- [production-agentic-ai](https://github.com/Hrithikesh-Computer/production-agentic-ai/tree/article-crm-local-evidence) studies architecture and reliability evidence for bounded agent-system slices.
+- [llm-api-resilience](https://github.com/Hrithikesh-Computer/llm-api-resilience) is a separate public proof of concept for explicit contracts at an LLM API boundary.
+- [production-agentic-ai](https://github.com/Hrithikesh-Computer/production-agentic-ai) consumes the portfolio's reasoning and contract habits for bounded agent-system reliability evidence.
 
 ## References
 

@@ -1,7 +1,7 @@
 PYTHON ?= uv run --no-project --no-sync python
 UV ?= uv
 
-.PHONY: setup check format lint test coverage compile
+.PHONY: setup check format lint test coverage compile demo evidence
 
 setup:
 	$(UV) venv --allow-existing
@@ -24,3 +24,9 @@ coverage:
 
 compile:
 	$(PYTHON) -m compileall -q .
+
+demo:
+	$(PYTHON) scripts/demo.py
+
+evidence:
+	$(PYTHON) scripts/update_evidence.py

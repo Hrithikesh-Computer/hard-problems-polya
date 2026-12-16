@@ -11,3 +11,5 @@ reviewed semantic-version release is created.
   reporting guidance.
 - A hash-locked development environment and reproducible repository checks.
 - Engineering principles and explicit problem-solving trade-offs.
+- A canonical principles document, PR/issue templates with evidence and risk
+  checklists, and a good-first-issue onboarding path.

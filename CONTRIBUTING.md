@@ -106,10 +106,17 @@ A solved entry needs a passing brute-force differential test, documented time/sp
 
 Read [the engineering principles](docs/engineering-principles.md) before
 changing problem-status rules or repository-wide checks. The four-week tooling
-freeze in the README remains in effect; GitHub issue/PR templates remain
-deferred during that period.
+freeze in the README remains in effect.
 
 Use semantic versions (`MAJOR.MINOR.PATCH`) and matching `vX.Y.Z` tags for
 releases. Update [CHANGELOG.md](CHANGELOG.md) from verified changes, and tag
 only a reviewed, clean commit. The current package metadata is not evidence of
 a published release.
+
+## Good first issues
+
+Before a contribution, read `docs/PRINCIPLES.md`, `ROADMAP.md`, and
+`CONTRIBUTING.md`. New contributors should look for an issue explicitly labeled
+`good-first-issue`; these should require a small, bounded change with a
+clear test or documentation check. Maintainers should include the evidence
+command and affected file in the issue before applying the label.
