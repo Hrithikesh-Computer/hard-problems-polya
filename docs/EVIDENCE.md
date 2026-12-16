@@ -17,7 +17,7 @@ made here.
 | The README lists five workflow failure cases and distinguishes automated checks from manual source review and unverified tracker assertions. | [failure table](../README.md#how-this-fails), [tracker checks](../scripts/check_tracker_freshness.py), [dashboard tests](../scripts/test_generate_dashboard.py) | L1 | 2026-12-16; failure map and test links reviewed |
 | Accepted ADRs reject combining auxiliary work with core totals and reject treating file counts as a mastery score. | [ADR-001](adr/ADR-001-core-and-auxiliary-tracks.md), [ADR-003](adr/ADR-003-no-skill-score.md) | L0 | 2026-12-16; decisions recorded, not predictive evidence |
 | The hash-locked development environment passes the repository test suite, Ruff, mypy, and `pip-audit`; pytest was upgraded to resolve the reported advisory. | [test workflow](../.github/workflows/python-tests.yml), [security workflow](../.github/workflows/security.yml), [requirements lock](../requirements-dev.lock) | L2 | 2026-12-16; local test/lint/type/audit commands passed |
-| The security workflow configures Gitleaks and SPDX SBOM generation; CodeQL uses a pinned action. | [security workflow](../.github/workflows/security.yml), [CodeQL workflow](../.github/workflows/codeql.yml) | L1 | 2026-12-16; configuration reviewed, remote execution not verified |
+| The security workflow configures Gitleaks and SPDX SBOM generation; CodeQL uses a pinned action. | [security workflow](../.github/workflows/security.yml), [CodeQL workflow](../.github/workflows/codeql.yml), [remote Security runs](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/security.yml) | L1 | Remote run history is linked; local ledger does not claim that unmerged changes have passed remotely |
 | Related-project navigation names the median study, public LLM proof, and production-agentic repository, so readers can see the portfolio as separate evidence slices rather than one runtime system. | [Related Projects](../README.md#related-projects) | L1 | 2026-12-16; README links and repository names reviewed |
 | The repository defines decision, review, test, and trade-off principles plus PR/issue risk checklists and a documented good-first-issue onboarding path. | [principles](PRINCIPLES.md), [contributing](../CONTRIBUTING.md), [PR template](../.github/PULL_REQUEST_TEMPLATE.md), [issue templates](../.github/ISSUE_TEMPLATE/) | L1 | 2026-12-16; artifacts reviewed locally |
 | The repository has a deterministic offline `make demo` entry point and fixed-seed benchmark helper; neither claims external judge or provider measurements. | [demo script](../scripts/demo.py), [benchmark seed helper](../scripts/benchmark_sweep.py), [Makefile](../Makefile) | L1 | 2026-12-16; demo and public-doc checks passed locally |
@@ -31,8 +31,8 @@ solving, external judge acceptance, or production suitability.
 <!-- evidence-status:start -->
 | Check | Result | Last verified |
 |---|---|---|
-| Tests | 203 passed in 15.21s | 2026-12-16 |
-| Coverage | 82.69% statement coverage | 2026-12-16 |
-| Ruff | PASS | 2026-12-16 |
-| Dependency audit | PASS | 2026-12-16 |
+| Tests | 207 passed in 11.85s | 2026-12-17 |
+| Coverage | 83.74% statement coverage | 2026-12-17 |
+| Ruff | PASS | 2026-12-17 |
+| Dependency audit | not configured (pip-audit unavailable) | 2026-12-17 |
 <!-- evidence-status:end -->
