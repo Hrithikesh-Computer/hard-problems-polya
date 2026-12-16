@@ -6,13 +6,28 @@ build-backend = "setuptools.build_meta"
 name = "hard-problems-polya"
 version = "1.0.0"
 description = "A Pólya-based practice repository for difficult algorithms and computations"
+readme = "README.md"
 requires-python = ">=3.12"
 license = "MIT"
+license-files = ["LICENSE"]
 classifiers = [
+	"Operating System :: OS Independent",
+	"Programming Language :: Python :: 3",
 	"Programming Language :: Python :: 3.12",
 	"Programming Language :: Python :: 3.13",
 	"Programming Language :: Python :: 3.14",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Hrithikesh-Computer/hard-problems-polya"
+Repository = "https://github.com/Hrithikesh-Computer/hard-problems-polya"
+Issues = "https://github.com/Hrithikesh-Computer/hard-problems-polya/issues"
+
+[project.scripts]
+polya-dashboard = "polya_tools.dashboard:main"
+polya-new-problem = "polya_tools.scaffold:main"
+polya-prepare-submission = "polya_tools.submission:prepare_main"
+polya-validate-submission = "polya_tools.submission:validate_main"
 
 [project.optional-dependencies]
 ai = [
@@ -29,8 +44,16 @@ kaggle = [
 ]
 
 [tool.setuptools]
-packages = []
 py-modules = []
+include-package-data = false
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["polya_tools"]
+namespaces = false
+
+[tool.setuptools.package-data]
+polya_tools = ["templates/*.md"]
 
 [tool.pytest.ini_options]
 python_files = ["test_*.py", "*_test.py"]
@@ -75,6 +98,9 @@ files = [
 	"scripts/test_check_tracker_freshness.py",
 	"scripts/test_generate_dashboard.py",
 	"scripts/test_new_problem.py",
+	"polya_tools/dashboard.py",
+	"polya_tools/scaffold.py",
+	"polya_tools/submission.py",
 ]
 
 [tool.coverage.run]
