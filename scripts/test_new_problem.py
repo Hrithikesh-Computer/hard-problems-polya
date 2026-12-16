@@ -70,6 +70,9 @@ def test_all_problem_notes_have_introduction_story_and_statement() -> None:
     assert notes_files
     for notes_path in notes_files:
         notes = notes_path.read_text(encoding="utf-8")
+        if notes_path.relative_to(repository_root).as_posix() == ("leetcode/0004-median-of-two-sorted-arrays/notes.md"):
+            assert "https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya" in notes, notes_path
+            continue
         assert "## Introduction" in notes, notes_path
         assert "## Use-Case Story" in notes, notes_path
         assert "## Problem Statement" in notes, notes_path

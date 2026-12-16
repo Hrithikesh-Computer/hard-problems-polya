@@ -104,9 +104,7 @@ hard-problems-polya/
 │   ├── monte-carlo.md
 │   └── ml-validation-strategy.md
 ├── leetcode/0004-median-of-two-sorted-arrays/
-│   ├── notes.md
-│   ├── solution.py
-│   └── brute.py
+│   └── notes.md  # link to the canonical study in median-two-sorted-arrays-polya
 ├── project-euler/
 ├── kattis/
 ├── codeforces/
