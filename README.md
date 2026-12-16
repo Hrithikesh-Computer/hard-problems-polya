@@ -9,6 +9,22 @@ A practice repository applying George Pólya's *How to Solve It* to difficult al
 
 **Goal:** build deep problem-solving ability. Few problems, studied thoroughly, beat many problems solved shallowly.
 
+## At a glance
+
+- **What:** A study repository for hard algorithms and clearly separated research mini-projects.
+- **Run:** `make setup` → `make test` → `make lint`
+- **Not:** A reusable algorithm service, a universal correctness oracle, or a claim that every tracked problem is solved.
+
+## Best of
+
+Selected examples from the repository; this section is not a solved-status summary.
+
+- [Adversarial robustness of a neural network](ai/adversarial-neural-network/notes.md) — dependency-free FGSM/PGD reasoning with focused tests.
+- [Double pendulum RK4 step](physics/double-pendulum-rk4/notes.md) — a bounded numerical integration exercise with an explicit equilibrium check.
+- [Half-plane intersection](geometry/half-plane-intersection/notes.md) — derive a feasible convex region from linear inequalities.
+- [Convex hull by monotonic chain](geometry/convex-hull-monotonic-chain/notes.md) — exact orientation reasoning and boundary cases.
+- [N-body symplectic mini-project](physics/nbody-symplectic-mini-project/notes.md) — explore a symplectic integration approach and conservation behavior.
+
 ## Repository scope
 
 - **Core track:** LeetCode Hards, contest problems, CSES, Kattis, and similarly demanding algorithm questions.
@@ -316,8 +332,8 @@ from the hash-locked development requirements, then `make test` and
 [`CONTRIBUTING.md`](CONTRIBUTING.md). Start with the LeetCode 4 folder: read
 the problem, implement brute force, then compare the optimized solution
 against randomized tests. The canonical LeetCode 4 solution and notes are
-maintained in this repository; the companion repository is for variant
-studies.
+linked from this repository's LeetCode 4 folder and maintained in
+[median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya).
 For an offline deterministic demonstration, run `make demo`.
 
 ## Lessons Learned / Trade-offs
