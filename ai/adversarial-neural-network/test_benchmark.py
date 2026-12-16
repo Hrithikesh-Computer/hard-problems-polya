@@ -18,6 +18,14 @@ benchmark = load_module(
 )
 
 
+def _require_torch():
+    try:
+        import torch
+    except ImportError as exc:
+        pytest.skip(f"PyTorch unavailable in this environment: {exc}")
+    return torch
+
+
 def test_synthetic_adversarial_benchmark_is_reproducible() -> None:
     first = benchmark.benchmark(seed=20261210, epsilon=0.1)
     second = benchmark.benchmark(seed=20261210, epsilon=0.1)
@@ -32,6 +40,7 @@ def test_synthetic_adversarial_benchmark_is_reproducible() -> None:
 
 
 def test_torch_benchmark_runs_training_and_saves_checkpoints(tmp_path) -> None:
+    _require_torch()
     torch_benchmark = load_module(
         "adversarial_torch_benchmark",
         "ai/adversarial-neural-network/torch_benchmark.py",
@@ -84,7 +93,7 @@ def test_torch_benchmark_runs_training_and_saves_checkpoints(tmp_path) -> None:
 
 
 def test_torch_attack_helpers_keep_finite_feasible_bounds() -> None:
-    import torch
+    torch = _require_torch()
 
     torch_benchmark = load_module(
         "adversarial_torch_helpers",
@@ -134,7 +143,7 @@ def test_torch_attack_helpers_keep_finite_feasible_bounds() -> None:
 
 
 def test_torch_metrics_and_aggregation() -> None:
-    import torch
+    torch = _require_torch()
 
     torch_benchmark = load_module(
         "adversarial_torch_metrics",
@@ -158,7 +167,7 @@ def test_torch_metrics_and_aggregation() -> None:
 
 
 def test_targeted_success_uses_initially_correct_denominator() -> None:
-    import torch
+    torch = _require_torch()
 
     torch_benchmark = load_module(
         "adversarial_torch_targeted_metrics",
@@ -182,7 +191,7 @@ def test_targeted_success_uses_initially_correct_denominator() -> None:
 
 
 def test_transfer_diagnostic_compares_attacks_on_same_target_model() -> None:
-    import torch
+    torch = _require_torch()
     from torch.utils.data import DataLoader, TensorDataset
 
     torch_benchmark = load_module(
@@ -201,7 +210,7 @@ def test_transfer_diagnostic_compares_attacks_on_same_target_model() -> None:
 
 
 def test_limit_dataset_is_seeded_and_validates_sample_count() -> None:
-    import torch
+    torch = _require_torch()
     from torch.utils.data import TensorDataset
 
     torch_benchmark = load_module(
@@ -219,7 +228,7 @@ def test_limit_dataset_is_seeded_and_validates_sample_count() -> None:
 
 
 def test_real_digits_dataset_split_is_seeded_and_stratified() -> None:
-    import torch
+    torch = _require_torch()
 
     torch_benchmark = load_module(
         "adversarial_torch_real_digits",
