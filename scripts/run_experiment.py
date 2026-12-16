@@ -4,16 +4,10 @@ import sys
 import time
 from pathlib import Path
 
-import torch
-
 repo_root = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(repo_root))
 
 from test_support import load_module  # noqa: E402
-
-datasets = load_module("pytorch_datasets", "ai/pytorch-foundations/datasets.py")
-models = load_module("pytorch_models", "ai/pytorch-foundations/models.py")
-training = load_module("pytorch_training", "ai/pytorch-foundations/training.py")
 
 
 def run_experiment(seed: int, epochs: int = 1000) -> dict[str, int | float | str]:
@@ -22,6 +16,15 @@ def run_experiment(seed: int, epochs: int = 1000) -> dict[str, int | float | str
         raise TypeError("seed must be an integer")
     if isinstance(epochs, bool) or not isinstance(epochs, int) or epochs <= 0:
         raise ValueError("epochs must be a positive integer")
+
+    try:
+        import torch
+    except ImportError as exc:
+        raise RuntimeError(f"PyTorch is unavailable in this environment: {exc}") from exc
+
+    datasets = load_module("pytorch_datasets", "ai/pytorch-foundations/datasets.py")
+    models = load_module("pytorch_models", "ai/pytorch-foundations/models.py")
+    training = load_module("pytorch_training", "ai/pytorch-foundations/training.py")
 
     training.seed_everything(seed)
     loader = datasets.xor_loader(batch_size=4)

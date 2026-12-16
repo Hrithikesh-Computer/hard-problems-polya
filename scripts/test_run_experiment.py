@@ -6,7 +6,12 @@ from scripts.run_experiment import run_experiment
 
 
 def test_run_experiment_trains_and_reports_measured_metric() -> None:
-    result = run_experiment(seed=0, epochs=1000)
+    try:
+        result = run_experiment(seed=0, epochs=1000)
+    except RuntimeError as exc:
+        if "PyTorch is unavailable" in str(exc):
+            pytest.skip(str(exc))
+        raise
 
     assert result["status"] == "completed"
     assert isinstance(result["sample_count"], int)

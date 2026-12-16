@@ -1,4 +1,9 @@
-import torch
+import pytest
+
+try:
+    import torch
+except ImportError as exc:
+    pytest.skip(f"PyTorch unavailable in this environment: {exc}", allow_module_level=True)
 
 from test_support import load_module
 
