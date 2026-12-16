@@ -38,6 +38,22 @@ Algorithm-only work does not need AI or Kaggle libraries. Install
 `.[ai,kaggle]` for the full repository suite, or `.[ai,vision]` for the
 adversarial benchmark's MNIST/CIFAR-10 loaders.
 
+### Installable tooling package
+
+The `hard-problems-polya` distribution contains only repository tooling under
+the `polya_tools` import namespace; individual study solutions are not part of
+the package. After its first successful PyPI release, install it with
+`python -m pip install hard-problems-polya`. It has not been published yet.
+It provides `polya-dashboard`, `polya-new-problem`,
+`polya-prepare-submission`, and `polya-validate-submission` commands.
+The existing `python scripts/...` commands remain available from a checkout.
+
+PyPI publishing is gated on a published GitHub Release in
+`.github/workflows/publish.yml`. Before the first release, configure PyPI
+Trusted Publishing for owner `Hrithikesh-Computer`, repository
+`hard-problems-polya`, workflow `publish.yml`, and GitHub environment `pypi`.
+No PyPI token or local upload is used.
+
 ## Validation
 
 ```bash
