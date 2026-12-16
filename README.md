@@ -14,6 +14,61 @@ A practice repository applying George Pólya's *How to Solve It* to difficult al
 - **Auxiliary tracks:** AI, control, crypto, geometry, physics, Kaggle, and experiments. They develop transferable skills, but their output does not use the same difficulty or verification standard as a competitive-programming solution.
 - **Future split:** if an auxiliary track develops a full project or independent community, move it to a separate repository rather than using it to inflate the core dashboard.
 
+## Architecture
+
+This repository is an evidence loop for independent problem solving, not a single application. External statements enter problem notes; candidate solutions are checked against simpler references and tests; only documented evidence advances tracker status. CI checks the local tests and generated-tracker artifacts.
+
+Source: [`docs/architecture.mmd`](docs/architecture.mmd).
+
+```mermaid
+flowchart LR
+    subgraph external["External problem sources"]
+        statements["Problem statements and constraints"]
+    end
+    subgraph repo["Repository working tree"]
+        tracker["tracker.md: evidence-backed status"]
+        notes["Problem folder: notes.md"]
+        brute["brute.py or simple reference"]
+        candidate["Candidate solution"]
+        tests["Unit and randomized stress tests"]
+        proof["Correctness argument"]
+        resolve["Independent re-solve"]
+        status["Attempted, Solved, or Re-solved"]
+        dashboard["generate_dashboard.py"]
+        readme["README progress dashboard"]
+        statements --> notes
+        tracker --> notes
+        notes --> brute
+        notes --> candidate
+        brute --> tests
+        candidate --> tests
+        notes --> proof
+        tests --> resolve
+        proof --> status
+        resolve --> status
+        status --> tracker
+        tracker --> dashboard
+        dashboard --> readme
+    end
+    subgraph ci["GitHub Actions validation boundary"]
+        checks["Tests, lint, and tracker/dashboard freshness checks"]
+    end
+    tests --> checks
+    tracker --> checks
+    dashboard --> checks
+```
+
+## Limitations and Non-Goals
+
+- This is a study repository, not a reusable algorithm service or a promise that every included solution is optimal.
+- Problem statements, ratings, and platform behavior are external inputs and may change; candidate lists are not guaranteed current.
+- Tracker status records the repository's stated evidence criteria. It does not claim acceptance by an external judge or independently measured improvement.
+- Auxiliary experiments use their own scope and evidence standards and are excluded from the core algorithm dashboard.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for private vulnerability reporting and [the threat model](docs/threat-model.md) for repository-specific risks and current controls.
+
 ## Definition of solved
 
 Mark a problem `Solved` only when all four conditions hold:
@@ -215,12 +270,34 @@ This snapshot is generated from `tracker.md`; do not edit the counts by hand. Up
 
 ## 12. Getting Started
 
-Use Python 3.12–3.14. For OS-neutral setup, optional dependencies, and
-validation commands, see [`CONTRIBUTING.md`](CONTRIBUTING.md). Start with the
-LeetCode 4 folder: read the problem, implement brute force, then compare the
-optimized solution against randomized tests. The canonical LeetCode 4 solution
-and notes are maintained in this repository; the companion repository is for
-variant studies.
+Use Python 3.12–3.14, GNU Make, and uv. Run `make setup` to create `.venv`
+from the hash-locked development requirements, then `make test` and
+`make lint`. For manual setup and optional AI/Kaggle dependencies, see
+[`CONTRIBUTING.md`](CONTRIBUTING.md). Start with the LeetCode 4 folder: read
+the problem, implement brute force, then compare the optimized solution
+against randomized tests. The canonical LeetCode 4 solution and notes are
+maintained in this repository; the companion repository is for variant
+studies.
+
+## Lessons Learned / Trade-offs
+
+- A solution is a learning claim, not just code: proof, a simpler reference,
+  stress tests, and an independent later re-solve are deliberately required.
+- A narrow, well-understood queue costs less than a large collection of
+  shallow attempts; auxiliary projects are kept out of the algorithm totals.
+- The tooling freeze favors improving existing checks and solving problems
+  over adding process. GitHub issue/PR templates are deferred until that
+  freeze ends.
+
+See [Engineering Principles](docs/engineering-principles.md) for the review
+and release standards, [ROADMAP.md](ROADMAP.md) for milestones, and
+[CHANGELOG.md](CHANGELOG.md) for unreleased changes.
+
+## Related Projects
+
+- [median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) applies the same contract-first reasoning to median and order-statistic variants.
+- **llm-api-resilience** is a local, unpublished proof of concept exploring explicit contracts at an LLM API boundary; a public link is pending repository publication.
+- [production-agentic-ai](https://github.com/Hrithikesh-Computer/production-agentic-ai/tree/article-crm-local-evidence) studies architecture and reliability evidence for bounded agent-system slices.
 
 ## References
 

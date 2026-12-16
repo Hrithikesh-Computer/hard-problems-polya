@@ -1,6 +1,11 @@
-PYTHON ?= python
+PYTHON ?= uv run --no-project --no-sync python
+UV ?= uv
 
-.PHONY: check format lint test coverage compile
+.PHONY: setup check format lint test coverage compile
+
+setup:
+	$(UV) venv --allow-existing
+	$(UV) pip install --require-hashes -r requirements-dev.lock
 
 check:
 	$(PYTHON) scripts/check_repo.py

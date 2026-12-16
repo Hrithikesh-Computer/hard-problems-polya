@@ -11,7 +11,10 @@ Use Pólya's four phases for every nontrivial problem:
 
 ## Setup
 
-Use Python 3.12–3.14. From the repository root, create an isolated environment.
+Use Python 3.12–3.14, GNU Make, and uv. From the repository root, run
+`make setup` to create `.venv` and install the hash-locked development
+requirements. `make test` runs the test suite. The manual setup commands below
+remain available if Make or uv is not installed.
 
 ### Bash (macOS / Linux)
 
@@ -98,3 +101,15 @@ A solved entry needs a passing brute-force differential test, documented time/sp
 - Keep tests independent of machine-specific absolute paths.
 - Never mark a solution complete until the proof, complexity, and stress tests are documented.
 - Keep `tracker.md` as the single source of status; regenerate the README dashboard with `python scripts/generate_dashboard.py` instead of maintaining counts separately.
+
+## Engineering principles and releases
+
+Read [the engineering principles](docs/engineering-principles.md) before
+changing problem-status rules or repository-wide checks. The four-week tooling
+freeze in the README remains in effect; GitHub issue/PR templates remain
+deferred during that period.
+
+Use semantic versions (`MAJOR.MINOR.PATCH`) and matching `vX.Y.Z` tags for
+releases. Update [CHANGELOG.md](CHANGELOG.md) from verified changes, and tag
+only a reviewed, clean commit. The current package metadata is not evidence of
+a published release.

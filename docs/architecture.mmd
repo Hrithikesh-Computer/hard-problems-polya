@@ -1,0 +1,35 @@
+flowchart LR
+    subgraph external["External problem sources"]
+        statements["Problem statements and constraints"]
+    end
+    subgraph repo["Repository working tree"]
+        tracker["tracker.md: evidence-backed status"]
+        notes["Problem folder: notes.md"]
+        brute["brute.py or simple reference"]
+        candidate["Candidate solution"]
+        tests["Unit and randomized stress tests"]
+        proof["Correctness argument"]
+        resolve["Independent re-solve"]
+        status["Attempted, Solved, or Re-solved"]
+        dashboard["generate_dashboard.py"]
+        readme["README progress dashboard"]
+        statements --> notes
+        tracker --> notes
+        notes --> brute
+        notes --> candidate
+        brute --> tests
+        candidate --> tests
+        notes --> proof
+        tests --> resolve
+        proof --> status
+        resolve --> status
+        status --> tracker
+        tracker --> dashboard
+        dashboard --> readme
+    end
+    subgraph ci["GitHub Actions validation boundary"]
+        checks["Tests, lint, and tracker/dashboard freshness checks"]
+    end
+    tests --> checks
+    tracker --> checks
+    dashboard --> checks
