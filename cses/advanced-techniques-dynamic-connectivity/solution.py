@@ -29,19 +29,42 @@ class RollbackDSU:
 
 
 def dynamic_connectivity(n: int, initial_edges: list[tuple[int, int]], events: list[tuple[int, int, int]]) -> list[int]:
+    if isinstance(n, bool) or not isinstance(n, int) or n <= 0:
+        raise ValueError("n must be a positive integer")
+    if n == 1:
+        possible_edges: set[tuple[int, int]] = set()
+    else:
+        possible_edges = {(u, v) if u < v else (v, u) for u in range(n) for v in range(n) if u != v}
+
+    for edge in [*initial_edges, *((u, v) for _, u, v in events)]:
+        u, v = edge
+        if (
+            isinstance(u, bool)
+            or isinstance(v, bool)
+            or not isinstance(u, int)
+            or not isinstance(v, int)
+            or (u, v) not in possible_edges
+            and (v, u) not in possible_edges
+        ):
+            raise ValueError("edge endpoints must be distinct valid vertices")
+    for kind, _, _ in events:
+        if isinstance(kind, bool) or not isinstance(kind, int) or kind not in {1, 2}:
+            raise ValueError("event kind must be 1 or 2")
+
     k = len(events)
     intervals: dict[tuple[int, int], list[tuple[int, int]]] = {}
 
     active_since: dict[tuple[int, int], int] = {}
     for edge in initial_edges:
-        active_since[edge] = 0
+        normalized = edge if edge[0] < edge[1] else (edge[1], edge[0])
+        active_since.setdefault(normalized, 0)
 
     for state in range(1, k + 1):
         kind, u, v = events[state - 1]
         edge = (u, v) if u < v else (v, u)
         if kind == 1:
-            active_since[edge] = state
-        else:
+            active_since.setdefault(edge, state)
+        elif edge in active_since:
             left = active_since.pop(edge)
             intervals.setdefault(edge, []).append((left, state))
 

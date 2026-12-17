@@ -14,6 +14,10 @@ def count_congruence(lo: int, hi: int, residue: int, modulus: int) -> int:
 
 
 def solve(n: int, a: int, b: int, c: int, x: int) -> int:
+    values = (n, a, b, c, x)
+    if any(isinstance(value, bool) or not isinstance(value, int) or value <= 0 for value in values):
+        raise ValueError("n, a, b, c, and x must be positive integers")
+
     answer = 0
 
     for i in range(1, n + 1):

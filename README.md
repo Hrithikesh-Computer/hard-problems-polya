@@ -9,21 +9,100 @@ A practice repository applying George Pólya's *How to Solve It* to difficult al
 
 **Goal:** build deep problem-solving ability. Few problems, studied thoroughly, beat many problems solved shallowly.
 
+This repository applies Pólya's four phases across a broad set of algorithm
+problems and evidence levels. When one problem warrants a deeper independent
+study, it links to a focused repository instead of duplicating the complete
+analysis here. The
+[median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya)
+repository is that deeper study of LeetCode 4: it contains the partition
+derivation, merge reference, traces, contract variants, and differential tests.
+This repository remains the entry point for the broader solve-review-retest
+workflow; the focused repository is the authoritative median-specific source.
+
 ## At a glance
 
 - **What:** A study repository for hard algorithms and clearly separated research mini-projects.
 - **Run:** `make setup` → `make test` → `make lint`
 - **Not:** A reusable algorithm service, a universal correctness oracle, or a claim that every tracked problem is solved.
 
-## Best of
+### Latest Local Verification
 
-Selected examples from the repository; this section is not a solved-status summary.
+- **Test suite:** 230 passed.
+- **Command:** `python -m pytest -o addopts="-q --import-mode=importlib"`
+- **Commit:** `8df46474b0250dec9e1d807b3f14d7160037c65d`
+- **Date:** 2026-12-17
+- **Worktree:** Verified with local documentation and test additions uncommitted.
 
-- [Adversarial robustness of a neural network](ai/adversarial-neural-network/notes.md) — dependency-free FGSM/PGD reasoning with focused tests.
-- [Double pendulum RK4 step](physics/double-pendulum-rk4/notes.md) — a bounded numerical integration exercise with an explicit equilibrium check.
-- [Half-plane intersection](geometry/half-plane-intersection/notes.md) — derive a feasible convex region from linear inequalities.
-- [Convex hull by monotonic chain](geometry/convex-hull-monotonic-chain/notes.md) — exact orientation reasoning and boundary cases.
-- [N-body symplectic mini-project](physics/nbody-symplectic-mini-project/notes.md) — explore a symplectic integration approach and conservation behavior.
+This is a local result for the complete pytest suite. It does not mean every
+problem has identical test depth or proof completeness; implementations and
+tracked core entries vary in maturity and are linked separately above.
+
+## Start Here
+
+The **core problem-solving track** is the primary entry point. Start with a
+problem, then follow its notes, implementation, reference, tests, complexity,
+and correctness argument. Status labels are evidence labels, not a count of
+mastered topics: the current tracker is 44 `Attempted`, 0 `Solved`, and 0
+`Re-solved`.
+
+The repeatable process is:
+
+1. Read the source and constraints.
+2. Work one small example and one edge case.
+3. Implement a simple reference first.
+4. Build and test a main solution.
+5. Write and check the correctness argument.
+6. Re-solve later without notes.
+
+Auxiliary AI, Kaggle, geometry, physics, control, crypto, and probability work
+is listed after this section and is not a substitute for core algorithm evidence.
+
+## Core Problem-Solving Track
+
+Each row links to the problem's source and repository evidence. The supporting
+notes describe the Pólya phases; the implementation and test files make the
+result repeatable locally. “Correctness” means the repository contains a
+written invariant or proof argument, not that the problem is solved or accepted
+by an external judge.
+
+| Problem | Source | Main solution | Reference and tests | Complexity and important edge cases |
+|---|---|---|---|---|
+| [Median of Two Sorted Arrays](leetcode/0004-median-of-two-sorted-arrays/notes.md) | [LeetCode 4](https://leetcode.com/problems/median-of-two-sorted-arrays/) | [Canonical implementation](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya/blob/main/src/median_variants_polya/median_partition.py) | [Canonical derivation](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya/blob/main/articles/01-partition-and-order-statistics.md), [tests](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya/tree/main/tests) | Binary-search partition: `O(log(min(m,n)))` time and `O(1)` auxiliary space. The partition invariant keeps every left value at most every right value. Test empty arrays, one-element arrays, duplicates, unequal lengths, and values from only one side. |
+| [Diophantine Equation](project-euler/0066-diophantine-equation/notes.md) | [Project Euler 66](https://projecteuler.net/problem=66) | [solution.py](project-euler/0066-diophantine-equation/solution.py) | [brute.py](project-euler/0066-diophantine-equation/brute.py), [test_solution.py](project-euler/0066-diophantine-equation/test_solution.py) | Continued-fraction convergents find the first Pell solution for each nonsquare `D`, then compare `D <= 1000`. Cost depends on period length and integer bit growth. Test perfect squares, `D = 2, 3, 13`, `y = 0` exclusion, and the known maximum at `D = 661`. |
+| [Convex Hull](kattis/convex-hull/notes.md) | [Kattis Convex Hull](https://open.kattis.com/problems/convexhull) | [solution.py](kattis/convex-hull/solution.py) | [brute.py](kattis/convex-hull/brute.py), [test_solution.py](kattis/convex-hull/test_solution.py) | Monotonic chain: `O(n log n)` time and `O(n)` space, using exact cross products. Pop a point whenever the new turn is non-left, which proves that it is neither an extreme vertex nor a required boundary point. Test duplicates, collinear boundary points, one point, two points, and empty input cases. |
+| [Restore Permutation](codeforces/1208d-reconstruct-permutation/notes.md) | [Codeforces 1208D](https://codeforces.com/problemset/problem/1208/D) | [solution.py](codeforces/1208d-reconstruct-permutation/solution.py) | [brute.py](codeforces/1208d-reconstruct-permutation/brute.py), [test_solution.py](codeforces/1208d-reconstruct-permutation/test_solution.py) | Right-to-left Fenwick reconstruction: `O(n log n)` time and `O(n)` space. The weighted remaining-prefix invariant uniquely identifies the next value. Test `n = 1`, all-zero sums, descending sums, negative sums, and sums outside the remaining total. |
+| [Ai + Bj + Ck = X](atcoder/abc315-g-1d-country/notes.md) | [AtCoder ABC315 G](https://atcoder.jp/contests/abc315/tasks/abc315_g) | [solution.py](atcoder/abc315-g-1d-country/solution.py) | [brute.py](atcoder/abc315-g-1d-country/brute.py), [test_solution.py](atcoder/abc315-g-1d-country/test_solution.py) | Fix `i`, reduce `j,k` to a modular arithmetic progression, and count its bounded terms in `O(n log C)` time with `O(1)` auxiliary space. Test sums below/above bounds, modular infeasibility, common factors, and random exhaustive triples. |
+| [Reachability Queries](cses/advanced-techniques-reachability-queries/notes.md) | [CSES 2143](https://cses.fi/problemset/task/2143) | [solution.py](cses/advanced-techniques-reachability-queries/solution.py) | [brute.py](cses/advanced-techniques-reachability-queries/brute.py), [test_solution.py](cses/advanced-techniques-reachability-queries/test_solution.py) | SCCs and reverse-topological propagation of integer reachability bitsets. SCC construction is `O(n+m)`; dense propagation uses bitset word work and queries are `O(1)`. Condensed-DAG propagation proves all and only reachable components. Test cycles, disconnected nodes, self-queries, duplicates, invalid labels, and random graphs against DFS. |
+| [Best Position for a Service Centre](leetcode/1515-best-position-for-a-service-centre/notes.md) | [LeetCode 1515](https://leetcode.com/problems/best-position-for-a-service-centre/) | [solution.py](leetcode/1515-best-position-for-a-service-centre/solution.py) | [brute.py](leetcode/1515-best-position-for-a-service-centre/brute.py), [test_solution.py](leetcode/1515-best-position-for-a-service-centre/test_solution.py) | Weiszfeld-style iteration performs `O(n)` work per step; convergence cost depends on tolerance. The convex Euclidean-distance objective and inverse-distance update support the geometric-median result. Test one point, coincident/collinear points, symmetric layouts, translation invariance, and `1e-5` accuracy. |
+| [Count Number of Possible Root Nodes](leetcode/2581-count-number-of-possible-root-nodes/notes.md) | [LeetCode 2581](https://leetcode.com/problems/count-number-of-possible-root-nodes/) | [solution.py](leetcode/2581-count-number-of-possible-root-nodes/solution.py) | [brute.py](leetcode/2581-count-number-of-possible-root-nodes/brute.py), [test_solution.py](leetcode/2581-count-number-of-possible-root-nodes/test_solution.py) | Count from root `0`, then reroot with `+1/-1` across each tree edge in `O(n+m)` time and `O(n+m)` space. Reversing an edge changes exactly that edge's guessed direction. Test empty/all guesses, chains, stars, and randomized trees against independent root counting. |
+| [Greedy Shopping](codeforces/1439c-greedy-shopping/notes.md) | [Codeforces 1439C](https://codeforces.com/problemset/problem/1439C) | [solution.py](codeforces/1439c-greedy-shopping/solution.py) | [brute.py](codeforces/1439c-greedy-shopping/brute.py), [test_solution.py](codeforces/1439c-greedy-shopping/test_solution.py) | Lazy segment tree range-chmin, minimum, maximum, and sum: `O(n)` build, amortized `O(log n)` updates/purchases, `O(n)` space. Skip or consume each interval only according to the remaining budget. Test zero budget, equal prices, ineffective updates, and randomized differential cases. |
+| [Dynamic Connectivity](cses/advanced-techniques-dynamic-connectivity/notes.md) | [CSES 2133](https://cses.fi/problemset/task/2133) | [solution.py](cses/advanced-techniques-dynamic-connectivity/solution.py) | [brute.py](cses/advanced-techniques-dynamic-connectivity/brute.py), [test_solution.py](cses/advanced-techniques-dynamic-connectivity/test_solution.py) | Segment edges by lifetime and traverse the segment tree with rollback DSU. Edge-segment unions use rollback-friendly DSU; storage is `O(n+m log T)`. Each state contains exactly the edges covering that timeline position. Test repeated add/delete, bridges, self-loops, isolated vertices, and random timelines against rebuilding DSU. |
+| [Joint Jog Jam](kattis/joint-jog-jam/notes.md) | [Kattis Joint Jog Jam](https://open.kattis.com/problems/jointjogjam) | [solution.py](kattis/joint-jog-jam/solution.py) | [test_solution.py](kattis/joint-jog-jam/test_solution.py) | `O(1)` time and space: relative position is affine in normalized time, so squared separation is a convex quadratic and its maximum is at an interval endpoint. Test stationary/identical motion, coincident endpoints, and perpendicular or crossing routes. |
+
+## Auxiliary Topics
+
+Auxiliary work explores transferable methods but does not change the core
+solved-status evidence. It is available for focused study, without being
+presented as an achievement count:
+
+- **AI:** [adversarial robustness](ai/adversarial-neural-network/notes.md),
+  [MLP from scratch](ai/mlp-from-scratch-xor/notes.md),
+  [tiny transformer](ai/tiny-transformer-copy-task/notes.md), and the
+  [AI directory](ai/) for models, optimization, and robust-learning labs.
+- **Geometry:** [convex hull](geometry/convex-hull-monotonic-chain/notes.md),
+  [half-plane intersection](geometry/half-plane-intersection/notes.md), and
+  [minimum enclosing circle](geometry/minimum-enclosing-circle/notes.md).
+- **Physics:** [double-pendulum RK4](physics/double-pendulum-rk4/notes.md),
+  [Lorenz system](physics/lorenz-system-chaos/notes.md),
+  [Poisson solver](physics/1d-poisson-implicit/notes.md), and
+  [N-body integration](physics/nbody-symplectic-mini-project/notes.md).
+- **Other labs:** [control](control/),
+  [crypto](crypto/), [Kaggle experiments](kaggle/),
+  [probability](probability/), [patterns](patterns/), and
+  [experiments](experiments/).
+
+Auxiliary status and validation are track-specific; they are excluded from the
+core algorithm totals in the [tracker](tracker.md) and dashboard below.
 
 ## Repository scope
 
@@ -334,7 +413,10 @@ the problem, implement brute force, then compare the optimized solution
 against randomized tests. The canonical LeetCode 4 solution and notes are
 linked from this repository's LeetCode 4 folder and maintained in
 [median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya).
-For an offline deterministic demonstration, run `make demo`.
+That focused repository contains the deeper median-specific contract and
+variant analysis; this repository shows how it fits within the broader
+Pólya-style problem-solving workflow. For an offline deterministic
+demonstration of the median study, run `make demo`.
 
 ## Lessons Learned / Trade-offs
 
@@ -356,7 +438,7 @@ See [Engineering Principles](docs/engineering-principles.md) and
 
 ## Related Projects
 
-- [median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) applies the same contract-first reasoning to median and order-statistic variants.
+- [median-two-sorted-arrays-polya](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) is the deeper focused study of one problem from this repository's broader Pólya workflow. It applies contract-first reasoning to median and order-statistic variants.
 - [llm-api-resilience](https://github.com/Hrithikesh-Computer/llm-api-resilience) is a separate public proof of concept for explicit contracts at an LLM API boundary.
 - [production-agentic-ai](https://github.com/Hrithikesh-Computer/production-agentic-ai) consumes the portfolio's reasoning and contract habits for bounded agent-system reliability evidence.
 
