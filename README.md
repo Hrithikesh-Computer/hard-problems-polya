@@ -54,6 +54,25 @@ The repeatable process is:
 5. Write and check the correctness argument.
 6. Re-solve later without notes.
 
+### Example: Median of Two Sorted Arrays
+
+The [median study](leetcode/0004-median-of-two-sorted-arrays/notes.md) is a
+representative trace of the Pólya workflow:
+
+1. **Understand:** preserve rank, edge cases, duplicates, and equal/unequal
+   array lengths in the written contract.
+2. **Plan:** compare merge and partition approaches, then derive the forced
+   cut in the second array.
+3. **Carry out:** search the smaller array while maintaining the invariant
+   that every left value is at most every right value.
+4. **Look back:** use a merge/sorted reference and differential tests to check
+   partitions, then test empty sides and one-element, duplicate, and unequal
+   arrays.
+
+This example is evidence of the process, not a claim of external judge
+acceptance. Its correctness argument and independent reference are linked in
+the core problem table below.
+
 Auxiliary AI, Kaggle, geometry, physics, control, crypto, and probability work
 is listed after this section and is not a substitute for core algorithm evidence.
 
