@@ -76,6 +76,18 @@ the core problem table below.
 Auxiliary AI, Kaggle, geometry, physics, control, crypto, and probability work
 is listed after this section and is not a substitute for core algorithm evidence.
 
+### How to read the tracker counts
+
+The tracker currently reports 44 `Attempted`, 0 `Solved`, and 0 `Re-solved`. These are intentionally conservative workflow states:
+
+- **Attempted** means work has been started and recorded.
+- **Solved** requires the repository's defined evidence threshold for the specific problem; an implementation alone is insufficient.
+- **Re-solved** requires a later independent attempt without relying on the original notes.
+
+These counts are not a rating, contest ranking, measure of general programming ability, or external-judge acceptance report. The repository's value is the inspectable process: problem framing, a simpler reference, invariants, correctness arguments, tests, and later independent re-solving.
+
+For a concrete worked example, start with [Median of Two Sorted Arrays](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya), the focused repository that contains the detailed partition derivation and contract variants.
+
 ## Core Problem-Solving Track
 
 Each row links to the problem's source and repository evidence. The supporting
