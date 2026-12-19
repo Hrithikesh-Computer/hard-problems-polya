@@ -2,7 +2,7 @@ from datetime import date
 
 import pytest
 
-from scripts.check_tracker_freshness import check_tracker, review_queue
+from scripts.check_tracker_freshness import check_tracker, main, review_queue
 
 
 def test_check_tracker_reports_past_attempted_reviews(tmp_path) -> None:
@@ -52,3 +52,52 @@ def test_review_queue_rejects_negative_window(tmp_path) -> None:
 
     with pytest.raises(ValueError):
         review_queue(str(tracker), date(2026, 1, 10), within_days=-1)
+
+
+def test_main_reports_overdue_reviews_without_failing_by_default(tmp_path, monkeypatch, capsys) -> None:
+    tracker = tmp_path / "tracker.md"
+    tracker.write_text(
+        "| # | Platform | Problem | Rating | Tags | Started | Last worked | Hint level | Next review | Status |\n"
+        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Attempted |\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+
+    result = main([], today=date(2026, 1, 10))
+
+    output = capsys.readouterr().out
+    assert result == 0
+    assert "Overdue problem reviews: 1" in output
+    assert "Advisory mode" in output
+    assert "| 1 | LeetCode | A |" in output
+
+
+def test_main_strict_mode_fails_when_reviews_are_overdue(tmp_path, monkeypatch, capsys) -> None:
+    tracker = tmp_path / "tracker.md"
+    tracker.write_text(
+        "| # | Platform | Problem | Rating | Tags | Started | Last worked | Hint level | Next review | Status |\n"
+        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-09 | Attempted |\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+
+    result = main(["--strict"], today=date(2026, 1, 10))
+
+    output = capsys.readouterr().out
+    assert result == 1
+    assert "Strict freshness check failed" in output
+
+
+def test_main_strict_mode_passes_when_no_reviews_are_overdue(tmp_path, monkeypatch, capsys) -> None:
+    tracker = tmp_path / "tracker.md"
+    tracker.write_text(
+        "| # | Platform | Problem | Rating | Tags | Started | Last worked | Hint level | Next review | Status |\n"
+        "| 1 | LeetCode | A | Hard | dp | 2026-01-01 | 2026-01-02 | 0 | 2026-01-11 | Attempted |\n",
+        encoding="utf-8",
+    )
+    monkeypatch.chdir(tmp_path)
+
+    result = main(["--strict"], today=date(2026, 1, 10))
+
+    assert result == 0
+    assert "No overdue problem reviews." in capsys.readouterr().out

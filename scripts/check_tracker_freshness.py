@@ -1,3 +1,4 @@
+import argparse
 import csv
 from datetime import date, timedelta
 from pathlib import Path
@@ -54,15 +55,41 @@ def review_queue(path: str, today: date, within_days: int = 7) -> list[ReviewIte
     return sorted(queue, key=lambda item: item["review_date"])
 
 
-if __name__ == "__main__":
-    today = date.today()
-    stale_rows = check_tracker("tracker.md", today)
-    upcoming = review_queue("tracker.md", today)
+def main(argv: list[str] | None = None, today: date | None = None) -> int:
+    """Report review freshness; fail only when strict enforcement is requested."""
+    parser = argparse.ArgumentParser(description="Report overdue and upcoming problem reviews from tracker.md.")
+    parser.add_argument(
+        "--strict",
+        action="store_true",
+        help="exit with status 1 when overdue reviews exist (default: report only)",
+    )
+    args = parser.parse_args(argv)
+
+    current_date = today if today is not None else date.today()
+    stale_rows = check_tracker("tracker.md", current_date)
+    upcoming = review_queue("tracker.md", current_date)
+
     if stale_rows:
-        print("Overdue problem reviews:")
+        print(f"Overdue problem reviews: {len(stale_rows)}")
         print("\n".join(stale_rows))
+    else:
+        print("No overdue problem reviews.")
+
     if upcoming:
         print("Reviews due within 7 days:")
         print("\n".join(str(item["row"]) for item in upcoming))
+
+    if stale_rows and args.strict:
+        print(
+            "Strict freshness check failed. Re-solve the listed problems and update "
+            "their review dates only after recording the review."
+        )
+        return 1
+
     if stale_rows:
-        raise SystemExit(1)
+        print("Advisory mode: review backlog reported without failing the check. Use --strict to enforce the schedule.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

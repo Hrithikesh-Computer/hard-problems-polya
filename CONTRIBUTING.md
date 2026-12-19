@@ -63,11 +63,19 @@ python -m ruff check .
 python -m ruff format --check .
 python scripts/generate_dashboard.py --check
 python scripts/check_tracker_freshness.py
+python scripts/check_tracker_freshness.py --strict
 python scripts/check_euler_policy.py
 python -m mypy
 python -m pip check
 python -m pytest --cov=. --cov-report=term-missing -q
 ```
+
+The tracker freshness command is advisory by default: it reports overdue
+reviews without making routine CI fail because of a personal study backlog.
+Use `--strict` when deliberately enforcing the spaced-repetition schedule.
+Do not move a review date forward or mark a problem re-solved until the
+independent review has actually been completed and recorded in the tracker.
+A malformed tracker date or unreadable tracker file remains an error.
 
 Run `python -m ruff format .` to apply formatting before committing. The mypy
 file set and options live in `[tool.mypy]` in `pyproject.toml`.
