@@ -57,9 +57,7 @@ def review_queue(path: str, today: date, within_days: int = 7) -> list[ReviewIte
 
 def main(argv: list[str] | None = None, today: date | None = None) -> int:
     """Report review freshness; fail only when strict enforcement is requested."""
-    parser = argparse.ArgumentParser(
-        description="Report overdue and upcoming problem reviews from tracker.md."
-    )
+    parser = argparse.ArgumentParser(description="Report overdue and upcoming problem reviews from tracker.md.")
     parser.add_argument(
         "--strict",
         action="store_true",
@@ -89,10 +87,7 @@ def main(argv: list[str] | None = None, today: date | None = None) -> int:
         return 1
 
     if stale_rows:
-        print(
-            "Advisory mode: review backlog reported without failing the check. "
-            "Use --strict to enforce the schedule."
-        )
+        print("Advisory mode: review backlog reported without failing the check. Use --strict to enforce the schedule.")
     return 0
 
 
