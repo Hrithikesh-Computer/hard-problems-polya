@@ -25,17 +25,11 @@ workflow; the focused repository is the authoritative median-specific source.
 - **Run:** `make setup` → `make test` → `make lint`
 - **Not:** A reusable algorithm service, a universal correctness oracle, or a claim that every tracked problem is solved.
 
-### Latest Local Verification
+### Verification
 
-- **Test suite:** 230 passed.
-- **Command:** `python -m pytest -o addopts="-q --import-mode=importlib"`
-- **Commit:** `8df46474b0250dec9e1d807b3f14d7160037c65d`
-- **Date:** 2026-12-17
-- **Worktree:** Verified with local documentation and test additions uncommitted.
+Do not treat a README test count as current unless it is tied to a commit and a completed CI run. The [Python test workflow](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/python-tests.yml) is the source for current remote test status. The [evidence ledger](docs/EVIDENCE.md) records local verification and claim-specific limitations.
 
-This is a local result for the complete pytest suite. It does not mean every
-problem has identical test depth or proof completeness; implementations and
-tracked core entries vary in maturity and are linked separately above.
+A passing suite does not mean every tracked problem has identical test depth or proof completeness; implementations and core entries vary in maturity and are linked separately above.
 
 ## Start Here
 
