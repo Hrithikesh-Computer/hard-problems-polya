@@ -471,3 +471,11 @@ See [Engineering Principles](docs/engineering-principles.md) and
 
 - G. Pólya, *How to Solve It* (1945).
 - LeetCode, Project Euler, Kattis, Codeforces, AtCoder, CSES, Kaggle.
+
+## How this repository connects to the wider research portfolio
+
+This repository is the broad Pólya-inspired problem-solving track. The focused [Median Variants Through Pólya's Method](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) repository is the deeper canonical study for the median-of-two-sorted-arrays problem, including its partition derivation, variants, traces, and differential tests. This repository remains the broader workflow and problem tracker; the focused repository avoids duplicating the full analysis.
+
+[Research Prerequisites](https://github.com/Hrithikesh-Computer/research-prerequisites) supplies complementary practices for evidence appraisal, reproducibility, and research logging. The relationship is methodological, not a package dependency.
+
+For the maintained cross-repository catalog and relationship contract, see the [ecosystem integration guide](https://github.com/Hrithikesh-Computer/github-research-visibility/blob/main/docs/ECOSYSTEM_INTEGRATION.md).
