@@ -25,17 +25,11 @@ workflow; the focused repository is the authoritative median-specific source.
 - **Run:** `make setup` → `make test` → `make lint`
 - **Not:** A reusable algorithm service, a universal correctness oracle, or a claim that every tracked problem is solved.
 
-### Latest Local Verification
+### Verification
 
-- **Test suite:** 230 passed.
-- **Command:** `python -m pytest -o addopts="-q --import-mode=importlib"`
-- **Commit:** `8df46474b0250dec9e1d807b3f14d7160037c65d`
-- **Date:** 2026-12-17
-- **Worktree:** Verified with local documentation and test additions uncommitted.
+Do not treat a README test count as current unless it is tied to a commit and a completed CI run. The [Python test workflow](https://github.com/Hrithikesh-Computer/hard-problems-polya/actions/workflows/python-tests.yml) is the source for current remote test status. The [evidence ledger](docs/EVIDENCE.md) records local verification and claim-specific limitations.
 
-This is a local result for the complete pytest suite. It does not mean every
-problem has identical test depth or proof completeness; implementations and
-tracked core entries vary in maturity and are linked separately above.
+A passing suite does not mean every tracked problem has identical test depth or proof completeness; implementations and core entries vary in maturity and are linked separately above.
 
 ## Start Here
 
@@ -75,6 +69,18 @@ the core problem table below.
 
 Auxiliary AI, Kaggle, geometry, physics, control, crypto, and probability work
 is listed after this section and is not a substitute for core algorithm evidence.
+
+### How to read the tracker counts
+
+The tracker currently reports 44 `Attempted`, 0 `Solved`, and 0 `Re-solved`. These are intentionally conservative workflow states:
+
+- **Attempted** means work has been started and recorded.
+- **Solved** requires the repository's defined evidence threshold for the specific problem; an implementation alone is insufficient.
+- **Re-solved** requires a later independent attempt without relying on the original notes.
+
+These counts are not a rating, contest ranking, measure of general programming ability, or external-judge acceptance report. The repository's value is the inspectable process: problem framing, a simpler reference, invariants, correctness arguments, tests, and later independent re-solving.
+
+For a concrete worked example, start with [Median of Two Sorted Arrays](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya), the focused repository that contains the detailed partition derivation and contract variants.
 
 ## Core Problem-Solving Track
 
@@ -465,3 +471,11 @@ See [Engineering Principles](docs/engineering-principles.md) and
 
 - G. Pólya, *How to Solve It* (1945).
 - LeetCode, Project Euler, Kattis, Codeforces, AtCoder, CSES, Kaggle.
+
+## How this repository connects to the wider research portfolio
+
+This repository is the broad Pólya-inspired problem-solving track. The focused [Median Variants Through Pólya's Method](https://github.com/Hrithikesh-Computer/median-two-sorted-arrays-polya) repository is the deeper canonical study for the median-of-two-sorted-arrays problem, including its partition derivation, variants, traces, and differential tests. This repository remains the broader workflow and problem tracker; the focused repository avoids duplicating the full analysis.
+
+[Research Prerequisites](https://github.com/Hrithikesh-Computer/research-prerequisites) supplies complementary practices for evidence appraisal, reproducibility, and research logging. The relationship is methodological, not a package dependency.
+
+For the maintained cross-repository catalog and relationship contract, see the [ecosystem integration guide](https://github.com/Hrithikesh-Computer/github-research-visibility/blob/main/docs/ECOSYSTEM_INTEGRATION.md).
