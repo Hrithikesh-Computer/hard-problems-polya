@@ -1,5 +1,7 @@
 import math
 
+import pytest
+
 from test_support import load_module
 
 solution = load_module(
@@ -30,3 +32,9 @@ def test_pell_solver_matches_small_brute_force_ranges() -> None:
 
 def test_project_euler_66_answer() -> None:
     assert solution.answer() == (661, solution.minimal_pell_x(661))
+
+
+@pytest.mark.parametrize("d", [0, -1, True, 2.5])
+def test_minimal_pell_rejects_invalid_d(d: object) -> None:
+    with pytest.raises(ValueError):
+        solution.minimal_pell_x(d)  # type: ignore[arg-type]

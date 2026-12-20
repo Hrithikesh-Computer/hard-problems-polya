@@ -1,5 +1,7 @@
 import random
 
+import pytest
+
 from test_support import load_module
 
 solution = load_module("dynamic_solution", "cses/advanced-techniques-dynamic-connectivity/solution.py")
@@ -29,3 +31,30 @@ def test_dynamic_connectivity_randomized() -> None:
             actual = solution.dynamic_connectivity(n, list(initial), events)
             expected = brute.brute(n, list(initial), events)
             assert actual == expected, (n, initial, events, actual, expected)
+
+
+@pytest.mark.parametrize(
+    ("n", "initial", "events"),
+    [
+        (0, [], []),
+        (3, [(0, 3)], []),
+        (3, [], [(3, 0, 1)]),
+        (True, [], []),
+    ],
+)
+def test_dynamic_connectivity_rejects_invalid_contract(
+    n: int,
+    initial: list[tuple[int, int]],
+    events: list[tuple[int, int, int]],
+) -> None:
+    with pytest.raises(ValueError):
+        solution.dynamic_connectivity(n, initial, events)
+
+
+def test_dynamic_connectivity_handles_repeated_and_inactive_events() -> None:
+    actual = solution.dynamic_connectivity(
+        3,
+        [(0, 1)],
+        [(1, 0, 1), (2, 0, 1), (2, 0, 1), (1, 1, 2)],
+    )
+    assert actual == [2, 2, 3, 3, 2]
