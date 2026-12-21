@@ -32,7 +32,7 @@ polya-validate-submission = "polya_tools.submission:validate_main"
 [project.optional-dependencies]
 ai = [
 	"numpy==2.5.5",
-	"torch==2.15.0",
+	"torch==2.16.0",
 ]
 vision = [
 	"scikit-learn==1.10.0",
