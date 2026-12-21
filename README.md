@@ -19,6 +19,8 @@ derivation, merge reference, traces, contract variants, and differential tests.
 This repository remains the entry point for the broader solve-review-retest
 workflow; the focused repository is the authoritative median-specific source.
 
+> **Portfolio role — supporting engineering capability:** correctness practice, invariants, differential testing, and evidence-led evaluation. This is a supporting foundation for the four AI-systems pillars, not an AI product or deployment claim.
+
 ## At a glance
 
 - **What:** A study repository for hard algorithms and clearly separated research mini-projects.
