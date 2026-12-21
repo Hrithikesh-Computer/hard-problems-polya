@@ -4,7 +4,7 @@ title: "Hard Problems, Polya's Way"
 abstract: "A practice and study repository applying George Pólya's problem-solving method to algorithms, computation, and selected research mini-projects."
 authors:
   - family-names: "Nimje"
-    given-names: "Ritikesh Vijay"
+    given-names: "Ritikesh"
 version: "1.0.0"
 license: "MIT"
 repository-code: "https://github.com/Hrithikesh-Computer/hard-problems-polya"
