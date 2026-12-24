@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use, adapt, or build upon this project, please cite the software using the metadata below."
+title: "Hard Problems, Polya's Way"
+abstract: "A practice and study repository applying George Pólya's problem-solving method to algorithms, computation, and selected research mini-projects."
+authors:
+  - family-names: "Nimje"
+    given-names: "Ritikesh"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/Hrithikesh-Computer/hard-problems-polya"
+url: "https://github.com/Hrithikesh-Computer/hard-problems-polya"
+keywords:
+  - "problem solving"
+  - "algorithms"
+  - "differential testing"
+  - "computational experiments"
+  - "Pólya"

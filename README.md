@@ -481,3 +481,21 @@ This repository is the broad Pólya-inspired problem-solving track. The focused 
 [Research Prerequisites](https://github.com/Hrithikesh-Computer/research-prerequisites) supplies complementary practices for evidence appraisal, reproducibility, and research logging. The relationship is methodological, not a package dependency.
 
 For the maintained cross-repository catalog and relationship contract, see the [ecosystem integration guide](https://github.com/Hrithikesh-Computer/github-research-visibility/blob/main/docs/ECOSYSTEM_INTEGRATION.md).
+
+## Citing this work
+
+If you use this repository in research, teaching, or engineering work, cite the software. GitHub can render the citation metadata from [CITATION.cff](CITATION.cff).
+
+**BibTeX (repository version):**
+
+```bibtex
+@software{nimje_hard_problems_polya,
+  author  = {Ritikesh Nimje},
+  title   = {Hard Problems, Polya's Way},
+  url     = {https://github.com/Hrithikesh-Computer/hard-problems-polya},
+  version = {1.0.0}
+}
+```
+
+No DOI is claimed for the moving repository branch. Cite a DOI-bearing archived release when one is available. This practice repository should not be interpreted as a peer-reviewed research publication.
+
