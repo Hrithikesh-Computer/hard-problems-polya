@@ -33,6 +33,27 @@ Do not treat a README test count as current unless it is tied to a commit and a 
 
 A passing suite does not mean every tracked problem has identical test depth or proof completeness; implementations and core entries vary in maturity and are linked separately above.
 
+## Package release
+
+The `hard-problems-polya` distribution is built by
+`.github/workflows/publish.yml` when a GitHub Release is published. That
+workflow publishes to PyPI through Trusted Publishing (OIDC). The package has
+not been released, and the account-side PyPI publisher configuration has not
+been independently verified.
+
+Before creating a release, configure a PyPI pending publisher with:
+
+- Owner: `Hrithikesh-Computer`
+- Repository: `hard-problems-polya`
+- Workflow: `publish.yml`
+- GitHub environment: `pypi`
+
+Then verify that the project name is available and inspect the built wheel and
+source distribution. Publishing a GitHub Release triggers the PyPI workflow;
+do not publish a release until the publisher and package name are confirmed.
+After a successful first release, install with
+`python -m pip install hard-problems-polya`.
+
 ## Start Here
 
 The **core problem-solving track** is the primary entry point. Start with a
