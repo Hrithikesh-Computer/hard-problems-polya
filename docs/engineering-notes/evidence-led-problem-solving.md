@@ -45,3 +45,10 @@ Change the solved-state contract only through an ADR update and tracker/dashboar
 - `docs/adr/ADR-003-no-skill-score.md`
 - `tracker.md`
 - `README.md`
+
+
+---
+
+## Editorial provenance
+
+This note is part of the Ritikesh Nimje engineering portfolio. It documents inspected repository artifacts; implementation authorship and third-party attribution remain governed by Git history and the repository's `LICENSE`/`NOTICE` files. The writing convention is consistent across projects: shipped behavior, failure boundary, verification, and open evidence.
