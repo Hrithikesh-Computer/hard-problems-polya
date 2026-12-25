@@ -520,3 +520,6 @@ If you use this repository in research, teaching, or engineering work, cite the 
 
 No DOI is claimed for the moving repository branch. Cite a DOI-bearing archived release when one is available. This practice repository should not be interpreted as a peer-reviewed research publication.
 
+## Portfolio presentation
+
+Public-facing portfolio copy follows the [canonical brand system](https://github.com/Hrithikesh-Computer/Hrithikesh-Computer/blob/main/docs/BRAND_SYSTEM.md). Repository-specific technical terminology, evidence boundaries, and operating instructions remain authoritative here.
